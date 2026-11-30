@@ -671,7 +671,7 @@ class CR_Qna_List_Table extends WP_List_Table {
 			$parent = get_comment( $comment->comment_parent );
 			if ( $parent ) {
 				$parent_link = esc_url( get_comment_link( $parent ) );
-				$name = get_comment_author( $parent );
+				$name = esc_html( get_comment_author( $parent ) );
 				echo '<p class="cr-qna-admin-reply">';
 				printf(
 					__( 'In reply to %s', 'customer-reviews-woocommerce' ),

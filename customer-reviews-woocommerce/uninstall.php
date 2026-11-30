@@ -134,6 +134,7 @@ $cr_uninstall_options = array(
 	'ivole_qna_captcha_secret_key',
 	'ivole_qna_captcha_site_key',
 	'ivole_qna_enable_captcha',
+	'ivole_qna_captcha_type',
 	'ivole_enable_manual',
 	'ivole_ignore_duplicate_siteurl_notice',
 	'ivole_siteurl',

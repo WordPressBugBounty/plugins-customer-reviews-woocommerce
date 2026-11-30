@@ -60,7 +60,7 @@ if ( ! class_exists( 'CR_Qna_Shortcode' ) ) :
 			ob_start();
 			$this->qna->display_qna_tab( $attributes );
 			$output = ob_get_clean();
-			return $output;
+			return CR_Utils::cr_encode_shortcode_brackets( $output );
 		}
 	}
 

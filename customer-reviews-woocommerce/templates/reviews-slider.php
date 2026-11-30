@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		if( is_array( $country ) && isset( $country['code'] ) ) {
 			$country_code = $country['code'];
 		}
-		$author = get_comment_author( $review );
+		$author = CR_Utils::cr_encode_shortcode_brackets( get_comment_author( $review ) );
 	?>
 		<div class="cr-review-card">
 			<div class="cr-review-card-inner" style="<?php echo esc_attr( $card_style ); ?>">
@@ -67,7 +67,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					if ( 0 === intval( $review->comment_parent ) ) {
 						$rev_title = get_comment_meta( $review->comment_ID, 'cr_rev_title', true );
 						if ( $rev_title ) {
-							echo '<div class="cr-comment-head-text">' . esc_html( $rev_title ) . '</div>';
+							echo '<div class="cr-comment-head-text">' . esc_html( CR_Utils::cr_encode_shortcode_brackets( $rev_title ) ) . '</div>';
 						}
 					}
 				?>
@@ -89,14 +89,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 						}
 						$clear_content = wp_strip_all_tags( $review->comment_content );
 						if( $max_chars && mb_strlen( $clear_content ) > $max_chars ) {
-							$less_content = wp_kses_post( mb_substr( $clear_content, 0, $max_chars ) );
-							$more_content = wp_kses_post( mb_substr( $clear_content, $max_chars ) );
+							$less_content = CR_Utils::cr_encode_shortcode_brackets( wp_kses_post( mb_substr( $clear_content, 0, $max_chars ) ) );
+							$more_content = CR_Utils::cr_encode_shortcode_brackets( wp_kses_post( mb_substr( $clear_content, $max_chars ) ) );
 							$read_more = '<span class="cr-slider-read-more">...<br><a href="#">' . esc_html__( 'Show More', 'customer-reviews-woocommerce' ) . '</a></span>';
 							$more_content = '<div class="cr-slider-details" style="display:none;">' . $more_content . '<br><span class="cr-slider-read-less"><a href="#">' . esc_html__( 'Show Less', 'customer-reviews-woocommerce' ) . '</a></span></div>';
 							$comment_content = $less_content . $read_more . $more_content;
 							echo $comment_content;
 						} else {
-							echo wpautop( wp_kses_post( $review->comment_content ) );
+							echo CR_Utils::cr_encode_shortcode_brackets( wpautop( wp_kses_post( $review->comment_content ) ) );
 						}
 						?>
 						</div>

@@ -15,7 +15,7 @@
 		jQuery("form#commentform").attr( "enctype", "multipart/form-data" ).attr( "encoding", "multipart/form-data" );
 		//prevent review submission if captcha is not solved
 		jQuery("#commentform").on( "submit", function(event) {
-			if( ! crCaptchaEnabled() ) {
+			if( ! crCaptchaEnabled() || ! jQuery( this ).find( ".cr-captcha" ).length ) {
 				return;
 			}
 			const commentForm = jQuery( this );
@@ -713,6 +713,9 @@
 		jQuery('.cr-qna-block .cr-qna-search-block .cr-qna-ask-button').on( 'click', function (e) {
 			e.preventDefault();
 			jQuery( this ).closest( '.cr-qna-block' ).addClass( 'cr-qna-new-q-form-open' );
+			if ( window.crCaptcha ) {
+				crCaptcha.render( jQuery( this ).closest( '.cr-qna-block' ).find( '.cr-qna-new-q-form' ) );
+			}
 		} );
 		jQuery(".cr-qna-block .cr-qna-list-block").on( "click", ".cr-qna-ans-button", function (e) {
 			e.preventDefault();
@@ -726,6 +729,9 @@
 			jQuery( this ).closest( '.cr-qna-list-q-b' ).find( ".cr-qna-list-inl-answ .cr-review-form-email .cr-review-form-txt" ).val( emailValue );
 
 			jQuery( this ).closest( '.cr-qna-list-q-b' ).addClass( 'cr-qna-ans-form-open' );
+			if ( window.crCaptcha ) {
+				crCaptcha.render( jQuery( this ).closest( '.cr-qna-list-q-b' ).find( '.cr-qna-list-inl-answ' ) );
+			}
 		} );
 		//show more questions and answers
 		jQuery(".cr-qna-block").on( "click", ".cr-show-more-que", function(t) {
@@ -1179,6 +1185,24 @@
 		} );
 
 		// submit a new question
+		const crQnaRequestError = function( form ) {
+			const block = form.closest( ".cr-qna-block" );
+			form.removeClass( "cr-review-form-submitting" ).addClass( "cr-review-form-res" );
+			form.find( ".cr-review-form-result span" ).text( block.data( "request-error" ) );
+			form.find( ".cr-review-form-continue" ).text( block.data( "retry" ) ).addClass( "cr-review-form-error" );
+		};
+		const crQnaCaptcha = function( form, button, callback ) {
+			const legacyKey = button.attr( "data-crcptcha" );
+			if ( ! form.find( ".cr-captcha" ).length && legacyKey ) {
+				jQuery( '<div class="cr-captcha cr-captcha-invisible"><input type="hidden" class="cr-captcha-response" /></div>' )
+					.attr( "data-crcaptcha-type", "recaptcha3" ).attr( "data-sitekey", legacyKey ).appendTo( form );
+			}
+			if ( window.crCaptcha && form.find( ".cr-captcha" ).length ) {
+				crCaptcha.consume( form, callback );
+			} else {
+				callback( '' );
+			}
+		};
 		jQuery( ".cr-qna-block .cr-qna-new-q-form" ).on( "click", ".cr-review-form-submit", function( e ) {
 			jQuery( this ).closest( ".cr-qna-new-q-form" ).find( ".cr-review-form-comment" ).removeClass( "cr-review-form-error" );
 			jQuery( this ).closest( ".cr-qna-new-q-form" ).find( ".cr-review-form-name" ).removeClass( "cr-review-form-error" );
@@ -1216,22 +1240,19 @@
 									this.closest( ".cr-qna-new-q-form" ).find( ".cr-review-form-continue" ).addClass( "cr-review-form-error" );
 								}
 							},
-							dataType: "json"
+							dataType: "json",
+							error: function() {
+								crQnaRequestError( this.closest( ".cr-qna-new-q-form" ) );
+							}
 						}
 					);
 				};
 				//
-				let cr_cptcha = jQuery(this).attr("data-crcptcha");
-				var rf = this;
-				if ( cr_cptcha && cr_cptcha.length > 0 ) {
-					grecaptcha.ready(function() {
-						grecaptcha.execute( cr_cptcha, {action: 'submit'} ).then( function(token) {
-							postQuestion( token, cr_data, rf )
-						} );
-					} );
-				} else {
-					postQuestion( '', cr_data, rf );
-				}
+				const qnaForm = jQuery( this ).closest( ".cr-qna-new-q-form" );
+				const rf = this;
+				crQnaCaptcha( qnaForm, jQuery( this ), function( token ) {
+					postQuestion( token, cr_data, rf );
+				} );
 			};
 		} );
 
@@ -1275,22 +1296,19 @@
 									this.closest( ".cr-qna-list-inl-answ" ).find( ".cr-review-form-continue" ).addClass( "cr-review-form-error" );
 								}
 							},
-							dataType: "json"
+							dataType: "json",
+							error: function() {
+								crQnaRequestError( this.closest( ".cr-qna-list-inl-answ" ) );
+							}
 						}
 					);
 				};
 				//
-				let cr_cptcha = jQuery(this).attr("data-crcptcha");
-				var rf = this;
-				if ( cr_cptcha && cr_cptcha.length > 0 && grecaptcha ) {
-					grecaptcha.ready(function() {
-						grecaptcha.execute( cr_cptcha, {action: 'submit'} ).then( function(token) {
-							postQuestion( token, cr_data, rf )
-						} );
-					} );
-				} else {
-					postQuestion( '', cr_data, rf );
-				}
+				const qnaForm = jQuery( this ).closest( ".cr-qna-list-inl-answ" );
+				const rf = this;
+				crQnaCaptcha( qnaForm, jQuery( this ), function( token ) {
+					postQuestion( token, cr_data, rf );
+				} );
 			};
 		} );
 
@@ -1880,6 +1898,9 @@
 	}
 
 	function cr_reset_qna_form( refElement ) {
+		if ( window.crCaptcha ) {
+			crCaptcha.reset( refElement.closest( ".cr-qna-new-q-form" ) );
+		}
 		// reset the comment field
 		refElement.closest( ".cr-qna-new-q-form" ).find( ".cr-review-form-comment-txt" ).val('');
 		refElement.closest( ".cr-qna-new-q-form" ).find( ".cr-review-form-comment" ).removeClass( "cr-review-form-error" );
@@ -1900,6 +1921,9 @@
 	}
 
 	function cr_reset_ans_form( refElement ) {
+		if ( window.crCaptcha ) {
+			crCaptcha.reset( refElement.closest( ".cr-qna-list-inl-answ" ) );
+		}
 		// reset the comment field
 		refElement.closest( ".cr-qna-list-inl-answ" ).find( ".cr-review-form-comment-txt" ).val("");
 		refElement.closest( ".cr-qna-list-inl-answ" ).find( ".cr-review-form-comment" ).removeClass( "cr-review-form-error" );

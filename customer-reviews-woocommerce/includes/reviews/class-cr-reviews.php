@@ -72,10 +72,11 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 			// enhanced CusRev review template
 			add_action( 'cr_review_after_comment_text', array( $this, 'display_review_image' ), 10 );
 			//
-			add_action( 'comment_form_after_fields', array( $this, 'custom_fields_terms' ) );
+			add_filter( 'comment_form_submit_field', array( $this, 'custom_fields_terms' ) );
+			add_filter( 'preprocess_comment', array( $this, 'validate_review_terms' ) );
 			if ( CR_Captcha::is_enabled() ) {
 				if ( ! is_user_logged_in() ) {
-					add_action( 'comment_form_after_fields', array( $this, 'custom_fields_captcha2' ) );
+					add_filter( 'comment_form_submit_field', array( $this, 'custom_fields_captcha2' ), 5 );
 					add_action( 'cr_review_form_before_btns', array( $this, 'display_captcha_cr' ) );
 					add_filter( 'preprocess_comment', array( $this, 'validate_captcha' ) );
 					add_action( 'wp_enqueue_scripts', array( $this, 'cr_style_2' ), 11 );
@@ -146,13 +147,12 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 			$comment_form = apply_filters( 'ivole_custom_fields_attachment', $comment_form );
 			return $comment_form;
 		}
-		public function custom_fields_captcha2() {
+		public function custom_fields_captcha2( $submit_field ) {
 			if ( 'product' !== get_post_type() ) {
-				return;
+				return $submit_field;
 			}
 			CR_Captcha::enqueue_scripts();
-			echo '<div style="clear:both;"></div>';
-			echo CR_Captcha::get_widget_html();
+			return '<div style="clear:both;"></div>' . CR_Captcha::get_widget_html() . $submit_field;
 		}
 		public function display_captcha_cr() {
 			CR_Captcha::enqueue_scripts();
@@ -162,9 +162,9 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 			echo '<div class="cr-review-form-field-error">' . __( '* Please confirm that you are not a robot', 'customer-reviews-woocommerce' ) . '</div>';
 			echo '</div>';
 		}
-		public function custom_fields_terms() {
+		public function custom_fields_terms( $submit_field ) {
 			if ( 'product' !== get_post_type() ) {
-				return;
+				return $submit_field;
 			}
 			$form_settings = CR_Forms_Settings::get_default_form_settings();
 			$cr_form_checkbox = ( 'yes' === CR_Forms_Settings::get_onsite_form_checkbox( $form_settings ) ) ? true : false;
@@ -173,16 +173,44 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 				$cr_form_checkbox_text = CR_Forms_Settings::get_default_form_onsite_checkbox_text();
 			}
 			$cr_form_checkbox_text = wp_specialchars_decode( $cr_form_checkbox_text, ENT_QUOTES );
-			if ( $cr_form_checkbox ) :
+			if ( $cr_form_checkbox ) {
+				ob_start();
 				?>
 					<div class="cr-review-form-terms">
 						<label>
-							<input type="checkbox" class="cr-review-form-checkbox" name="cr_review_form_checkbox" />
+							<input type="checkbox" class="cr-review-form-checkbox" name="cr_review_form_checkbox" value="1" required />
 							<span><?php echo $cr_form_checkbox_text; ?></span>
 						</label>
 					</div>
 				<?php
-			endif;
+				return ob_get_clean() . $submit_field;
+			}
+			return $submit_field;
+		}
+		public function validate_review_terms( $commentdata ) {
+			if (
+				is_admin() ||
+				wp_doing_ajax() ||
+				! isset( $_POST['comment_post_ID'], $commentdata['comment_post_ID'], $commentdata['comment_type'] ) ||
+				! is_scalar( $_POST['comment_post_ID'] ) ||
+				absint( $_POST['comment_post_ID'] ) !== (int) $commentdata['comment_post_ID'] ||
+				'product' !== get_post_type( $commentdata['comment_post_ID'] ) ||
+				! in_array( $commentdata['comment_type'], array( '', 'comment', 'review' ), true )
+			) {
+				return $commentdata;
+			}
+			$form_settings = CR_Forms_Settings::get_default_form_settings();
+			if (
+				'yes' === CR_Forms_Settings::get_onsite_form_checkbox( $form_settings ) &&
+				( ! isset( $_POST['cr_review_form_checkbox'] ) || '1' !== $_POST['cr_review_form_checkbox'] )
+			) {
+				wp_die(
+					__( 'Please tick the checkbox to proceed', 'customer-reviews-woocommerce' ),
+					__( 'Add Review Error', 'customer-reviews-woocommerce' ),
+					array( 'response' => 400, 'back_link' => true )
+				);
+			}
+			return $commentdata;
 		}
 		public function save_review_image( $comment_id ) {
 			if( isset( $_POST['cr-upload-images-ids'] ) && is_array( $_POST['cr-upload-images-ids'] ) ) {

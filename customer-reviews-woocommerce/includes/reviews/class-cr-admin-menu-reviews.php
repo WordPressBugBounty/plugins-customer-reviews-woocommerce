@@ -15,6 +15,7 @@ if ( ! class_exists( 'Ivole_Reviews_Admin_Menu' ) ):
 
 		private $ivole_verified_page = '';
 		private $customer_avatars = 'standard';
+		private $list_table;
 		public static $screen_id_bubble = '';
 
 		public function __construct() {
@@ -81,9 +82,7 @@ if ( ! class_exists( 'Ivole_Reviews_Admin_Menu' ) ):
 				add_filter( 'get_avatar', array( 'CR_Reviews_Grid', 'cr_get_avatar' ), 10, 5 );
 			}
 
-			$list_table = new CR_Reviews_List_Table(
-				[ 'screen' => get_current_screen(), 'avatars' => $this->customer_avatars ]
-			);
+			$list_table = $this->list_table;
 
 			$pagenum  = $list_table->get_pagenum();
 			$doaction = $list_table->current_action();
@@ -284,9 +283,12 @@ if ( ! class_exists( 'Ivole_Reviews_Admin_Menu' ) ):
 			global $wp_list_table;
 
 			if ( ! $wp_list_table ) {
-				$wp_list_table = new CR_Reviews_List_Table(
-					[ 'screen' => 'cr-reviews', 'avatars' => $this->customer_avatars ]
-				);
+				$wp_list_table = $this->list_table;
+				if ( ! $wp_list_table ) {
+					$wp_list_table = new CR_Reviews_List_Table(
+						[ 'screen' => 'toplevel_page_cr-reviews', 'avatars' => $this->customer_avatars ]
+					);
+				}
 			}
 
 			?>
@@ -462,7 +464,7 @@ if ( ! class_exists( 'Ivole_Reviews_Admin_Menu' ) ):
 
 			ob_start();
 			$wp_list_table = new CR_Reviews_List_Table(
-				[ 'screen' => 'cr-reviews', 'avatars' => $this->customer_avatars ]
+				[ 'screen' => 'toplevel_page_cr-reviews', 'avatars' => $this->customer_avatars ]
 			);
 			$wp_list_table->single_row( $comment );
 			$comment_list_item = ob_get_clean();
@@ -918,6 +920,10 @@ if ( ! class_exists( 'Ivole_Reviews_Admin_Menu' ) ):
 		}
 
 		public function display_screen_options() {
+			$this->list_table = new CR_Reviews_List_Table(
+				[ 'screen' => get_current_screen(), 'avatars' => $this->customer_avatars ]
+			);
+
 			$args = array(
 				'label' => __( 'Reviews per page', 'customer-reviews-woocommerce' ),
 				'default' => 10,

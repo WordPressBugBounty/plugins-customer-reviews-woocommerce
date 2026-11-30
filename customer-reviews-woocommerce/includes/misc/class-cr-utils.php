@@ -50,6 +50,13 @@ if ( ! class_exists( 'CR_Utils' ) ) :
 		}
 
 		/**
+		* Prevent literal text from being parsed by a later do_shortcode() pass.
+		*/
+		public static function cr_encode_shortcode_brackets( $text ) {
+			return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), (string) $text );
+		}
+
+		/**
 		* Base URL of the CusRev API. Define CR_API_URL in wp-config.php to point it
 		* at a local/dev environment
 		*/

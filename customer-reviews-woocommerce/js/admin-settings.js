@@ -13,9 +13,15 @@
 			return false;
 		});
 
-		const crCaptchaType = jQuery( '#cr_captcha_type' );
-		if ( crCaptchaType.length ) {
-			const crCaptchaKeys = jQuery( '#cr_captcha_site_key, #cr_captcha_secret_key' ).closest( 'tr' );
+		[
+			[ 'cr_captcha_type', 'cr_captcha_site_key', 'cr_captcha_secret_key' ],
+			[ 'ivole_qna_captcha_type', 'ivole_qna_captcha_site_key', 'ivole_qna_captcha_secret_key' ]
+		].forEach( function( fields ) {
+			const crCaptchaType = jQuery( '#' + fields[0] );
+			if ( ! crCaptchaType.length ) {
+				return;
+			}
+			const crCaptchaKeys = jQuery( '#' + fields[1] + ', #' + fields[2] ).closest( 'tr' );
 			const crSetLabelText = function( fieldId, text ) {
 				jQuery( 'label[for="' + fieldId + '"]' ).contents().filter( function() {
 					return 3 === this.nodeType;
@@ -24,8 +30,8 @@
 			const crToggleCaptchaKeys = function() {
 				if ( crCaptchaType.val() ) {
 					const captchaName = crCaptchaType.find( 'option:selected' ).text();
-					crSetLabelText( 'cr_captcha_site_key', cr_settings_object.captcha_site_key.replace( '%s', captchaName ) );
-					crSetLabelText( 'cr_captcha_secret_key', cr_settings_object.captcha_secret_key.replace( '%s', captchaName ) );
+					crSetLabelText( fields[1], cr_settings_object.captcha_site_key.replace( '%s', captchaName ) );
+					crSetLabelText( fields[2], cr_settings_object.captcha_secret_key.replace( '%s', captchaName ) );
 					crCaptchaKeys.show();
 				} else {
 					crCaptchaKeys.hide();
@@ -33,7 +39,7 @@
 			};
 			crToggleCaptchaKeys();
 			crCaptchaType.on( 'change', crToggleCaptchaKeys );
-		}
+		} );
 
 		jQuery( '#cr_check_duplicate_site_url' ).on( 'click', function() {
 			let button = jQuery( this );

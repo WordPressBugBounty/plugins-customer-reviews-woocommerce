@@ -823,6 +823,38 @@ if ( ! class_exists( 'CR_Settings_Admin_Menu' ) ):
 						</div>
 					<?php
 				}
+			} elseif ( 'review_extensions' === $current_tab ) {
+				if ( ! $this->is_pro_addon_activated() ) {
+					if ( $this->is_banner_hidden( 'review_extensions' ) ) {
+						return;
+					}
+					?>
+						<div class="cr-features-banner">
+								<div class="cr-features-bnr-col1">
+									<img src="<?php echo plugins_url( 'img/reminders-banner.svg', dirname( dirname( __FILE__ ) ) ) ; ?>">
+								</div>
+								<div class="cr-features-bnr-col2">
+									<div class="cr-features-bnr-title">Get more with a Pro version</div>
+									<div class="cr-features-bnr-subtitle">Install a Pro add-on to extend product reviews and customize review forms</div>
+									<div class="cr-features-bnr-uls">
+										<ul class="cr-features-bnr-ul">
+											<li>Share reviews across similar products</li>
+											<li>Add titles to on-site reviews</li>
+										</ul>
+										<ul class="cr-features-bnr-ul">
+											<li>Enable reviewer geolocation on on-site review forms</li>
+											<li>Customize locally hosted aggregated review forms</li>
+										</ul>
+									</div>
+									<div class="cr-features-bnr-other">And other powerful features...</div>
+									<div class="cr-features-bnr-buttons">
+										<a class="button cr-features-bnr-pricing" href="https://www.cusrev.com/business/pricing.html?utm_source=wp_plugin&utm_medium=review_extensions" target="_blank" rel="noopener noreferrer">See pricing<img src="<?php esc_attr_e( untrailingslashit( plugin_dir_url( dirname( dirname( __FILE__ ) ) ) ) . '/img/external-link-2.svg' ); ?>"></a>
+										<a class="cr-features-bnr-hide" href="#" data-banner="review_extensions">Hide this message</a>
+									</div>
+								</div>
+						</div>
+					<?php
+				}
 			} elseif ( 'forms' === $current_tab ) {
 				if ( ! $this->is_pro_addon_activated() ) {
 					if ( $this->is_banner_hidden( 'forms' ) ) {

@@ -96,6 +96,7 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 					if( !empty( $body2->order->display_name ) ) {
 						$customer_name = strval( $body2->order->display_name );
 					}
+					$customer_name = sanitize_text_field( $customer_name );
 
 					//settings for moderation of reviews
 					$comment_approved = 1;

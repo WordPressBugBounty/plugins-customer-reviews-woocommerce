@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Customer Reviews for WooCommerce 5.129.0\n"
+"Project-Id-Version: Customer Reviews for WooCommerce 5.130.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/customer-reviews-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-15T22:00:28+00:00\n"
+"POT-Creation-Date: 2026-11-29T23:05:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: customer-reviews-woocommerce\n"
@@ -110,8 +110,8 @@ msgstr ""
 #: includes/qna/class-cr-admin-menu-qna.php:217
 #: includes/reminders/class-cr-manual.php:614
 #: includes/reminders/class-cr-manual.php:637
-#: includes/reviews/class-cr-admin-menu-reviews.php:247
-#: includes/reviews/class-cr-admin-menu-reviews.php:256
+#: includes/reviews/class-cr-admin-menu-reviews.php:246
+#: includes/reviews/class-cr-admin-menu-reviews.php:255
 #: includes/reviews/class-cr-reviews-media-meta-box.php:100
 #: includes/reviews/class-cr-reviews-media-meta-box.php:129
 #: includes/settings/class-cr-admin-menu-settings.php:141
@@ -128,8 +128,8 @@ msgstr ""
 #: includes/qna/class-cr-admin-menu-qna.php:218
 #: includes/reminders/class-cr-manual.php:615
 #: includes/reminders/class-cr-manual.php:638
-#: includes/reviews/class-cr-admin-menu-reviews.php:248
-#: includes/reviews/class-cr-admin-menu-reviews.php:257
+#: includes/reviews/class-cr-admin-menu-reviews.php:247
+#: includes/reviews/class-cr-admin-menu-reviews.php:256
 #: includes/reviews/class-cr-reviews-media-meta-box.php:99
 #: includes/reviews/class-cr-reviews-media-meta-box.php:128
 #: includes/settings/class-cr-admin-menu-settings.php:142
@@ -242,14 +242,14 @@ msgid "Revenue attributed to purchases influenced by product recommendations sho
 msgstr ""
 
 #: includes/blocks/class-cr-all-reviews.php:521
-#: includes/blocks/class-cr-all-reviews.php:568
+#: includes/blocks/class-cr-all-reviews.php:569
 #: templates/cr-ajax-product-reviews.php:130
 #: templates/reviews-grid.php:340
 msgid "Sorry, no reviews match your current selections"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:563
-#: includes/blocks/class-cr-all-reviews.php:683
+#: includes/blocks/class-cr-all-reviews.php:564
+#: includes/blocks/class-cr-all-reviews.php:684
 #: includes/reviews/class-cr-ajax-reviews.php:328
 #: includes/reviews/class-cr-ajax-reviews.php:425
 #: includes/reviews/class-cr-ajax-reviews.php:506
@@ -259,185 +259,186 @@ msgstr ""
 msgid "Show more reviews (%d)"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:963
+#: includes/blocks/class-cr-all-reviews.php:964
 #: includes/blocks/class-cr-reviews-grid.php:985
-#: includes/reviews/class-cr-reviews.php:525
+#: includes/reviews/class-cr-reviews.php:553
 #, php-format
 msgid "Based on %s review"
 msgid_plural "Based on %s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/class-cr-all-reviews.php:984
+#: includes/blocks/class-cr-all-reviews.php:985
 #: includes/blocks/class-cr-reviews-grid.php:1007
-#: includes/reviews/class-cr-reviews.php:1772
+#: includes/reviews/class-cr-reviews.php:1800
 #: templates/cr-review-form.php:31
 msgid "Add a review"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1158
-#: includes/reviews/class-cr-reviews.php:1606
+#: includes/blocks/class-cr-all-reviews.php:1159
+#: includes/reviews/class-cr-reviews.php:1634
 msgid "Sort reviews"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1160
-#: includes/reviews/class-cr-reviews.php:1608
+#: includes/blocks/class-cr-all-reviews.php:1161
+#: includes/reviews/class-cr-reviews.php:1636
 msgid "Most Recent"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1163
-#: includes/reviews/class-cr-reviews.php:1612
+#: includes/blocks/class-cr-all-reviews.php:1164
+#: includes/reviews/class-cr-reviews.php:1640
 msgid "Most Helpful"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1166
+#: includes/blocks/class-cr-all-reviews.php:1167
 msgid "Most Media"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1181
+#: includes/blocks/class-cr-all-reviews.php:1182
 #, php-format
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/class-cr-all-reviews.php:1187
+#: includes/blocks/class-cr-all-reviews.php:1188
 #: includes/blocks/class-cr-reviews-grid.php:1016
-#: includes/reviews/class-cr-reviews.php:550
+#: includes/reviews/class-cr-reviews.php:578
 #, php-format
 msgid "See all %d review"
 msgid_plural "See all %d reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/class-cr-all-reviews.php:1205
+#: includes/blocks/class-cr-all-reviews.php:1206
 #, php-format
 msgid "%d-%d of %d review (%s). %s"
 msgid_plural "%d-%d of %d reviews (%s). %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/class-cr-all-reviews.php:1214
+#: includes/blocks/class-cr-all-reviews.php:1215
 #, php-format
 msgid "%d-%d of %d review"
 msgid_plural "%d-%d of %d reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/class-cr-all-reviews.php:1223
+#: includes/blocks/class-cr-all-reviews.php:1224
 #, php-format
 msgid "0 of 0 reviews (%s). %s"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1228
+#: includes/blocks/class-cr-all-reviews.php:1229
 msgid "0 of 0 reviews"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1239
+#: includes/blocks/class-cr-all-reviews.php:1240
 #: includes/reminders/class-cr-local-forms.php:222
 #: templates/cr-ajax-product-reviews.php:151
 msgid "Add photos or video to your review"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1306
+#: includes/blocks/class-cr-all-reviews.php:1307
 msgid "Data validation error"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1307
+#: includes/blocks/class-cr-all-reviews.php:1308
 #: includes/qna/class-cr-admin-menu-qna.php:222
-#: includes/qna/class-cr-qna.php:183
+#: includes/qna/class-cr-qna.php:186
 #: includes/reminders/class-cr-manual.php:631
-#: includes/reviews/class-cr-admin-menu-reviews.php:252
-#: includes/reviews/class-cr-reviews.php:438
+#: includes/reviews/class-cr-admin-menu-reviews.php:251
+#: includes/reviews/class-cr-reviews.php:466
 msgid "OK"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1314
+#: includes/blocks/class-cr-all-reviews.php:1315
 #: templates/cr-review-form.php:78
 msgid "Currently, we are not accepting new reviews"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1338
+#: includes/blocks/class-cr-all-reviews.php:1339
 #: templates/cr-review-form.php:61
 msgid "You must be logged in to post a review"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1374
+#: includes/blocks/class-cr-all-reviews.php:1375
 msgid "Only customers who have placed an order may leave a review. Please use the same email address as in your order."
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1375
+#: includes/blocks/class-cr-all-reviews.php:1376
 msgid "Only customers who have purchased this product may leave a review. Please use the same email address as in your order for this product."
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1402
+#: includes/blocks/class-cr-all-reviews.php:1403
 msgid "Your review could not be added"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1403
+#: includes/blocks/class-cr-all-reviews.php:1404
 #: includes/qna/class-cr-admin-menu-qna.php:221
-#: includes/qna/class-cr-qna.php:185
-#: includes/reviews/class-cr-admin-menu-reviews.php:251
+#: includes/qna/class-cr-qna.php:188
+#: includes/reviews/class-cr-admin-menu-reviews.php:250
+#: templates/qna-tab.php:22
 msgid "Try again"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1404
+#: includes/blocks/class-cr-all-reviews.php:1405
 msgid "Your review has been successfully added"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1405
-#: includes/qna/class-cr-qna.php:186
+#: includes/blocks/class-cr-all-reviews.php:1406
+#: includes/qna/class-cr-qna.php:189
 #: templates/cr-review-form.php:209
-#: templates/qna-list.php:202
-#: templates/qna-tab.php:116
+#: templates/qna-list.php:207
+#: templates/qna-tab.php:121
 msgid "Continue"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1432
+#: includes/blocks/class-cr-all-reviews.php:1433
 msgid "Error: no shop page configured in WooCommerce settings (WooCommerce > Settings > Products > Shop page)"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1434
+#: includes/blocks/class-cr-all-reviews.php:1435
 #, php-format
 msgid "Error: no product with ID %d found"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1470
+#: includes/blocks/class-cr-all-reviews.php:1471
 msgid "Error: attachment of media files is disabled in the settings"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1477
+#: includes/blocks/class-cr-all-reviews.php:1478
 msgid "Error: nonce validation failed. Please refresh the page and try again."
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1486
+#: includes/blocks/class-cr-all-reviews.php:1487
 msgid "Currently, we are not accepting new reviews or media files"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1505
+#: includes/blocks/class-cr-all-reviews.php:1506
 msgid "You must be logged in to upload media files"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1515
+#: includes/blocks/class-cr-all-reviews.php:1516
 #: includes/reminders/class-cr-local-forms-ajax.php:141
 #: includes/reminders/class-cr-local-forms.php:163
-#: includes/reviews/class-cr-reviews.php:407
+#: includes/reviews/class-cr-reviews.php:435
 #, php-format
 msgid "The file cannot be uploaded because its size exceeds the limit of %d MB"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1524
+#: includes/blocks/class-cr-all-reviews.php:1525
 #: includes/reminders/class-cr-local-forms-ajax.php:150
 #: includes/reminders/class-cr-local-forms.php:164
-#: includes/reviews/class-cr-reviews.php:405
-#: includes/reviews/class-cr-reviews.php:1471
+#: includes/reviews/class-cr-reviews.php:433
+#: includes/reviews/class-cr-reviews.php:1499
 msgid "Error: accepted file types are PNG, JPG, JPEG, GIF, MP4, MPEG, OGG, WEBM, MOV, AVI"
 msgstr ""
 
 #: includes/blocks/class-cr-reviews-grid.php:409
 #: includes/blocks/class-cr-reviews-slider.php:315
-#: includes/reviews/class-cr-admin-menu-reviews.php:663
-#: includes/reviews/class-cr-reviews-list-table.php:1265
+#: includes/reviews/class-cr-admin-menu-reviews.php:665
+#: includes/reviews/class-cr-reviews-list-table.php:1262
 #: templates/cr-review.php:123
 msgid "Verified owner"
 msgstr ""
@@ -450,11 +451,11 @@ msgstr ""
 #: includes/blocks/class-cr-reviews-slider.php:321
 #: includes/blocks/class-cr-reviews-slider.php:326
 #: includes/blocks/class-cr-reviews-slider.php:328
-#: includes/reviews/class-cr-reviews-list-table.php:655
-#: includes/reviews/class-cr-reviews.php:1053
-#: includes/reviews/class-cr-reviews.php:1055
-#: includes/reviews/class-cr-reviews.php:1122
-#: includes/reviews/class-cr-reviews.php:1124
+#: includes/reviews/class-cr-reviews-list-table.php:652
+#: includes/reviews/class-cr-reviews.php:1081
+#: includes/reviews/class-cr-reviews.php:1083
+#: includes/reviews/class-cr-reviews.php:1150
+#: includes/reviews/class-cr-reviews.php:1152
 msgid "Verified review"
 msgstr ""
 
@@ -462,13 +463,13 @@ msgstr ""
 #: includes/blocks/class-cr-reviews-grid.php:423
 #: includes/blocks/class-cr-reviews-slider.php:322
 #: includes/blocks/class-cr-reviews-slider.php:329
-#: includes/reviews/class-cr-reviews.php:1064
-#: includes/reviews/class-cr-reviews.php:1133
+#: includes/reviews/class-cr-reviews.php:1092
+#: includes/reviews/class-cr-reviews.php:1161
 msgid "view original"
 msgstr ""
 
 #: includes/blocks/class-cr-reviews-grid.php:1015
-#: includes/reviews/class-cr-reviews.php:549
+#: includes/reviews/class-cr-reviews.php:577
 #, php-format
 msgid "Showing %1$d of %2$d review (%3$d star). "
 msgid_plural "Showing %1$d of %2$d reviews (%3$d star). "
@@ -651,7 +652,7 @@ msgstr ""
 #: includes/emails/class-cr-woo-emails.php:79
 #: includes/emails/class-cr-woo-emails.php:155
 #: includes/misc/class-cr-wpml.php:12
-#: includes/reviews/class-cr-reviews-list-table.php:438
+#: includes/reviews/class-cr-reviews-list-table.php:435
 #: blocks/build/email-review-button/index.js:1
 #: blocks/src/email-review-button/edit.js:8
 #: blocks/src/email-review-button/edit.js:17
@@ -841,10 +842,10 @@ msgstr ""
 
 #: includes/google/class-cr-admin-menu-product-feed.php:233
 #: includes/google/class-cr-product-feed-reviews.php:31
-#: includes/reviews/class-cr-admin-menu-reviews.php:54
 #: includes/reviews/class-cr-admin-menu-reviews.php:55
-#: includes/reviews/class-cr-admin-menu-reviews.php:65
+#: includes/reviews/class-cr-admin-menu-reviews.php:56
 #: includes/reviews/class-cr-admin-menu-reviews.php:66
+#: includes/reviews/class-cr-admin-menu-reviews.php:67
 #: includes/settings/class-cr-admin-menu-settings.php:182
 #: includes/settings/class-cr-settings-trust-badges.php:265
 #: admin/build/index.js:1
@@ -1625,7 +1626,7 @@ msgstr ""
 #: includes/reminders/class-cr-manual.php:625
 #: includes/reminders/class-cr-reminders-list-table.php:194
 #: includes/reminders/class-cr-reminders-list-table.php:399
-#: includes/reviews/class-cr-admin-menu-reviews.php:249
+#: includes/reviews/class-cr-admin-menu-reviews.php:248
 #: includes/reviews/class-cr-custom-questions.php:270
 #: includes/reviews/class-cr-custom-questions.php:293
 #: includes/settings/class-cr-settings-forms-rating.php:186
@@ -1633,8 +1634,8 @@ msgstr ""
 #: includes/settings/class-cr-settings-forms.php:708
 #: includes/settings/class-cr-settings-forms.php:735
 #: templates/cr-review-form.php:203
-#: templates/qna-list.php:197
-#: templates/qna-tab.php:111
+#: templates/qna-list.php:202
+#: templates/qna-tab.php:116
 msgid "Cancel"
 msgstr ""
 
@@ -2317,7 +2318,7 @@ msgstr ""
 
 #: includes/misc/class-cr-admin-menu-diagnostics.php:312
 #: includes/qna/class-cr-qna-list-table.php:436
-#: includes/reviews/class-cr-reviews-list-table.php:442
+#: includes/reviews/class-cr-reviews-list-table.php:439
 msgid "Product"
 msgstr ""
 
@@ -2341,27 +2342,27 @@ msgstr ""
 msgid "Last Occurrence"
 msgstr ""
 
-#: includes/misc/class-cr-captcha.php:26
+#: includes/misc/class-cr-captcha.php:27
 msgid "No captcha"
 msgstr ""
 
-#: includes/misc/class-cr-captcha.php:27
+#: includes/misc/class-cr-captcha.php:28
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: includes/misc/class-cr-captcha.php:28
+#: includes/misc/class-cr-captcha.php:29
 msgid "hCaptcha"
 msgstr ""
 
-#: includes/misc/class-cr-captcha.php:29
+#: includes/misc/class-cr-captcha.php:30
 msgid "reCAPTCHA V2"
 msgstr ""
 
-#: includes/misc/class-cr-captcha.php:30
+#: includes/misc/class-cr-captcha.php:31
 msgid "reCAPTCHA V3"
 msgstr ""
 
-#: includes/misc/class-cr-captcha.php:195
+#: includes/misc/class-cr-captcha.php:226
 msgid "Please confirm that you are not a robot"
 msgstr ""
 
@@ -2428,7 +2429,7 @@ msgstr ""
 
 #: includes/qna/class-cr-admin-menu-qna.php:38
 #: includes/qna/class-cr-admin-menu-qna.php:39
-#: includes/qna/class-cr-qna.php:43
+#: includes/qna/class-cr-qna.php:41
 #: includes/qna/class-cr-settings-qna.php:34
 #: templates/qna-tab.php:23
 msgid "Q & A"
@@ -2439,29 +2440,29 @@ msgid "Questions and answers per page"
 msgstr ""
 
 #: includes/qna/class-cr-admin-menu-qna.php:215
-#: includes/reviews/class-cr-admin-menu-reviews.php:245
+#: includes/reviews/class-cr-admin-menu-reviews.php:244
 msgid "Uploading..."
 msgstr ""
 
 #: includes/qna/class-cr-admin-menu-qna.php:216
-#: includes/reviews/class-cr-admin-menu-reviews.php:246
+#: includes/reviews/class-cr-admin-menu-reviews.php:245
 #: includes/reviews/class-cr-reviews-media-meta-box.php:98
 #: includes/reviews/class-cr-reviews-media-meta-box.php:127
 msgid "Detach?"
 msgstr ""
 
 #: includes/qna/class-cr-admin-menu-qna.php:220
-#: includes/reviews/class-cr-admin-menu-reviews.php:250
+#: includes/reviews/class-cr-admin-menu-reviews.php:249
 msgid "Downloading..."
 msgstr ""
 
 #: includes/qna/class-cr-admin-menu-qna.php:223
-#: includes/reviews/class-cr-admin-menu-reviews.php:253
+#: includes/reviews/class-cr-admin-menu-reviews.php:252
 msgid "Cancelling..."
 msgstr ""
 
 #: includes/qna/class-cr-admin-menu-qna.php:224
-#: includes/reviews/class-cr-admin-menu-reviews.php:254
+#: includes/reviews/class-cr-admin-menu-reviews.php:253
 msgid "Downloading of media file(s) was cancelled."
 msgstr ""
 
@@ -2484,7 +2485,7 @@ msgstr ""
 #: includes/qna/class-cr-qna-list-table.php:431
 #: includes/reminders/class-cr-reminders-list-table.php:210
 #: includes/reminders/class-cr-reminders-log-table.php:91
-#: includes/reviews/class-cr-reviews-list-table.php:437
+#: includes/reviews/class-cr-reviews-list-table.php:434
 msgid "Customer"
 msgstr ""
 
@@ -2493,12 +2494,12 @@ msgid "Question / Answer"
 msgstr ""
 
 #: includes/qna/class-cr-qna-list-table.php:439
-#: includes/reviews/class-cr-reviews-list-table.php:445
+#: includes/reviews/class-cr-reviews-list-table.php:442
 msgid "Submitted On"
 msgstr ""
 
 #: includes/qna/class-cr-qna-list-table.php:677
-#: includes/reviews/class-cr-reviews-list-table.php:859
+#: includes/reviews/class-cr-reviews-list-table.php:856
 #, php-format
 msgid "In reply to %s"
 msgstr ""
@@ -2516,159 +2517,163 @@ msgstr ""
 msgid "This is the internal reference number for an answer"
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:47
+#: includes/qna/class-cr-qna.php:45
 #, php-format
 msgid "Q & A (%d)"
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:182
+#: includes/qna/class-cr-qna.php:185
 msgid "Data validation error."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:214
-msgid "reCAPTCHA score is below the threshold."
+#: includes/qna/class-cr-qna.php:215
+msgid "Captcha verification failed. Please try again."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:219
-#, php-format
-msgid "reCAPTCHA validation error (%s)."
-msgstr ""
-
-#: includes/qna/class-cr-qna.php:225
-msgid "reCAPTCHA response is missing."
-msgstr ""
-
-#: includes/qna/class-cr-qna.php:267
+#: includes/qna/class-cr-qna.php:257
 msgid "An error when adding the answer."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:268
+#: includes/qna/class-cr-qna.php:258
 msgid "The answer was successfully added."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:270
+#: includes/qna/class-cr-qna.php:260
 msgid "An error when adding the question."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:271
+#: includes/qna/class-cr-qna.php:261
 msgid "The question was successfully added."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:294
+#: includes/qna/class-cr-qna.php:284
 msgid "Nonce validation error"
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:298
+#: includes/qna/class-cr-qna.php:288
 msgid "No authorization to ask or answer questions"
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:872
+#: includes/qna/class-cr-qna.php:863
 msgid "A similar answer has already been provided. Please rephrase your answer."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:874
+#: includes/qna/class-cr-qna.php:865
 msgid "A similar question has already been asked. Please rephrase your question."
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:86
-#: includes/qna/class-cr-settings-qna.php:92
+#: includes/qna/class-cr-settings-qna.php:48
+msgid "Error: Invalid captcha service."
+msgstr ""
+
+#: includes/qna/class-cr-settings-qna.php:57
+#: includes/settings/class-cr-settings-forms.php:155
+msgid "Error: Both the Site Key and the Secret Key are required for a captcha to function properly"
+msgstr ""
+
+#: includes/qna/class-cr-settings-qna.php:101
+#: includes/qna/class-cr-settings-qna.php:107
 #: includes/qna/cr-qna-admin-page.php:4
 msgid "Questions and Answers"
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:88
+#: includes/qna/class-cr-settings-qna.php:103
 msgid "Add a tab with questions and answers to product pages on your website. Let your prospective customers ask questions about products and view questions asked by others. Boost sales by answering the questions and making sure that prospective customers have all the information available to make a purchase decision."
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:93
+#: includes/qna/class-cr-settings-qna.php:108
 msgid "Enable this option to display a tab with questions and answers on product pages."
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:103
+#: includes/qna/class-cr-settings-qna.php:118
 msgid "Q & A Permissions"
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:104
+#: includes/qna/class-cr-settings-qna.php:119
 msgid "Specify permissions for asking and answering questions using Q & A forms."
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:109
+#: includes/qna/class-cr-settings-qna.php:124
 msgid "Nobody can ask or answer questions"
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:110
+#: includes/qna/class-cr-settings-qna.php:125
 msgid "Users must be registered and logged in"
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:111
+#: includes/qna/class-cr-settings-qna.php:126
 msgid "Anyone can ask or answer questions"
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:116
+#: includes/qna/class-cr-settings-qna.php:131
 #: includes/settings/class-cr-settings-forms.php:299
 msgid "Login URL"
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:120
+#: includes/qna/class-cr-settings-qna.php:135
 #, php-format
 msgid "Customize the URL for the login button on Q & A forms. You can override the default URL returned by the WordPress %1$s function with a custom URL specified in this field. If left blank, the standard URL %2$s will be used."
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:130
-msgid "reCAPTCHA v3 for Q & A"
-msgstr ""
-
-#: includes/qna/class-cr-settings-qna.php:131
-msgid "Enable reCAPTCHA v3 to eliminate SPAM questions and answers. You must enter a Site Key and a Secret Key in the fields below, if you want to use reCAPTCHA. You will receive these keys after registration at reCAPTCHA website."
-msgstr ""
-
-#: includes/qna/class-cr-settings-qna.php:137
-msgid "reCAPTCHA v3 Site Key"
-msgstr ""
-
-#: includes/qna/class-cr-settings-qna.php:139
-msgid "If you would like to use reCAPTCHA v3, insert here the Site Key that you will receive after registration at the reCAPTCHA website."
-msgstr ""
-
 #: includes/qna/class-cr-settings-qna.php:145
-msgid "reCAPTCHA v3 Secret Key"
+msgid "Captcha for Q & A"
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:147
-msgid "If you would like to use reCAPTCHA v3, insert here the Secret Key that you will receive after registration at the reCAPTCHA website."
+#: includes/qna/class-cr-settings-qna.php:146
+msgid "Select a captcha service to prevent spam questions and answers. Enter the Site Key and Secret Key provided by the selected service."
 msgstr ""
 
 #: includes/qna/class-cr-settings-qna.php:154
-msgid "Terms and Privacy Checkbox"
+#: includes/settings/class-cr-settings-forms.php:323
+msgid "Captcha site key"
+msgstr ""
+
+#: includes/qna/class-cr-settings-qna.php:156
+#: includes/settings/class-cr-settings-forms.php:325
+msgid "Insert here the Site Key that you will receive after registration at the website of the selected captcha service."
 msgstr ""
 
 #: includes/qna/class-cr-settings-qna.php:162
-msgid "Terms and Privacy Checkbox Label"
+#: includes/settings/class-cr-settings-forms.php:332
+msgid "Captcha secret key"
 msgstr ""
 
 #: includes/qna/class-cr-settings-qna.php:164
+#: includes/settings/class-cr-settings-forms.php:334
+msgid "Insert here the Secret Key that you will receive after registration at the website of the selected captcha service."
+msgstr ""
+
+#: includes/qna/class-cr-settings-qna.php:171
+msgid "Terms and Privacy Checkbox"
+msgstr ""
+
+#: includes/qna/class-cr-settings-qna.php:179
+msgid "Terms and Privacy Checkbox Label"
+msgstr ""
+
+#: includes/qna/class-cr-settings-qna.php:181
 #: includes/settings/class-cr-settings-forms.php:351
 msgid "Tailor the text to be shown alongside the Terms and Privacy checkbox. Incorporate links directing users to the Terms and Conditions and Privacy Policy pages on your website."
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:171
+#: includes/qna/class-cr-settings-qna.php:188
 msgid "Display Count of Answered Questions"
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:172
+#: includes/qna/class-cr-settings-qna.php:189
 msgid "Enable this option to display the count of answered questions next to the product rating and under the product name."
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:178
+#: includes/qna/class-cr-settings-qna.php:195
 msgid "Reply Notifications"
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:179
+#: includes/qna/class-cr-settings-qna.php:196
 #, php-format
 msgid "Enable this option to send notifications when somebody replies to a question. The template of notifications can be configured on the <a href=\"%s\">Emails</a> tab."
 msgstr ""
 
-#: includes/qna/class-cr-settings-qna.php:297
+#: includes/qna/class-cr-settings-qna.php:316
 msgid "Add a checkbox for people to accept your Terms and Conditions, Privacy Policy, and any other legal agreements required in your jurisdiction before asking or answering a question."
 msgstr ""
 
@@ -2775,7 +2780,7 @@ msgstr ""
 
 #: includes/reminders/class-cr-local-forms.php:192
 #: includes/reviews/class-cr-custom-questions.php:624
-#: includes/reviews/class-cr-reviews.php:1768
+#: includes/reviews/class-cr-reviews.php:1796
 #: includes/settings/class-cr-settings-forms-rating.php:64
 #: includes/settings/class-cr-settings-forms-rating.php:161
 #: blocks/build/reviews-grid/index.js:12
@@ -2800,8 +2805,8 @@ msgstr ""
 
 #: includes/reminders/class-cr-local-forms.php:260
 #: templates/cr-review-form.php:199
-#: templates/qna-list.php:193
-#: templates/qna-tab.php:107
+#: templates/qna-list.php:198
+#: templates/qna-tab.php:112
 msgid "Submit"
 msgstr ""
 
@@ -3117,13 +3122,13 @@ msgid "Print"
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:663
-#: includes/reviews/class-cr-reviews-list-table.php:1097
-#: includes/reviews/class-cr-reviews-list-table.php:1121
+#: includes/reviews/class-cr-reviews-list-table.php:1094
+#: includes/reviews/class-cr-reviews-list-table.php:1118
 #: includes/reviews/class-cr-reviews-media-meta-box.php:76
 #: includes/reviews/class-cr-reviews-media-meta-box.php:140
-#: includes/reviews/class-cr-reviews.php:291
-#: includes/reviews/class-cr-reviews.php:313
-#: includes/reviews/class-cr-reviews.php:1356
+#: includes/reviews/class-cr-reviews.php:319
+#: includes/reviews/class-cr-reviews.php:341
+#: includes/reviews/class-cr-reviews.php:1384
 msgid "Close"
 msgstr ""
 
@@ -3361,102 +3366,102 @@ msgid_plural "Form Opened <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:255
+#: includes/reviews/class-cr-admin-menu-reviews.php:254
 msgid "Would you like to remove verification from this review?"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:302
+#: includes/reviews/class-cr-admin-menu-reviews.php:304
 msgid "Reply to Review"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:376
+#: includes/reviews/class-cr-admin-menu-reviews.php:378
 #, php-format
 msgid "Publish a copy of your reply to <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">CusRev</a> portal"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:378
+#: includes/reviews/class-cr-admin-menu-reviews.php:380
 msgid "CusRev (Customer Reviews) portal"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:379
+#: includes/reviews/class-cr-admin-menu-reviews.php:381
 msgid "plugin's settings"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:380
+#: includes/reviews/class-cr-admin-menu-reviews.php:382
 #, php-format
 msgid "A copy of this reply will not be published on %1$s because no license key was entered in the %2$s. A license key (free or professional) is used as a secret token for additional security when communicating with CusRev service."
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:506
+#: includes/reviews/class-cr-admin-menu-reviews.php:508
 msgid "Review Title"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:522
+#: includes/reviews/class-cr-admin-menu-reviews.php:524
 msgid "Reviewer Type"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:538
+#: includes/reviews/class-cr-admin-menu-reviews.php:540
 msgid "Review Location"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:549
+#: includes/reviews/class-cr-admin-menu-reviews.php:551
 msgid "Customer Reviews (CR)"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:562
+#: includes/reviews/class-cr-admin-menu-reviews.php:564
 msgid "Answers to Custom Questions"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:586
 #: includes/reviews/class-cr-admin-menu-reviews.php:588
-#: includes/reviews/class-cr-admin-menu-reviews.php:595
+#: includes/reviews/class-cr-admin-menu-reviews.php:590
 #: includes/reviews/class-cr-admin-menu-reviews.php:597
-#: includes/reviews/class-cr-admin-menu-reviews.php:604
+#: includes/reviews/class-cr-admin-menu-reviews.php:599
 #: includes/reviews/class-cr-admin-menu-reviews.php:606
-#: includes/reviews/class-cr-admin-menu-reviews.php:613
+#: includes/reviews/class-cr-admin-menu-reviews.php:608
 #: includes/reviews/class-cr-admin-menu-reviews.php:615
-#: includes/reviews/class-cr-reviews-list-table.php:875
-#: includes/reviews/class-cr-reviews-list-table.php:877
-#: includes/reviews/class-cr-reviews-list-table.php:892
-#: includes/reviews/class-cr-reviews-list-table.php:894
-#: includes/reviews/class-cr-reviews-list-table.php:909
-#: includes/reviews/class-cr-reviews-list-table.php:911
-#: includes/reviews/class-cr-reviews-list-table.php:926
-#: includes/reviews/class-cr-reviews-list-table.php:928
+#: includes/reviews/class-cr-admin-menu-reviews.php:617
+#: includes/reviews/class-cr-reviews-list-table.php:872
+#: includes/reviews/class-cr-reviews-list-table.php:874
+#: includes/reviews/class-cr-reviews-list-table.php:889
+#: includes/reviews/class-cr-reviews-list-table.php:891
+#: includes/reviews/class-cr-reviews-list-table.php:906
+#: includes/reviews/class-cr-reviews-list-table.php:908
+#: includes/reviews/class-cr-reviews-list-table.php:923
+#: includes/reviews/class-cr-reviews-list-table.php:925
 msgid "CusRev portal"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:590
-#: includes/reviews/class-cr-reviews-list-table.php:882
+#: includes/reviews/class-cr-admin-menu-reviews.php:592
+#: includes/reviews/class-cr-reviews-list-table.php:879
 #, php-format
 msgid "A verified copy of this reply was published on %s"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:599
-#: includes/reviews/class-cr-reviews-list-table.php:899
+#: includes/reviews/class-cr-admin-menu-reviews.php:601
+#: includes/reviews/class-cr-reviews-list-table.php:896
 #, php-format
 msgid "This reply was originally posted on %s. If this copy of the reply is edited, the original reply will NOT be updated. Only the customer can edit the original reply on CusRev portal."
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:608
-#: includes/reviews/class-cr-reviews-list-table.php:916
+#: includes/reviews/class-cr-admin-menu-reviews.php:610
+#: includes/reviews/class-cr-reviews-list-table.php:913
 #, php-format
 msgid "This reply was originally posted on %s. This copy of the reply was modified and might be different from the original published on CusRev portal."
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:617
-#: includes/reviews/class-cr-reviews-list-table.php:933
+#: includes/reviews/class-cr-admin-menu-reviews.php:619
+#: includes/reviews/class-cr-reviews-list-table.php:930
 #, php-format
 msgid "A verified copy published on %s could not be updated because it is not the last reply for the review. The verified copy might be different from this reply."
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:620
-#: includes/reviews/class-cr-reviews-list-table.php:939
+#: includes/reviews/class-cr-admin-menu-reviews.php:622
+#: includes/reviews/class-cr-reviews-list-table.php:936
 msgid "Reply could not be published to CusRev portal. Error "
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:651
-#: includes/reviews/class-cr-reviews-list-table.php:1268
+#: includes/reviews/class-cr-admin-menu-reviews.php:653
+#: includes/reviews/class-cr-reviews-list-table.php:1265
 #: templates/cr-review.php:126
 #: templates/reviews-grid.php:142
 #: templates/reviews-grid.php:267
@@ -3464,849 +3469,849 @@ msgstr ""
 msgid "Reviewer"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:670
-#: includes/reviews/class-cr-admin-menu-reviews.php:679
-#: includes/reviews/class-cr-reviews-list-table.php:1251
+#: includes/reviews/class-cr-admin-menu-reviews.php:672
+#: includes/reviews/class-cr-admin-menu-reviews.php:681
+#: includes/reviews/class-cr-reviews-list-table.php:1248
 #: templates/cr-review.php:111
 #: templates/reviews-grid.php:263
 msgid "Store manager"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:709
+#: includes/reviews/class-cr-admin-menu-reviews.php:711
 msgid "Select a country"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:713
+#: includes/reviews/class-cr-admin-menu-reviews.php:715
 msgid "Country"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:724
+#: includes/reviews/class-cr-admin-menu-reviews.php:726
 msgid "Location"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:741
+#: includes/reviews/class-cr-admin-menu-reviews.php:743
 msgid "This reply was originally posted on CusRev portal. This copy of the reply was modified and might be different from the original reply published on CusRev portal."
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:780
-#: includes/reviews/class-cr-reviews-list-table.php:783
+#: includes/reviews/class-cr-admin-menu-reviews.php:782
+#: includes/reviews/class-cr-reviews-list-table.php:780
 msgid "Feature"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:786
-#: includes/reviews/class-cr-reviews-list-table.php:785
+#: includes/reviews/class-cr-admin-menu-reviews.php:788
+#: includes/reviews/class-cr-reviews-list-table.php:782
 msgid "Unfeature"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:922
+#: includes/reviews/class-cr-admin-menu-reviews.php:928
 msgid "Reviews per page"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:940
+#: includes/reviews/class-cr-admin-menu-reviews.php:946
 msgid "Afghanistan"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:941
+#: includes/reviews/class-cr-admin-menu-reviews.php:947
 msgid "Aland Islands"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:942
+#: includes/reviews/class-cr-admin-menu-reviews.php:948
 msgid "Albania"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:943
+#: includes/reviews/class-cr-admin-menu-reviews.php:949
 msgid "Algeria"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:944
+#: includes/reviews/class-cr-admin-menu-reviews.php:950
 msgid "American Samoa"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:945
+#: includes/reviews/class-cr-admin-menu-reviews.php:951
 msgid "Andorra"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:946
+#: includes/reviews/class-cr-admin-menu-reviews.php:952
 msgid "Angola"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:947
+#: includes/reviews/class-cr-admin-menu-reviews.php:953
 msgid "Anguilla"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:948
+#: includes/reviews/class-cr-admin-menu-reviews.php:954
 msgid "Antarctica"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:949
+#: includes/reviews/class-cr-admin-menu-reviews.php:955
 msgid "Antigua and Barbuda"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:950
+#: includes/reviews/class-cr-admin-menu-reviews.php:956
 msgid "Argentina"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:951
+#: includes/reviews/class-cr-admin-menu-reviews.php:957
 msgid "Armenia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:952
+#: includes/reviews/class-cr-admin-menu-reviews.php:958
 msgid "Aruba"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:953
+#: includes/reviews/class-cr-admin-menu-reviews.php:959
 msgid "Australia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:954
+#: includes/reviews/class-cr-admin-menu-reviews.php:960
 msgid "Austria"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:955
+#: includes/reviews/class-cr-admin-menu-reviews.php:961
 msgid "Azerbaijan"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:956
+#: includes/reviews/class-cr-admin-menu-reviews.php:962
 msgid "Bahamas"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:957
+#: includes/reviews/class-cr-admin-menu-reviews.php:963
 msgid "Bahrain"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:958
+#: includes/reviews/class-cr-admin-menu-reviews.php:964
 msgid "Bangladesh"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:959
+#: includes/reviews/class-cr-admin-menu-reviews.php:965
 msgid "Barbados"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:960
+#: includes/reviews/class-cr-admin-menu-reviews.php:966
 msgid "Belarus"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:961
+#: includes/reviews/class-cr-admin-menu-reviews.php:967
 msgid "Belgium"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:962
+#: includes/reviews/class-cr-admin-menu-reviews.php:968
 msgid "Belize"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:963
+#: includes/reviews/class-cr-admin-menu-reviews.php:969
 msgid "Benin"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:964
+#: includes/reviews/class-cr-admin-menu-reviews.php:970
 msgid "Bermuda"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:965
+#: includes/reviews/class-cr-admin-menu-reviews.php:971
 msgid "Bhutan"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:966
+#: includes/reviews/class-cr-admin-menu-reviews.php:972
 msgid "Bolivia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:967
+#: includes/reviews/class-cr-admin-menu-reviews.php:973
 msgid "Bonaire, Sint Eustatius and Saba"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:968
+#: includes/reviews/class-cr-admin-menu-reviews.php:974
 msgid "Bosnia and Herzegovina"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:969
+#: includes/reviews/class-cr-admin-menu-reviews.php:975
 msgid "Botswana"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:970
+#: includes/reviews/class-cr-admin-menu-reviews.php:976
 msgid "Bouvet Island"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:971
+#: includes/reviews/class-cr-admin-menu-reviews.php:977
 msgid "Brazil"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:972
+#: includes/reviews/class-cr-admin-menu-reviews.php:978
 msgid "British Indian Ocean Territory"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:973
+#: includes/reviews/class-cr-admin-menu-reviews.php:979
 msgid "Brunei Darussalam"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:974
+#: includes/reviews/class-cr-admin-menu-reviews.php:980
 msgid "Bulgaria"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:975
+#: includes/reviews/class-cr-admin-menu-reviews.php:981
 msgid "Burkina Faso"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:976
+#: includes/reviews/class-cr-admin-menu-reviews.php:982
 msgid "Burundi"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:977
+#: includes/reviews/class-cr-admin-menu-reviews.php:983
 msgid "Cambodia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:978
+#: includes/reviews/class-cr-admin-menu-reviews.php:984
 msgid "Cameroon"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:979
+#: includes/reviews/class-cr-admin-menu-reviews.php:985
 msgid "Canada"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:980
+#: includes/reviews/class-cr-admin-menu-reviews.php:986
 msgid "Cape Verde"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:981
+#: includes/reviews/class-cr-admin-menu-reviews.php:987
 msgid "Cayman Islands"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:982
+#: includes/reviews/class-cr-admin-menu-reviews.php:988
 msgid "Central African Republic"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:983
+#: includes/reviews/class-cr-admin-menu-reviews.php:989
 msgid "Chad"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:984
+#: includes/reviews/class-cr-admin-menu-reviews.php:990
 msgid "Chile"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:985
+#: includes/reviews/class-cr-admin-menu-reviews.php:991
 msgid "China"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:986
+#: includes/reviews/class-cr-admin-menu-reviews.php:992
 msgid "Christmas Island"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:987
+#: includes/reviews/class-cr-admin-menu-reviews.php:993
 msgid "Cocos (Keeling) Islands"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:988
+#: includes/reviews/class-cr-admin-menu-reviews.php:994
 msgid "Colombia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:989
+#: includes/reviews/class-cr-admin-menu-reviews.php:995
 msgid "Comoros"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:990
+#: includes/reviews/class-cr-admin-menu-reviews.php:996
 msgid "Congo"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:991
+#: includes/reviews/class-cr-admin-menu-reviews.php:997
 msgid "Congo, Democratic Republic of the"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:992
+#: includes/reviews/class-cr-admin-menu-reviews.php:998
 msgid "Cook Islands"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:993
+#: includes/reviews/class-cr-admin-menu-reviews.php:999
 msgid "Costa Rica"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:994
+#: includes/reviews/class-cr-admin-menu-reviews.php:1000
 msgid "Cote dIvoire"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:995
+#: includes/reviews/class-cr-admin-menu-reviews.php:1001
 msgid "Croatia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:996
+#: includes/reviews/class-cr-admin-menu-reviews.php:1002
 msgid "Cuba"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:997
+#: includes/reviews/class-cr-admin-menu-reviews.php:1003
 msgid "Curacao"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:998
+#: includes/reviews/class-cr-admin-menu-reviews.php:1004
 msgid "Cyprus"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:999
+#: includes/reviews/class-cr-admin-menu-reviews.php:1005
 msgid "Czech Republic"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1000
+#: includes/reviews/class-cr-admin-menu-reviews.php:1006
 msgid "Denmark"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1001
+#: includes/reviews/class-cr-admin-menu-reviews.php:1007
 msgid "Djibouti"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1002
+#: includes/reviews/class-cr-admin-menu-reviews.php:1008
 msgid "Dominica"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1003
+#: includes/reviews/class-cr-admin-menu-reviews.php:1009
 msgid "Dominican Republic"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1004
+#: includes/reviews/class-cr-admin-menu-reviews.php:1010
 msgid "Ecuador"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1005
+#: includes/reviews/class-cr-admin-menu-reviews.php:1011
 msgid "Egypt"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1006
+#: includes/reviews/class-cr-admin-menu-reviews.php:1012
 msgid "El Salvador"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1007
+#: includes/reviews/class-cr-admin-menu-reviews.php:1013
 msgid "Equatorial Guinea"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1008
+#: includes/reviews/class-cr-admin-menu-reviews.php:1014
 msgid "Eritrea"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1009
+#: includes/reviews/class-cr-admin-menu-reviews.php:1015
 msgid "Estonia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1010
+#: includes/reviews/class-cr-admin-menu-reviews.php:1016
 msgid "Ethiopia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1011
+#: includes/reviews/class-cr-admin-menu-reviews.php:1017
 msgid "Falkland Islands (Malvinas)"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1012
+#: includes/reviews/class-cr-admin-menu-reviews.php:1018
 msgid "Faroe Islands"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1013
+#: includes/reviews/class-cr-admin-menu-reviews.php:1019
 msgid "Fiji"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1014
+#: includes/reviews/class-cr-admin-menu-reviews.php:1020
 msgid "Finland"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1015
+#: includes/reviews/class-cr-admin-menu-reviews.php:1021
 msgid "France"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1016
+#: includes/reviews/class-cr-admin-menu-reviews.php:1022
 msgid "French Guiana"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1017
+#: includes/reviews/class-cr-admin-menu-reviews.php:1023
 msgid "French Polynesia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1018
+#: includes/reviews/class-cr-admin-menu-reviews.php:1024
 msgid "French Southern Territories"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1019
+#: includes/reviews/class-cr-admin-menu-reviews.php:1025
 msgid "Gabon"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1020
+#: includes/reviews/class-cr-admin-menu-reviews.php:1026
 msgid "Gambia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1021
+#: includes/reviews/class-cr-admin-menu-reviews.php:1027
 msgid "Georgia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1022
+#: includes/reviews/class-cr-admin-menu-reviews.php:1028
 msgid "Germany"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1023
+#: includes/reviews/class-cr-admin-menu-reviews.php:1029
 msgid "Ghana"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1024
+#: includes/reviews/class-cr-admin-menu-reviews.php:1030
 msgid "Gibraltar"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1025
+#: includes/reviews/class-cr-admin-menu-reviews.php:1031
 msgid "Greece"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1026
+#: includes/reviews/class-cr-admin-menu-reviews.php:1032
 msgid "Greenland"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1027
+#: includes/reviews/class-cr-admin-menu-reviews.php:1033
 msgid "Grenada"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1028
+#: includes/reviews/class-cr-admin-menu-reviews.php:1034
 msgid "Guadeloupe"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1029
+#: includes/reviews/class-cr-admin-menu-reviews.php:1035
 msgid "Guam"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1030
+#: includes/reviews/class-cr-admin-menu-reviews.php:1036
 msgid "Guatemala"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1031
+#: includes/reviews/class-cr-admin-menu-reviews.php:1037
 msgid "Guernsey"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1032
+#: includes/reviews/class-cr-admin-menu-reviews.php:1038
 msgid "Guinea"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1033
+#: includes/reviews/class-cr-admin-menu-reviews.php:1039
 msgid "Guinea-Bissau"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1034
+#: includes/reviews/class-cr-admin-menu-reviews.php:1040
 msgid "Guyana"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1035
+#: includes/reviews/class-cr-admin-menu-reviews.php:1041
 msgid "Haiti"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1036
+#: includes/reviews/class-cr-admin-menu-reviews.php:1042
 msgid "Heard Island and McDonald Islands"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1037
+#: includes/reviews/class-cr-admin-menu-reviews.php:1043
 msgid "Vatican City State"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1038
+#: includes/reviews/class-cr-admin-menu-reviews.php:1044
 msgid "Honduras"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1039
+#: includes/reviews/class-cr-admin-menu-reviews.php:1045
 msgid "Hong Kong"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1040
+#: includes/reviews/class-cr-admin-menu-reviews.php:1046
 msgid "Hungary"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1041
+#: includes/reviews/class-cr-admin-menu-reviews.php:1047
 msgid "Iceland"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1042
+#: includes/reviews/class-cr-admin-menu-reviews.php:1048
 msgid "India"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1043
+#: includes/reviews/class-cr-admin-menu-reviews.php:1049
 msgid "Indonesia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1044
+#: includes/reviews/class-cr-admin-menu-reviews.php:1050
 msgid "Iran"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1045
+#: includes/reviews/class-cr-admin-menu-reviews.php:1051
 msgid "Iraq"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1046
+#: includes/reviews/class-cr-admin-menu-reviews.php:1052
 msgid "Ireland"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1047
+#: includes/reviews/class-cr-admin-menu-reviews.php:1053
 msgid "Isle of Man"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1048
+#: includes/reviews/class-cr-admin-menu-reviews.php:1054
 msgid "Israel"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1049
+#: includes/reviews/class-cr-admin-menu-reviews.php:1055
 msgid "Italy"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1050
+#: includes/reviews/class-cr-admin-menu-reviews.php:1056
 msgid "Jamaica"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1051
+#: includes/reviews/class-cr-admin-menu-reviews.php:1057
 msgid "Japan"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1052
+#: includes/reviews/class-cr-admin-menu-reviews.php:1058
 msgid "Jersey"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1053
+#: includes/reviews/class-cr-admin-menu-reviews.php:1059
 msgid "Jordan"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1054
+#: includes/reviews/class-cr-admin-menu-reviews.php:1060
 msgid "Kazakhstan"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1055
+#: includes/reviews/class-cr-admin-menu-reviews.php:1061
 msgid "Kenya"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1056
+#: includes/reviews/class-cr-admin-menu-reviews.php:1062
 msgid "Kiribati"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1057
+#: includes/reviews/class-cr-admin-menu-reviews.php:1063
 msgid "Korea, North"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1058
+#: includes/reviews/class-cr-admin-menu-reviews.php:1064
 msgid "Korea, South"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1059
+#: includes/reviews/class-cr-admin-menu-reviews.php:1065
 msgid "Kuwait"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1060
+#: includes/reviews/class-cr-admin-menu-reviews.php:1066
 msgid "Kyrgyzstan"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1061
+#: includes/reviews/class-cr-admin-menu-reviews.php:1067
 msgid "Laos"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1062
+#: includes/reviews/class-cr-admin-menu-reviews.php:1068
 msgid "Latvia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1063
+#: includes/reviews/class-cr-admin-menu-reviews.php:1069
 msgid "Lebanon"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1064
+#: includes/reviews/class-cr-admin-menu-reviews.php:1070
 msgid "Lesotho"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1065
+#: includes/reviews/class-cr-admin-menu-reviews.php:1071
 msgid "Liberia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1066
+#: includes/reviews/class-cr-admin-menu-reviews.php:1072
 msgid "Libya"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1067
+#: includes/reviews/class-cr-admin-menu-reviews.php:1073
 msgid "Liechtenstein"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1068
+#: includes/reviews/class-cr-admin-menu-reviews.php:1074
 msgid "Lithuania"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1069
+#: includes/reviews/class-cr-admin-menu-reviews.php:1075
 msgid "Luxembourg"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1070
+#: includes/reviews/class-cr-admin-menu-reviews.php:1076
 msgid "Macao"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1071
+#: includes/reviews/class-cr-admin-menu-reviews.php:1077
 msgid "North Macedonia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1072
+#: includes/reviews/class-cr-admin-menu-reviews.php:1078
 msgid "Madagascar"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1073
+#: includes/reviews/class-cr-admin-menu-reviews.php:1079
 msgid "Malawi"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1074
+#: includes/reviews/class-cr-admin-menu-reviews.php:1080
 msgid "Malaysia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1075
+#: includes/reviews/class-cr-admin-menu-reviews.php:1081
 msgid "Maldives"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1076
+#: includes/reviews/class-cr-admin-menu-reviews.php:1082
 msgid "Mali"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1077
+#: includes/reviews/class-cr-admin-menu-reviews.php:1083
 msgid "Malta"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1078
+#: includes/reviews/class-cr-admin-menu-reviews.php:1084
 msgid "Marshall Islands"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1079
+#: includes/reviews/class-cr-admin-menu-reviews.php:1085
 msgid "Martinique"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1080
+#: includes/reviews/class-cr-admin-menu-reviews.php:1086
 msgid "Mauritania"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1081
+#: includes/reviews/class-cr-admin-menu-reviews.php:1087
 msgid "Mauritius"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1082
+#: includes/reviews/class-cr-admin-menu-reviews.php:1088
 msgid "Mayotte"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1083
+#: includes/reviews/class-cr-admin-menu-reviews.php:1089
 msgid "Mexico"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1084
+#: includes/reviews/class-cr-admin-menu-reviews.php:1090
 msgid "Micronesia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1085
+#: includes/reviews/class-cr-admin-menu-reviews.php:1091
 msgid "Moldova"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1086
+#: includes/reviews/class-cr-admin-menu-reviews.php:1092
 msgid "Monaco"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1087
+#: includes/reviews/class-cr-admin-menu-reviews.php:1093
 msgid "Mongolia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1088
+#: includes/reviews/class-cr-admin-menu-reviews.php:1094
 msgid "Montenegro"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1089
+#: includes/reviews/class-cr-admin-menu-reviews.php:1095
 msgid "Montserrat"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1090
+#: includes/reviews/class-cr-admin-menu-reviews.php:1096
 msgid "Morocco"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1091
+#: includes/reviews/class-cr-admin-menu-reviews.php:1097
 msgid "Mozambique"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1092
+#: includes/reviews/class-cr-admin-menu-reviews.php:1098
 msgid "Myanmar"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1093
+#: includes/reviews/class-cr-admin-menu-reviews.php:1099
 msgid "Namibia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1094
+#: includes/reviews/class-cr-admin-menu-reviews.php:1100
 msgid "Nauru"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1095
+#: includes/reviews/class-cr-admin-menu-reviews.php:1101
 msgid "Nepal"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1096
+#: includes/reviews/class-cr-admin-menu-reviews.php:1102
 msgid "Netherlands"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1097
+#: includes/reviews/class-cr-admin-menu-reviews.php:1103
 msgid "New Caledonia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1098
+#: includes/reviews/class-cr-admin-menu-reviews.php:1104
 msgid "New Zealand"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1099
+#: includes/reviews/class-cr-admin-menu-reviews.php:1105
 msgid "Nicaragua"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1100
+#: includes/reviews/class-cr-admin-menu-reviews.php:1106
 msgid "Niger"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1101
+#: includes/reviews/class-cr-admin-menu-reviews.php:1107
 msgid "Nigeria"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1102
+#: includes/reviews/class-cr-admin-menu-reviews.php:1108
 msgid "Niue"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1103
+#: includes/reviews/class-cr-admin-menu-reviews.php:1109
 msgid "Norfolk Island"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1104
+#: includes/reviews/class-cr-admin-menu-reviews.php:1110
 msgid "Northern Mariana Islands"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1105
+#: includes/reviews/class-cr-admin-menu-reviews.php:1111
 msgid "Norway"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1106
+#: includes/reviews/class-cr-admin-menu-reviews.php:1112
 msgid "Oman"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1107
+#: includes/reviews/class-cr-admin-menu-reviews.php:1113
 msgid "Pakistan"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1108
+#: includes/reviews/class-cr-admin-menu-reviews.php:1114
 msgid "Palau"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1109
+#: includes/reviews/class-cr-admin-menu-reviews.php:1115
 msgid "Palestine"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1110
+#: includes/reviews/class-cr-admin-menu-reviews.php:1116
 msgid "Panama"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1111
+#: includes/reviews/class-cr-admin-menu-reviews.php:1117
 msgid "Papua New Guinea"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1112
+#: includes/reviews/class-cr-admin-menu-reviews.php:1118
 msgid "Paraguay"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1113
+#: includes/reviews/class-cr-admin-menu-reviews.php:1119
 msgid "Peru"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1114
+#: includes/reviews/class-cr-admin-menu-reviews.php:1120
 msgid "Philippines"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1115
+#: includes/reviews/class-cr-admin-menu-reviews.php:1121
 msgid "Pitcairn"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1116
+#: includes/reviews/class-cr-admin-menu-reviews.php:1122
 msgid "Poland"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1117
+#: includes/reviews/class-cr-admin-menu-reviews.php:1123
 msgid "Portugal"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1118
+#: includes/reviews/class-cr-admin-menu-reviews.php:1124
 msgid "Puerto Rico"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1119
+#: includes/reviews/class-cr-admin-menu-reviews.php:1125
 msgid "Qatar"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1120
+#: includes/reviews/class-cr-admin-menu-reviews.php:1126
 msgid "Reunion"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1121
+#: includes/reviews/class-cr-admin-menu-reviews.php:1127
 msgid "Romania"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1122
+#: includes/reviews/class-cr-admin-menu-reviews.php:1128
 msgid "Russia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1123
+#: includes/reviews/class-cr-admin-menu-reviews.php:1129
 msgid "Rwanda"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1124
+#: includes/reviews/class-cr-admin-menu-reviews.php:1130
 msgid "Samoa"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1125
+#: includes/reviews/class-cr-admin-menu-reviews.php:1131
 msgid "San Marino"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1126
+#: includes/reviews/class-cr-admin-menu-reviews.php:1132
 msgid "Saudi Arabia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1127
+#: includes/reviews/class-cr-admin-menu-reviews.php:1133
 msgid "Serbia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1128
+#: includes/reviews/class-cr-admin-menu-reviews.php:1134
 msgid "Singapore"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1129
+#: includes/reviews/class-cr-admin-menu-reviews.php:1135
 msgid "Slovakia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1130
+#: includes/reviews/class-cr-admin-menu-reviews.php:1136
 msgid "Slovenia"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1131
+#: includes/reviews/class-cr-admin-menu-reviews.php:1137
 msgid "South Africa"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1132
+#: includes/reviews/class-cr-admin-menu-reviews.php:1138
 msgid "Spain"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1133
+#: includes/reviews/class-cr-admin-menu-reviews.php:1139
 msgid "Sweden"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1134
+#: includes/reviews/class-cr-admin-menu-reviews.php:1140
 msgid "Switzerland"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1135
+#: includes/reviews/class-cr-admin-menu-reviews.php:1141
 msgid "Turkey"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1136
+#: includes/reviews/class-cr-admin-menu-reviews.php:1142
 msgid "Ukraine"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1137
+#: includes/reviews/class-cr-admin-menu-reviews.php:1143
 msgid "United Arab Emirates"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1138
+#: includes/reviews/class-cr-admin-menu-reviews.php:1144
 msgid "United Kingdom"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1139
+#: includes/reviews/class-cr-admin-menu-reviews.php:1145
 msgid "United States"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1140
+#: includes/reviews/class-cr-admin-menu-reviews.php:1146
 msgid "Vietnam"
 msgstr ""
 
-#: includes/reviews/class-cr-admin-menu-reviews.php:1141
+#: includes/reviews/class-cr-admin-menu-reviews.php:1147
 msgid "Zimbabwe"
 msgstr ""
 
@@ -4369,17 +4374,17 @@ msgstr ""
 msgid "This reply was originally posted on CR portal"
 msgstr ""
 
-#: includes/reviews/class-cr-endpoint.php:577
+#: includes/reviews/class-cr-endpoint.php:578
 #, php-format
 msgid "CR: a discount coupon could not be created. Error: %s"
 msgstr ""
 
-#: includes/reviews/class-cr-endpoint.php:634
+#: includes/reviews/class-cr-endpoint.php:635
 #, php-format
 msgid "CR: the configured discount coupon could not be used because it does not exist or is not a published coupon. Coupon ID: %d."
 msgstr ""
 
-#: includes/reviews/class-cr-endpoint.php:640
+#: includes/reviews/class-cr-endpoint.php:641
 msgid "CR: a discount coupon could not be created or is not a published coupon."
 msgstr ""
 
@@ -4396,16 +4401,16 @@ msgstr ""
 msgid "ID of the current user is not set"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:214
+#: includes/reviews/class-cr-reviews-list-table.php:211
 msgid "No reviews found."
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:355
-#: includes/reviews/class-cr-reviews-list-table.php:802
+#: includes/reviews/class-cr-reviews-list-table.php:352
+#: includes/reviews/class-cr-reviews-list-table.php:799
 msgid "Unverify"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:439
+#: includes/reviews/class-cr-reviews-list-table.php:436
 #: includes/tags/class-cr-admin-menu-tags.php:62
 #: blocks/build/reviews-grid/index.js:11
 #: blocks/build/reviews-grid/index.js:12
@@ -4417,120 +4422,120 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:467
+#: includes/reviews/class-cr-reviews-list-table.php:464
 msgid "Featured product reviews"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:468
+#: includes/reviews/class-cr-reviews-list-table.php:465
 msgid "Product reviews"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:469
+#: includes/reviews/class-cr-reviews-list-table.php:466
 msgid "Featured store reviews"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:470
+#: includes/reviews/class-cr-reviews-list-table.php:467
 msgid "Store reviews"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:474
+#: includes/reviews/class-cr-reviews-list-table.php:471
 msgid "1 star"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:475
+#: includes/reviews/class-cr-reviews-list-table.php:472
 msgid "2 stars"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:476
+#: includes/reviews/class-cr-reviews-list-table.php:473
 msgid "3 stars"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:477
+#: includes/reviews/class-cr-reviews-list-table.php:474
 msgid "4 stars"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:478
+#: includes/reviews/class-cr-reviews-list-table.php:475
 msgid "5 stars"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:482
+#: includes/reviews/class-cr-reviews-list-table.php:479
 msgid "Filter by review type"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:486
+#: includes/reviews/class-cr-reviews-list-table.php:483
 msgid "All review types"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:534
+#: includes/reviews/class-cr-reviews-list-table.php:531
 msgid "Filter by rating"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:538
+#: includes/reviews/class-cr-reviews-list-table.php:535
 msgid "All ratings"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:656
-#: includes/reviews/class-cr-reviews-list-table.php:672
+#: includes/reviews/class-cr-reviews-list-table.php:653
+#: includes/reviews/class-cr-reviews-list-table.php:669
 msgid "via CR"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:662
+#: includes/reviews/class-cr-reviews-list-table.php:659
 msgid "via CR (Local)"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:667
+#: includes/reviews/class-cr-reviews-list-table.php:664
 msgid "via CR (Test)"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:880
+#: includes/reviews/class-cr-reviews-list-table.php:877
 #, php-format
 msgid "A verified copy of this reply was published on %1$s. If this reply is deleted, the verified copy will remain published. If this reply is edited, the verified copy will be updated. The page with verified copies of reviews and replies to reviews for your shop on CusRev portal can be completely hidden by disabling Trust Badges in the %2$s."
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:885
-#: includes/reviews/class-cr-reviews-list-table.php:936
+#: includes/reviews/class-cr-reviews-list-table.php:882
+#: includes/reviews/class-cr-reviews-list-table.php:933
 msgid "A copy of this reply was published on CusRev portal"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:897
-#: includes/reviews/class-cr-reviews-list-table.php:914
+#: includes/reviews/class-cr-reviews-list-table.php:894
+#: includes/reviews/class-cr-reviews-list-table.php:911
 #, php-format
 msgid "This reply was originally posted on %1$s. If this copy of the reply is deleted, the original on CusRev portal will remain published. If this copy is edited, the original reply will NOT be updated. Only the customer can edit the original reply on CusRev portal. The page with verified copies of reviews and replies to reviews for your shop on CusRev portal can be completely hidden by disabling Trust Badges in the %2$s."
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:902
-#: includes/reviews/class-cr-reviews-list-table.php:919
+#: includes/reviews/class-cr-reviews-list-table.php:899
+#: includes/reviews/class-cr-reviews-list-table.php:916
 msgid "This reply was originally posted on CusRev portal"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:931
+#: includes/reviews/class-cr-reviews-list-table.php:928
 #, php-format
 msgid "A verified copy of this reply was published on %1$s. If this reply is deleted, the verified copy will remain published. The page with verified copies of reviews and replies to reviews for your shop on CusRev portal can be completely hidden by disabling Trust Badges in the %2$s."
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:979
-#: includes/reviews/class-cr-reviews.php:1151
+#: includes/reviews/class-cr-reviews-list-table.php:976
+#: includes/reviews/class-cr-reviews.php:1179
 #: templates/cr-review.php:138
 msgid "Featured Review"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:994
+#: includes/reviews/class-cr-reviews-list-table.php:991
 #, php-format
 msgid "This review was submitted in response to a review invitation sent for the order %s"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:1018
+#: includes/reviews/class-cr-reviews-list-table.php:1015
 msgid "Coupon code that was sent to the reviewer after they submitted this review"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:1051
-#: includes/reviews/class-cr-reviews-list-table.php:1072
+#: includes/reviews/class-cr-reviews-list-table.php:1048
+#: includes/reviews/class-cr-reviews-list-table.php:1069
 #: includes/reviews/class-cr-reviews-media-meta-box.php:56
 #: includes/reviews/class-cr-reviews-media-meta-box.php:104
-#: includes/reviews/class-cr-reviews.php:249
-#: includes/reviews/class-cr-reviews.php:268
-#: includes/reviews/class-cr-reviews.php:1225
-#: includes/reviews/class-cr-reviews.php:1239
+#: includes/reviews/class-cr-reviews.php:277
+#: includes/reviews/class-cr-reviews.php:296
+#: includes/reviews/class-cr-reviews.php:1253
+#: includes/reviews/class-cr-reviews.php:1267
 #: templates/review-media.php:47
 #: templates/review-media.php:68
 #: templates/reviews-grid.php:90
@@ -4539,14 +4544,14 @@ msgstr ""
 msgid "Image #%1$d from %2$s"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:1095
-#: includes/reviews/class-cr-reviews-list-table.php:1119
+#: includes/reviews/class-cr-reviews-list-table.php:1092
+#: includes/reviews/class-cr-reviews-list-table.php:1116
 #: includes/reviews/class-cr-reviews-media-meta-box.php:74
 #: includes/reviews/class-cr-reviews-media-meta-box.php:138
-#: includes/reviews/class-cr-reviews.php:289
-#: includes/reviews/class-cr-reviews.php:311
-#: includes/reviews/class-cr-reviews.php:1253
-#: includes/reviews/class-cr-reviews.php:1267
+#: includes/reviews/class-cr-reviews.php:317
+#: includes/reviews/class-cr-reviews.php:339
+#: includes/reviews/class-cr-reviews.php:1281
+#: includes/reviews/class-cr-reviews.php:1295
 #: templates/review-media.php:39
 #: templates/review-media.php:60
 #: templates/reviews-grid.php:80
@@ -4556,7 +4561,7 @@ msgstr ""
 msgid "Video #%1$d from %2$s"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:1172
+#: includes/reviews/class-cr-reviews-list-table.php:1169
 msgid "Add a tag"
 msgstr ""
 
@@ -4620,8 +4625,8 @@ msgstr ""
 msgid "Number"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:140
-#: includes/reviews/class-cr-reviews.php:404
+#: includes/reviews/class-cr-reviews.php:141
+#: includes/reviews/class-cr-reviews.php:432
 #, php-format
 msgid "Upload up to %d images or videos"
 msgstr ""
@@ -4630,51 +4635,56 @@ msgstr ""
 msgid "* Please confirm that you are not a robot"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:192
+#: includes/reviews/class-cr-reviews.php:208
+msgid "Please tick the checkbox to proceed"
+msgstr ""
+
+#: includes/reviews/class-cr-reviews.php:209
+#: includes/reviews/class-cr-reviews.php:472
+msgid "Add Review Error"
+msgstr ""
+
+#: includes/reviews/class-cr-reviews.php:220
 #, php-format
 msgid "Error: You tried to upload too many files. The maximum number of files that you can upload is %d."
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:193
+#: includes/reviews/class-cr-reviews.php:221
 #, php-format
 msgid "Go back to: %s"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:406
+#: includes/reviews/class-cr-reviews.php:434
 #, php-format
 msgid "Error: You tried to upload too many files. The maximum number of files that can be uploaded is %d."
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:432
+#: includes/reviews/class-cr-reviews.php:460
 msgid "Captcha verification failed and your review cannot be saved"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:444
-msgid "Add Review Error"
-msgstr ""
-
-#: includes/reviews/class-cr-reviews.php:1065
-#: includes/reviews/class-cr-reviews.php:1134
+#: includes/reviews/class-cr-reviews.php:1093
+#: includes/reviews/class-cr-reviews.php:1162
 msgid "External link"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:1281
+#: includes/reviews/class-cr-reviews.php:1309
 msgid "Customer photos and videos"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:1453
+#: includes/reviews/class-cr-reviews.php:1481
 msgid "Error: please solve the CAPTCHA before uploading files"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:1462
+#: includes/reviews/class-cr-reviews.php:1490
 msgid "Error: the file(s) is too large"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:1616
+#: includes/reviews/class-cr-reviews.php:1644
 msgid "Highest Rating"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews.php:1619
+#: includes/reviews/class-cr-reviews.php:1647
 msgid "Lowest Rating"
 msgstr ""
 
@@ -5543,10 +5553,6 @@ msgstr ""
 msgid "Review Forms"
 msgstr ""
 
-#: includes/settings/class-cr-settings-forms.php:155
-msgid "Error: Both the Site Key and the Secret Key are required for a captcha to function properly"
-msgstr ""
-
 #: includes/settings/class-cr-settings-forms.php:179
 msgid "'Form Header' field cannot be empty"
 msgstr ""
@@ -5665,22 +5671,6 @@ msgstr ""
 
 #: includes/settings/class-cr-settings-forms.php:314
 msgid "Select a captcha service to eliminate fake reviews. You must enter the Site Key and the Secret Key in the fields below if you want to use a captcha. You will receive these keys after registration at the website of the selected captcha service."
-msgstr ""
-
-#: includes/settings/class-cr-settings-forms.php:323
-msgid "Captcha site key"
-msgstr ""
-
-#: includes/settings/class-cr-settings-forms.php:325
-msgid "Insert here the Site Key that you will receive after registration at the website of the selected captcha service."
-msgstr ""
-
-#: includes/settings/class-cr-settings-forms.php:332
-msgid "Captcha secret key"
-msgstr ""
-
-#: includes/settings/class-cr-settings-forms.php:334
-msgid "Insert here the Secret Key that you will receive after registration at the website of the selected captcha service."
 msgstr ""
 
 #: includes/settings/class-cr-settings-forms.php:341
@@ -7667,14 +7657,18 @@ msgstr ""
 msgid "Your email"
 msgstr ""
 
-#: templates/qna-list.php:188
-#: templates/qna-tab.php:102
+#: templates/qna-list.php:193
+#: templates/qna-tab.php:107
 #, php-format
 msgid "This site is protected by reCAPTCHA and the Google %1$sPrivacy Policy%2$s and %3$sTerms of Service%4$s apply."
 msgstr ""
 
+#: templates/qna-tab.php:22
+msgid "Unable to submit. Please try again."
+msgstr ""
+
 #: templates/qna-tab.php:31
-#: templates/qna-tab.php:134
+#: templates/qna-tab.php:139
 msgid "Ask a question"
 msgstr ""
 
@@ -7694,19 +7688,19 @@ msgstr ""
 msgid "* Question is required"
 msgstr ""
 
-#: templates/qna-tab.php:125
+#: templates/qna-tab.php:130
 msgid "Search answers"
 msgstr ""
 
-#: templates/qna-tab.php:157
+#: templates/qna-tab.php:162
 msgid "Show more"
 msgstr ""
 
-#: templates/qna-tab.php:160
+#: templates/qna-tab.php:165
 msgid "Sorry, no questions were found"
 msgstr ""
 
-#: templates/qna-tab.php:164
+#: templates/qna-tab.php:169
 msgid "There are no questions yet"
 msgstr ""
 

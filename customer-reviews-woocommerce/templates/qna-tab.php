@@ -19,7 +19,7 @@ if( $attributes ) {
 	$json_attributes = '';
 }
 ?>
-<div id="cr_qna" class="cr-qna-block" data-attributes="<?php echo $json_attributes; ?>" data-nonce="<?php echo $cr_nonce; ?>">
+<div id="cr_qna" class="cr-qna-block" data-attributes="<?php echo $json_attributes; ?>" data-nonce="<?php echo $cr_nonce; ?>" data-request-error="<?php echo esc_attr__( 'Unable to submit. Please try again.', 'customer-reviews-woocommerce' ); ?>" data-retry="<?php echo esc_attr__( 'Try again', 'customer-reviews-woocommerce' ); ?>">
 	<h2><?php _e( 'Q & A', 'customer-reviews-woocommerce' ); ?></h2>
 	<div class="cr-qna-new-q-form">
 		<div class="cr-review-form-nav">
@@ -95,6 +95,11 @@ if( $attributes ) {
 					<div class="cr-review-form-field-error">
 						<?php _e( '* Please tick the checkbox to proceed', 'customer-reviews-woocommerce' ); ?>
 					</div>
+				</div>
+			<?php endif; ?>
+			<?php if ( CR_Qna::is_captcha_enabled() ) : ?>
+				<div class="cr-qna-captcha">
+					<?php echo CR_Captcha::get_widget_html( CR_Captcha::CONTEXT_QNA ); ?>
 				</div>
 			<?php endif; ?>
 			<?php if ( 0 < strlen( $cr_recaptcha ) ) : ?>

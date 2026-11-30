@@ -2,9 +2,9 @@
 Contributors: ivole
 Tags: woocommerce, review plugin, review reminder, customer reviews, review for discount
 Requires at least: 4.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.129.0
+Stable tag: 5.130.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl.html
 
@@ -246,6 +246,13 @@ QR Code is a registered trademark of DENSO WAVE INCORPORATED.
 
 == Changelog ==
 
+= 5.130.0 =
+* Improvement: selectable CAPTCHA providers for Q & A
+* Improvement: standard WordPress column filters and hidden-column preferences on the admin Reviews table
+* Security: sanitize review author names and escape parent author names in admin reply lists
+* Security: prevent shortcodes in visitor-submitted review and Q&A text from executing in rendered output
+* Bug fix: 'Approve and Reply' button now approves the selected pending Q&A answer
+* Bug fix: [cusrev_reviews_slider] accounts for enabled shop reviews when limiting the number of visible slides
 = 5.129.0 =
 * New feature: review reminder status, reminder history, and linked review history on WooCommerce order details pages
 * New feature: {shipping_first_name} and {shipping_last_name} variables in review reminder and review discount templates (fall back to the billing name if the order has no shipping address)

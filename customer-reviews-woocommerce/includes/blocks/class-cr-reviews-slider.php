@@ -445,12 +445,13 @@ if ( ! class_exists( 'CR_Reviews_Slider' ) ) {
 			$attributes = shortcode_atts( $defaults, $attributes, 'cusrev_reviews_slider' );
 			$attributes = CR_Reviews::sanitize_review_display_attributes( $attributes, $defaults );
 
-			$attributes['slides_to_show'] = absint( $attributes['slides_to_show'] ) >= absint( $attributes['count'] ) ? absint( $attributes['count'] ) : absint( $attributes['slides_to_show'] );
 			$attributes['count'] = absint( $attributes['count'] );
 			$attributes['show_products'] = ( $attributes['show_products'] !== 'false' && boolval( $attributes['count'] ) );
 			$attributes['product_links'] = ( $attributes['product_links'] !== 'false' );
 			$attributes['shop_reviews'] = ( $attributes['shop_reviews'] !== 'false' && boolval( $attributes['count_shop_reviews'] ) );
 			$attributes['count_shop_reviews'] = absint( $attributes['count_shop_reviews'] );
+			$max_slides = $attributes['count'] + ( $attributes['shop_reviews'] ? $attributes['count_shop_reviews'] : 0 );
+			$attributes['slides_to_show'] = min( absint( $attributes['slides_to_show'] ), $max_slides );
 			$attributes['inactive_products'] = ( $attributes['inactive_products'] === 'true' );
 			$attributes['autoplay'] = ( $attributes['autoplay'] === 'true' );
 			$attributes['max_chars'] = absint( $attributes['max_chars'] );
@@ -641,7 +642,7 @@ if ( ! class_exists( 'CR_Reviews_Slider' ) ) {
 					$output  = '<div class="cr-sldr-custom-questions">';
 					$output .= $questions;
 					$output .= '</div>';
-					echo $output;
+					echo CR_Utils::cr_encode_shortcode_brackets( $output );
 				}
 			}
 		}

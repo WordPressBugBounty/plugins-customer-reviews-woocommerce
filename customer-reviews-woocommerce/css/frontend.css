@@ -174,6 +174,7 @@ div.iv-comment-image img {
 .cr-recaptcha { margin-bottom: 1.5em; }
 /* reCAPTCHA V3 has no widget, its token is requested when a form is submitted */
 .cr-captcha-invisible, .cr-review-form-captcha-invisible { display: none; }
+#commentform .cr-review-form-terms, .comment-form .cr-review-form-terms { margin: 1em 0; }
 #commentform.comment-form .cr-upload-local-images, .comment-form .cr-upload-local-images { width: 100%; flex: none; }
 #commentform.comment-form .cr-upload-local-images label, .comment-form .cr-upload-local-images label {
 	display: block;
@@ -660,6 +661,7 @@ div.iv-comment-image img {
 .cr-all-reviews-shortcode .cr-review-form-terms,
 .cr-ajax-reviews-review-form .cr-review-form-terms,
 .cr-reviews-grid .cr-review-form-terms,
+.cr-qna-block .cr-qna-captcha,
 .cr-qna-block .cr-captcha-terms,
 .cr-qna-block .cr-review-form-terms {
 	max-width: 500px;
@@ -822,7 +824,8 @@ div.iv-comment-image img {
 }
 .cr-all-reviews-shortcode .cr-review-form-captcha .cr-recaptcha,
 .cr-ajax-reviews-review-form .cr-review-form-captcha .cr-recaptcha,
-.cr-reviews-grid .cr-review-form-captcha .cr-recaptcha {
+.cr-reviews-grid .cr-review-form-captcha .cr-recaptcha,
+.cr-qna-block .cr-qna-captcha .cr-recaptcha {
 	margin: 0;
 }
 .cr-all-reviews-shortcode .cr-review-form-buttons,
@@ -987,6 +990,7 @@ div.iv-comment-image img {
 .cr-qna-block .cr-review-form-res .cr-review-form-comment,
 .cr-qna-block .cr-review-form-res .cr-review-form-ne,
 .cr-qna-block .cr-review-form-res .cr-review-form-buttons,
+.cr-qna-block .cr-review-form-res .cr-qna-captcha,
 .cr-qna-block .cr-review-form-res .cr-captcha-terms,
 .cr-qna-block .cr-review-form-res .cr-review-form-terms {
 	display: none;

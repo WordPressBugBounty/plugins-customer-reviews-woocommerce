@@ -36,7 +36,7 @@ if ( ! empty( $thumbnails ) ) :
 ?>
 <div class="image-row cr-media-thumbnails">
 	<?php foreach ( $customer_videos as $index => $url ) :
-		$title = sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $index + 1, $review->comment_author );
+		$title = CR_Utils::cr_encode_shortcode_brackets( sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $index + 1, $review->comment_author ) );
 	?>
 		<a class="cr-media-thumbnail" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $title ); ?>">
 			<video preload="metadata" muted playsinline class="image-row-vid" src="<?php echo esc_url( $url . '#t=0.1' ); ?>" data-crmedia="vid" data-crtitle="<?php echo esc_attr( $title ); ?>"></video>
@@ -44,7 +44,7 @@ if ( ! empty( $thumbnails ) ) :
 		</a>
 	<?php endforeach; ?>
 	<?php foreach ( $customer_images as $index => $url ) :
-		$title = sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $index + 1, $review->comment_author );
+		$title = CR_Utils::cr_encode_shortcode_brackets( sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $index + 1, $review->comment_author ) );
 	?>
 		<a class="cr-media-thumbnail" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $title ); ?>">
 			<img class="image-row-img" src="<?php echo esc_url( $url ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy" data-crmedia="pic">
@@ -57,7 +57,7 @@ endif;
 ?>
 <div class="image-row">
 	<?php foreach ( $customer_videos as $index => $url ) :
-		$title = sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $index + 1, $review->comment_author );
+		$title = CR_Utils::cr_encode_shortcode_brackets( sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $index + 1, $review->comment_author ) );
 	?>
 		<video preload="metadata" class="image-row-vid<?php echo $index ? ' image-row-vid-none' : ''; ?>" src="<?php echo esc_url( $url . '#t=0.1' ); ?>" data-crmedia="vid" data-crtitle="<?php echo esc_attr( $title ); ?>"></video>
 		<?php if ( ! $index ) : ?>
@@ -65,7 +65,7 @@ endif;
 		<?php endif; ?>
 	<?php endforeach; ?>
 	<?php foreach ( $customer_images as $index => $url ) : ?>
-		<img class="image-row-img<?php echo $count_customer_videos || $index ? ' image-row-img-none' : ''; ?>" src="<?php echo esc_url( $url ); ?>" alt="<?php echo esc_attr( sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $index + 1, $review->comment_author ) ); ?>"<?php echo ! $count_customer_videos && ! $index ? ' loading="lazy"' : ''; ?> data-crmedia="pic">
+		<img class="image-row-img<?php echo $count_customer_videos || $index ? ' image-row-img-none' : ''; ?>" src="<?php echo esc_url( $url ); ?>" alt="<?php echo esc_attr( CR_Utils::cr_encode_shortcode_brackets( sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $index + 1, $review->comment_author ) ) ); ?>"<?php echo ! $count_customer_videos && ! $index ? ' loading="lazy"' : ''; ?> data-crmedia="pic">
 	<?php endforeach; ?>
 	<div class="media-row-count">
 		<?php if ( $count_customer_videos ) : ?>

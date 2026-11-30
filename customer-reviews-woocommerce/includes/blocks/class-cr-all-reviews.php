@@ -532,7 +532,7 @@ if (! class_exists('CR_All_Reviews')) :
 				add_filter( 'get_avatar', array( 'CR_Reviews', 'change_avatar_class' ), 10, 6 );
 			}
 			CR_Reviews::$custom_ratings_enabled = $this->shortcode_atts['custom_ratings'];
-			$return .= wp_list_comments( apply_filters('ivole_product_review_list_args', array(
+			$comments_html = wp_list_comments( apply_filters('ivole_product_review_list_args', array(
 				'callback' => array( 'CR_Reviews', 'callback_comments' ),
 				'max_depth' => 5,
 				'page'  => 1,
@@ -542,6 +542,7 @@ if (! class_exists('CR_All_Reviews')) :
 				'cr_show_products' => $this->shortcode_atts['show_products'],
 				'cr_hide_avatars' => $hide_avatars
 			)), $comments );
+			$return .= CR_Utils::cr_encode_shortcode_brackets( $comments_html );
 			CR_Reviews::$custom_ratings_enabled = true;
 			if ( 'initials' === $this->shortcode_atts['avatars'] ) {
 				remove_filter( 'get_avatar', array( 'CR_Reviews_Grid', 'cr_get_avatar' ) );

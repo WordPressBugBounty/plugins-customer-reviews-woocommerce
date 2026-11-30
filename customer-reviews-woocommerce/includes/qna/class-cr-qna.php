@@ -9,8 +9,6 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 	class CR_Qna {
 
 		private $per_page = 5;
-		private $recaptcha = '';
-		private $recaptcha_score = 0.5;
 		private $search = '';
 		private $duplicate_answer;
 
@@ -87,7 +85,12 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 					}
 				}
 				$cr_qna_checkbox_text = wp_specialchars_decode( $cr_qna_checkbox_text, ENT_QUOTES );
-				$cr_recaptcha = $this->recaptcha;
+				$captcha_settings = CR_Captcha::get_settings( CR_Captcha::CONTEXT_QNA );
+				$cr_recaptcha = self::is_captcha_enabled() && CR_Captcha::TYPE_RECAPTCHA3 === $captcha_settings['type'] ? $captcha_settings['site_key'] : '';
+				if ( self::is_captcha_enabled() ) {
+					CR_Captcha::register_scripts( CR_Trust_Badge::get_badge_language() );
+					CR_Captcha::enqueue_scripts( CR_Captcha::CONTEXT_QNA );
+				}
 				$template = wc_locate_template(
 					'qna-tab.php',
 					'customer-reviews-woocommerce',
@@ -204,25 +207,12 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 						}
 						if( 0 < $product_id ) {
 							$captcha_correct = true;
-							if( self::is_captcha_enabled() ) {
-								$secret_key = get_option( 'ivole_qna_captcha_secret_key', '' );
-								if( isset( $_POST['cptcha'] ) && 0 < strlen( $_POST['cptcha'] ) ) {
-									$captch_response = json_decode( wp_remote_retrieve_body( wp_remote_post( 'https://www.google.com/recaptcha/api/siteverify', array( 'body' => array( 'secret' => $secret_key, 'response' => $_POST['cptcha'], 'remoteip' => $_SERVER['REMOTE_ADDR'] ) ) ) ), true );
-									if( $captch_response['success'] ) {
-										if( $captch_response['score'] && $this->recaptcha_score > $captch_response['score'] ) {
-											$captcha_correct = false;
-											$return['description'] = __( 'reCAPTCHA score is below the threshold.', 'customer-reviews-woocommerce' );
-										}
-									} else {
-										$captcha_correct = false;
-										$return['code'] = 3;
-										$return['description'] = sprintf( __( 'reCAPTCHA validation error (%s).', 'customer-reviews-woocommerce' ), implode(', ', $captch_response["error-codes"] ) );
-										$return['button'] = $error_button;
-									}
-								} else {
+							if ( self::is_captcha_enabled() ) {
+								$token = isset( $_POST['cptcha'] ) ? sanitize_text_field( wp_unslash( $_POST['cptcha'] ) ) : '';
+								if ( ! $token || ! CR_Captcha::verify( $token, CR_Captcha::CONTEXT_QNA ) ) {
 									$captcha_correct = false;
-									$return['code'] = 4;
-									$return['description'] = __( 'reCAPTCHA response is missing.', 'customer-reviews-woocommerce' );
+									$return['code'] = $token ? 3 : 4;
+									$return['description'] = __( 'Captcha verification failed. Please try again.', 'customer-reviews-woocommerce' );
 									$return['button'] = $error_button;
 								}
 							}
@@ -326,14 +316,8 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 		}
 
 		public function recaptcha_script() {
-			if( is_product() ) {
-				if( self::is_captcha_enabled() ) {
-					$lang = CR_Trust_Badge::get_badge_language();
-					$site_key = get_option( 'ivole_qna_captcha_site_key', '' );
-					$this->recaptcha = $site_key;
-					wp_register_script( 'cr-recaptcha', 'https://www.google.com/recaptcha/api.js?hl=' . $lang . '&render=' . $site_key , array(), null, true );
-					wp_enqueue_script( 'cr-recaptcha' );
-				}
+			if ( self::is_captcha_enabled() ) {
+				CR_Captcha::register_scripts( CR_Trust_Badge::get_badge_language() );
 			}
 		}
 
@@ -739,8 +723,15 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 				}
 			}
 			//
-			if ( ! $cr_recaptcha ) {
-				$cr_recaptcha = get_option( 'ivole_qna_captcha_site_key', '' );
+			if ( self::is_captcha_enabled() ) {
+				$captcha_settings = CR_Captcha::get_settings( CR_Captcha::CONTEXT_QNA );
+				if ( CR_Captcha::TYPE_RECAPTCHA3 === $captcha_settings['type'] ) {
+					$cr_recaptcha = $captcha_settings['site_key'];
+				} else {
+					$cr_recaptcha = '';
+				}
+			} else {
+				$cr_recaptcha = '';
 			}
 			if ( ! $cr_qna_permissions || ! $cr_qna_login || ! $cr_qna_checkbox ) {
 				$cr_qna_settings = CR_Qna_Settings::get_qna_settings();
@@ -855,7 +846,7 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 		}
 
 		public static function is_captcha_enabled() {
-			return 'yes' === get_option( 'ivole_qna_enable_captcha', 'no' );
+			return CR_Captcha::is_enabled( CR_Captcha::CONTEXT_QNA );
 		}
 
 		public function is_comment_approved( $approved, $commentdata ) {

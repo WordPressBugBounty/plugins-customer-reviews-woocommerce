@@ -376,6 +376,7 @@ if ( ! class_exists( 'CR_Qna_Admin_Menu' ) ):
 			wp_die( __( 'ERROR: please type a comment.' ) );
 
 			$comment_parent = 0;
+			$comment_tmp = null;
 			if ( isset( $_POST['comment_ID'] ) ) {
 				$comment_tmp = get_comment( absint( $_POST['comment_ID'] ) );
 				if( $comment_tmp && 0 < $comment_tmp->comment_parent ) {
@@ -387,9 +388,9 @@ if ( ! class_exists( 'CR_Qna_Admin_Menu' ) ):
 			$comment_auto_approved = false;
 			$commentdata = compact('comment_post_ID', 'comment_author', 'comment_author_email', 'comment_author_url', 'comment_content', 'comment_type', 'comment_parent', 'user_ID');
 
-			// Automatically approve parent comment.
+			// Approve the selected comment, which may be an answer rather than the reply's parent.
 			if ( !empty($_POST['approve_parent']) ) {
-				$parent = get_comment( $comment_parent );
+				$parent = $comment_tmp;
 
 				if ( $parent && $parent->comment_approved === '0' && $parent->comment_post_ID == $comment_post_ID ) {
 					if ( ! current_user_can( 'edit_comment', $parent->comment_ID ) ) {

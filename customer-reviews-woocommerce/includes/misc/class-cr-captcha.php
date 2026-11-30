@@ -18,6 +18,7 @@ if ( ! class_exists( 'CR_Captcha' ) ) :
 		const HANDLE_HCAPTCHA  = 'cr-hcaptcha';
 		const HANDLE_TURNSTILE = 'cr-turnstile';
 		const HANDLE_SCRIPT    = 'cr-captcha';
+		const CONTEXT_QNA      = 'qna';
 
 		private static $settings = null;
 
@@ -31,7 +32,18 @@ if ( ! class_exists( 'CR_Captcha' ) ) :
 			);
 		}
 
-		public static function get_settings() {
+		public static function get_settings( $context = 'reviews' ) {
+			if ( self::CONTEXT_QNA === $context ) {
+				$type = get_option( 'ivole_qna_captcha_type', false );
+				if ( false === $type ) {
+					$type = 'yes' === get_option( 'ivole_qna_enable_captcha', 'no' ) ? self::TYPE_RECAPTCHA3 : self::TYPE_NONE;
+				}
+				return array(
+					'type'       => is_string( $type ) ? $type : 'invalid',
+					'site_key'   => trim( get_option( 'ivole_qna_captcha_site_key', '' ) ),
+					'secret_key' => trim( get_option( 'ivole_qna_captcha_secret_key', '' ) )
+				);
+			}
 			if ( null === self::$settings ) {
 				$type = self::TYPE_NONE;
 				$site_key = '';
@@ -82,8 +94,11 @@ if ( ! class_exists( 'CR_Captcha' ) ) :
 			return $settings['secret_key'];
 		}
 
-		public static function is_enabled() {
-			$settings = self::get_settings();
+		public static function is_enabled( $context = 'reviews' ) {
+			$settings = self::get_settings( $context );
+			if ( self::CONTEXT_QNA === $context ) {
+				return self::TYPE_NONE !== $settings['type'];
+			}
 			return (
 				self::TYPE_NONE !== $settings['type'] &&
 				'' !== $settings['site_key'] &&
@@ -140,7 +155,7 @@ if ( ! class_exists( 'CR_Captcha' ) ) :
 			}
 		}
 
-		private static function get_api_url( $type, $site_key, $lang ) {
+		private static function get_api_url( $type, $site_key, $lang, $recaptcha_compat = true ) {
 			switch ( $type ) {
 				// the widgets are rendered explicitly by 'js/cr-captcha.js', but the
 				// scripts below are loaded without 'render=explicit' so that automatic
@@ -150,8 +165,14 @@ if ( ! class_exists( 'CR_Captcha' ) ) :
 				case self::TYPE_TURNSTILE:
 					return 'https://challenges.cloudflare.com/turnstile/v0/api.js';
 				case self::TYPE_HCAPTCHA:
-					return 'https://js.hcaptcha.com/1/api.js' .
-						( $lang ? '?hl=' . rawurlencode( $lang ) : '' );
+					$params = array();
+					if ( $lang ) {
+						$params[] = 'hl=' . rawurlencode( $lang );
+					}
+					if ( ! $recaptcha_compat ) {
+						$params[] = 'recaptchacompat=off';
+					}
+					return 'https://js.hcaptcha.com/1/api.js' . ( $params ? '?' . implode( '&', $params ) : '' );
 				case self::TYPE_RECAPTCHA2:
 					return 'https://www.google.com/recaptcha/api.js' .
 						( $lang ? '?hl=' . rawurlencode( $lang ) : '' );
@@ -164,22 +185,32 @@ if ( ! class_exists( 'CR_Captcha' ) ) :
 		}
 
 		public static function register_scripts( $lang = '' ) {
-			if ( ! self::is_enabled() ) {
+			$review_settings = self::get_settings();
+			$qna_settings = self::get_settings( self::CONTEXT_QNA );
+			$configurations = array();
+			if ( self::is_enabled() && ! is_user_logged_in() ) {
+				$configurations[] = $review_settings;
+			}
+			if ( 'yes' === get_option( 'ivole_questions_answers', 'no' ) && self::is_enabled( self::CONTEXT_QNA ) && $qna_settings['site_key'] && self::get_api_handle( $qna_settings['type'] ) ) {
+				$configurations[] = $qna_settings;
+			}
+			if ( ! $configurations ) {
 				return;
 			}
-			$settings = self::get_settings();
-			$api_handle = self::get_api_handle( $settings['type'] );
-			wp_register_script(
-				$api_handle,
-				self::get_api_url( $settings['type'], $settings['site_key'], $lang ),
-				array(),
-				null,
-				true
-			);
+			$providers = array();
+			foreach ( $configurations as $settings ) {
+				$handle = self::get_api_handle( $settings['type'] );
+				if ( ! isset( $providers[ $handle ] ) || self::TYPE_RECAPTCHA3 === $settings['type'] ) {
+					$providers[ $handle ] = $settings;
+				}
+			}
+			foreach ( $providers as $handle => $settings ) {
+				wp_register_script( $handle, self::get_api_url( $settings['type'], $settings['site_key'], $lang, ! isset( $providers[ self::HANDLE_RECAPTCHA ] ) ), array(), null, true );
+			}
 			wp_register_script(
 				self::HANDLE_SCRIPT,
 				plugins_url( 'js/cr-captcha.js', dirname( dirname( __FILE__ ) ) ),
-				array( 'jquery', $api_handle ),
+				array( 'jquery' ),
 				Ivole::CR_VERSION,
 				true
 			);
@@ -187,29 +218,35 @@ if ( ! class_exists( 'CR_Captcha' ) ) :
 				self::HANDLE_SCRIPT,
 				'crCaptchaConfig',
 				array(
-					'type'          => $settings['type'],
-					'siteKey'       => $settings['site_key'],
+					'type'          => self::is_enabled() && ! is_user_logged_in() ? $review_settings['type'] : '',
+					'siteKey'       => $review_settings['site_key'],
 					'language'      => $lang,
 					'theme'         => 'light',
-					'responseField' => self::get_response_field( $settings['type'] ),
+					'responseField' => self::get_response_field( $review_settings['type'] ),
 					'errorText'     => __( 'Please confirm that you are not a robot', 'customer-reviews-woocommerce' )
 				)
 			);
 		}
 
-		public static function enqueue_scripts() {
-			if ( ! self::is_enabled() ) {
+		public static function enqueue_scripts( $context = 'reviews' ) {
+			if ( ! self::is_enabled( $context ) ) {
 				return;
+			}
+			$settings = self::get_settings( $context );
+			$api_handle = self::get_api_handle( $settings['type'] );
+			if ( $api_handle && $settings['site_key'] ) {
+				wp_enqueue_script( $api_handle );
 			}
 			wp_enqueue_script( self::HANDLE_SCRIPT );
 		}
 
-		public static function get_widget_html() {
-			if ( ! self::is_enabled() ) {
+		public static function get_widget_html( $context = 'reviews' ) {
+			if ( ! self::is_enabled( $context ) ) {
 				return '';
 			}
-			$settings = self::get_settings();
+			$settings = self::get_settings( $context );
 			$attributes = ' data-crcaptcha-type="' . esc_attr( $settings['type'] ) . '"' .
+				' data-crcaptcha-context="' . esc_attr( $context ) . '"' .
 				' data-sitekey="' . esc_attr( $settings['site_key'] ) . '"' .
 				' data-crcaptchaid="' . esc_attr( substr( str_shuffle( md5( microtime() ) ), 0, 5 ) ) . '"';
 			if ( self::is_invisible( $settings['type'] ) ) {
@@ -221,11 +258,14 @@ if ( ! class_exists( 'CR_Captcha' ) ) :
 			return '<div class="cr-recaptcha cr-captcha cr-captcha-widget"' . $attributes . '></div>';
 		}
 
-		public static function verify( $token = null ) {
-			if ( ! self::is_enabled() ) {
+		public static function verify( $token = null, $context = 'reviews' ) {
+			if ( ! self::is_enabled( $context ) ) {
 				return true;
 			}
-			$settings = self::get_settings();
+			$settings = self::get_settings( $context );
+			if ( ! $settings['site_key'] || ! $settings['secret_key'] || ! self::get_verify_url( $settings['type'] ) ) {
+				return false;
+			}
 			if ( null === $token || '' === $token ) {
 				$token = '';
 				$fields = array( 'cr_captcha_response', self::get_response_field( $settings['type'] ) );
@@ -254,9 +294,9 @@ if ( ! class_exists( 'CR_Captcha' ) ) :
 			if ( ! is_array( $result ) || empty( $result['success'] ) ) {
 				return false;
 			}
-			if ( self::TYPE_RECAPTCHA3 === $settings['type'] && isset( $result['score'] ) ) {
-				$threshold = floatval( apply_filters( 'cr_captcha_score_threshold', 0.5 ) );
-				if ( floatval( $result['score'] ) < $threshold ) {
+			if ( self::TYPE_RECAPTCHA3 === $settings['type'] && ( self::CONTEXT_QNA === $context || isset( $result['score'] ) ) ) {
+				$threshold = self::CONTEXT_QNA === $context ? 0.5 : floatval( apply_filters( 'cr_captcha_score_threshold', 0.5 ) );
+				if ( ! isset( $result['score'] ) || ! is_numeric( $result['score'] ) || floatval( $result['score'] ) < $threshold ) {
 					return false;
 				}
 			}

@@ -55,10 +55,7 @@ class CR_Reviews_List_Table extends WP_List_Table {
 	public function prepare_items() {
 		global $post_id, $comment_status, $comment_type, $search, $cr_rating_type;
 
-		$columns = $this->get_columns();
-		$hidden = [];
-		$sortable = $this->get_sortable_columns();
-		$this->_column_headers = [ $columns, $hidden, $sortable, 'comment' ];
+		$this->_column_headers = $this->get_column_info();
 
 		$comment_status = isset( $_REQUEST['comment_status'] ) ? $_REQUEST['comment_status'] : 'all';
 		if ( ! in_array( $comment_status, array( 'all', 'moderated', 'approved', 'spam', 'trash' ) ) ) {
@@ -853,7 +850,7 @@ class CR_Reviews_List_Table extends WP_List_Table {
 			$parent = get_comment( $comment->comment_parent );
 			if ( $parent ) {
 				$parent_link = esc_url( get_comment_link( $parent ) );
-				$name = get_comment_author( $parent );
+				$name = esc_html( get_comment_author( $parent ) );
 				echo '<p>';
 				printf(
 					__( 'In reply to %s', 'customer-reviews-woocommerce' ),

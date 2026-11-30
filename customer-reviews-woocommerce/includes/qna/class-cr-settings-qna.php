@@ -42,6 +42,21 @@ class CR_Qna_Settings {
 
 		public function save() {
 				$this->init_settings();
+				if ( isset( $_POST['ivole_qna_captcha_type'] ) ) {
+					$type = sanitize_text_field( wp_unslash( $_POST['ivole_qna_captcha_type'] ) );
+					if ( ! array_key_exists( $type, CR_Captcha::get_types() ) ) {
+						WC_Admin_Settings::add_error( __( 'Error: Invalid captcha service.', 'customer-reviews-woocommerce' ) );
+						$type = CR_Captcha::get_settings( CR_Captcha::CONTEXT_QNA )['type'];
+					}
+					$_POST['ivole_qna_captcha_type'] = $type;
+					if (
+						CR_Captcha::TYPE_NONE !== $type &&
+						( empty( trim( wp_unslash( $_POST['ivole_qna_captcha_site_key'] ?? '' ) ) ) ||
+							empty( trim( wp_unslash( $_POST['ivole_qna_captcha_secret_key'] ?? '' ) ) ) )
+					) {
+						WC_Admin_Settings::add_error( __( 'Error: Both the Site Key and the Secret Key are required for a captcha to function properly', 'customer-reviews-woocommerce' ) );
+					}
+				}
 				//
 				$qna_settings = array(
 					'qna_perm' => '',
@@ -127,24 +142,26 @@ class CR_Qna_Settings {
 							'is_option' => false
 						),
 						60 => array(
-								'title'   => __( 'reCAPTCHA v3 for Q & A', 'customer-reviews-woocommerce' ),
-								'desc'    => __( 'Enable reCAPTCHA v3 to eliminate SPAM questions and answers. You must enter a Site Key and a Secret Key in the fields below, if you want to use reCAPTCHA. You will receive these keys after registration at reCAPTCHA website.', 'customer-reviews-woocommerce' ),
-								'id'      => 'ivole_qna_enable_captcha',
-								'default' => 'no',
-								'type'    => 'checkbox'
+								'title'   => __( 'Captcha for Q & A', 'customer-reviews-woocommerce' ),
+								'desc'    => __( 'Select a captcha service to prevent spam questions and answers. Enter the Site Key and Secret Key provided by the selected service.', 'customer-reviews-woocommerce' ),
+								'id'      => 'ivole_qna_captcha_type',
+								'default' => CR_Captcha::TYPE_NONE,
+								'type'    => 'select',
+								'options' => CR_Captcha::get_types(),
+								'desc_tip' => true
 						),
 						70 => array(
-								'title'    => __( 'reCAPTCHA v3 Site Key', 'customer-reviews-woocommerce' ),
+								'title'    => __( 'Captcha site key', 'customer-reviews-woocommerce' ),
 								'type'     => 'text',
-								'desc'     => __( 'If you would like to use reCAPTCHA v3, insert here the Site Key that you will receive after registration at the reCAPTCHA website.', 'customer-reviews-woocommerce' ),
+								'desc'     => __( 'Insert here the Site Key that you will receive after registration at the website of the selected captcha service.', 'customer-reviews-woocommerce' ),
 								'default'  => '',
 								'id'       => 'ivole_qna_captcha_site_key',
 								'desc_tip' => true
 						),
 						80 => array(
-								'title'    => __( 'reCAPTCHA v3 Secret Key', 'customer-reviews-woocommerce' ),
+								'title'    => __( 'Captcha secret key', 'customer-reviews-woocommerce' ),
 								'type'     => 'text',
-								'desc'     => __( 'If you would like to use reCAPTCHA v3, insert here the Secret Key that you will receive after registration at the reCAPTCHA website.', 'customer-reviews-woocommerce' ),
+								'desc'     => __( 'Insert here the Secret Key that you will receive after registration at the website of the selected captcha service.', 'customer-reviews-woocommerce' ),
 								'default'  => '',
 								'id'       => 'ivole_qna_captcha_secret_key',
 								'desc_tip' => true,
@@ -188,6 +205,8 @@ class CR_Qna_Settings {
 						)
 				);
 				$qna_settings = self::get_qna_settings();
+				$captcha_settings = CR_Captcha::get_settings( CR_Captcha::CONTEXT_QNA );
+				$this->settings[60]['value'] = $captcha_settings['type'];
 				if ( $qna_settings ) {
 					$this->settings[50]['value'] = self::get_qna_login( $qna_settings );
 					$this->settings[90]['value'] = self::get_qna_checkbox( $qna_settings );

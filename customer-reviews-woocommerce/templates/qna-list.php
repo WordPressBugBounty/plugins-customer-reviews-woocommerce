@@ -183,6 +183,11 @@ foreach ($qna as $q) {
 							</div>
 						</div>
 					<?php endif; ?>
+					<?php if ( CR_Qna::is_captcha_enabled() ) : ?>
+						<div class="cr-qna-captcha">
+							<?php echo CR_Captcha::get_widget_html( CR_Captcha::CONTEXT_QNA ); ?>
+						</div>
+					<?php endif; ?>
 					<?php if ( 0 < strlen( $cr_recaptcha ) ) : ?>
 						<div class="cr-captcha-terms">
 							<?php echo sprintf( esc_html( __( 'This site is protected by reCAPTCHA and the Google %1$sPrivacy Policy%2$s and %3$sTerms of Service%4$s apply.', 'customer-reviews-woocommerce' ) ), '<a href="https://policies.google.com/privacy" rel="noopener noreferrer nofollow" target="_blank">', '</a>', '<a href="https://policies.google.com/terms" rel="noopener noreferrer nofollow" target="_blank">', '</a>' ); ?>
