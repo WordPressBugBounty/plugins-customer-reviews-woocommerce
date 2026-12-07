@@ -1173,10 +1173,12 @@ if ( ! class_exists( 'CR_Reviews_Grid' ) ) {
 
 			// Fetch all replies in one query
 			$all_replies = get_comments( [
-				'parent__in' => $parent_ids,
-				'orderby'    => 'comment_date_gmt',
-				'order'      => 'ASC',
-				'number'     => 0,  // no limit
+				'parent__in'   => $parent_ids,
+				'status'       => 'approve',
+				'type__not_in' => array( 'cr_qna' ),
+				'orderby'      => 'comment_date_gmt',
+				'order'        => 'ASC',
+				'number'       => 0,  // no limit
 			] );
 
 			// Build map: parent_id => array of replies

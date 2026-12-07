@@ -62,8 +62,15 @@ class CR_Reviews_List_Table extends WP_List_Table {
 			$comment_status = 'all';
 		}
 
-		$comment_type = ! empty( $_REQUEST['comment_type'] ) ? $_REQUEST['comment_type'] : '';
-		$cr_rating_type = ! empty( $_REQUEST['review_rating'] ) ? $_REQUEST['review_rating'] : '';
+		$comment_type = isset( $_REQUEST['comment_type'] ) && is_string( $_REQUEST['comment_type'] ) ? wp_unslash( $_REQUEST['comment_type'] ) : '';
+		if ( ! in_array( $comment_type, array( 'all', 'product_review', 'f_product_review', 'store_review', 'f_store_review' ), true ) ) {
+			$comment_type = '';
+		}
+
+		$cr_rating_type = isset( $_REQUEST['review_rating'] ) && is_string( $_REQUEST['review_rating'] ) ? wp_unslash( $_REQUEST['review_rating'] ) : '';
+		if ( ! in_array( $cr_rating_type, array( 'all', '1', '2', '3', '4', '5' ), true ) ) {
+			$cr_rating_type = '';
+		}
 
 		$search = ( isset( $_REQUEST['s'] ) ) ? $_REQUEST['s'] : '';
 
@@ -284,7 +291,7 @@ class CR_Reviews_List_Table extends WP_List_Table {
 			if ( !empty( $_REQUEST['s'] ) )
 			$link = add_query_arg( 's', esc_attr( wp_unslash( $_REQUEST['s'] ) ), $link );
 			*/
-			$status_links[ $status ] = "<a href='$link'$current_link_attributes>" .
+			$status_links[ $status ] = "<a href='" . esc_url( $link ) . "'$current_link_attributes>" .
 			sprintf( translate_nooped_plural( $label, $num_comments->$status ),
 			sprintf( '<span class="%s-count">%s</span>', ( 'moderated' === $status ) ? 'pending' : $status, number_format_i18n( $num_comments->$status ) ) ) . '</a>';
 		}

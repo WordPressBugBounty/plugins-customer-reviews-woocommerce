@@ -402,6 +402,11 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 										'comment_date_gmt' => get_gmt_from_date( $comment_date ) );
 									wp_update_comment( $commentdata );
 									update_comment_meta( $review_id, 'rating', intval( $body2->order->items[$i]->rating ) );
+									if ( isset( $body2->order->items[$i]->title ) ) {
+										update_comment_meta( $review_id, 'cr_rev_title', sanitize_text_field( $body2->order->items[$i]->title ) );
+									} else {
+										delete_comment_meta( $review_id, 'cr_rev_title' );
+									}
 									update_comment_meta( $review_id, 'ivole_country', $country );
 									//remove previously added media files
 									delete_comment_meta( $review_id, CR_Reviews::REVIEWS_META_IMG );
@@ -443,6 +448,9 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 										'comment_type' => 'review',
 										'comment_approved' => $comment_approved,
 										'comment_meta' => array( 'rating' => intval( $body2->order->items[$i]->rating ) ) );
+									if ( isset( $body2->order->items[$i]->title ) ) {
+										$commentdata['comment_meta']['cr_rev_title'] = sanitize_text_field( $body2->order->items[$i]->title );
+									}
 									$review_id = wp_insert_comment( $commentdata );
 									if( !$review_id ) {
 										//adding a new review may fail, if review fields include characters that are not supported by DB

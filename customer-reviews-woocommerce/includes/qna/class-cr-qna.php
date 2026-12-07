@@ -204,6 +204,18 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 							if( isset( $_POST['productID'] ) && 0 < intval( $_POST['productID'] ) ) {
 								$product_id = intval( $_POST['productID'] );
 							}
+							$parent = get_comment( $question_id );
+							if (
+								! $parent ||
+								'cr_qna' !== $parent->comment_type ||
+								0 !== intval( $parent->comment_parent ) ||
+								$product_id !== intval( $parent->comment_post_ID ) ||
+								! in_array( (string) $parent->comment_approved, array( '0', '1' ), true )
+							) {
+								$return['description'] = __( 'The answer could not be added because the question is invalid or unavailable.', 'customer-reviews-woocommerce' );
+								$return['button'] = $error_button;
+								wp_send_json( $return );
+							}
 						}
 						if( 0 < $product_id ) {
 							$captcha_correct = true;
@@ -231,12 +243,6 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 									$email = sanitize_email( trim( $_POST['email'] ) );
 								}
 								if( $question && $name && is_email( $email ) ) {
-									$user = get_user_by( 'email', $email );
-									if( $user ) {
-										$user = $user->ID;
-									} else {
-										$user = 0;
-									}
 									$commentdata = array(
 										'comment_author' => $name,
 										'comment_author_email' => $email,
@@ -245,7 +251,7 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 										'comment_type' => 'cr_qna',
 										'comment_post_ID' => $product_id,
 										'comment_parent' => $question_id,
-										'user_id' => $user
+										'user_id' => get_current_user_id()
 									);
 									add_filter( 'pre_comment_approved', array( $this, 'is_comment_approved' ), 10, 2 );
 									$this->duplicate_answer = ( 0 < $question_id ) ? true : false;
@@ -947,7 +953,7 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 							}
 							//
 							$qe = new CR_Qna_Email( 'qna_reply', $language );
-							$qe->trigger_email( $commentdata['comment_parent'], $commentdata['comment_author'], $commentdata['comment_post_ID'], $commentdata['comment_content'], $comment_ID );
+							$qe->trigger_email( $commentdata['comment_parent'], wp_unslash( $commentdata['comment_author'] ), $commentdata['comment_post_ID'], wp_unslash( $commentdata['comment_content'] ), $comment_ID );
 						}
 					}
 				}

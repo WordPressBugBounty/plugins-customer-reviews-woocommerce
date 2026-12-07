@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Customer Reviews for WooCommerce 5.130.0\n"
+"Project-Id-Version: Customer Reviews for WooCommerce 5.131.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/customer-reviews-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T23:05:18+00:00\n"
+"POT-Creation-Date: 2026-12-07T02:04:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: customer-reviews-woocommerce\n"
@@ -438,7 +438,7 @@ msgstr ""
 #: includes/blocks/class-cr-reviews-grid.php:409
 #: includes/blocks/class-cr-reviews-slider.php:315
 #: includes/reviews/class-cr-admin-menu-reviews.php:665
-#: includes/reviews/class-cr-reviews-list-table.php:1262
+#: includes/reviews/class-cr-reviews-list-table.php:1269
 #: templates/cr-review.php:123
 msgid "Verified owner"
 msgstr ""
@@ -451,7 +451,7 @@ msgstr ""
 #: includes/blocks/class-cr-reviews-slider.php:321
 #: includes/blocks/class-cr-reviews-slider.php:326
 #: includes/blocks/class-cr-reviews-slider.php:328
-#: includes/reviews/class-cr-reviews-list-table.php:652
+#: includes/reviews/class-cr-reviews-list-table.php:659
 #: includes/reviews/class-cr-reviews.php:1081
 #: includes/reviews/class-cr-reviews.php:1083
 #: includes/reviews/class-cr-reviews.php:1150
@@ -652,7 +652,7 @@ msgstr ""
 #: includes/emails/class-cr-woo-emails.php:79
 #: includes/emails/class-cr-woo-emails.php:155
 #: includes/misc/class-cr-wpml.php:12
-#: includes/reviews/class-cr-reviews-list-table.php:435
+#: includes/reviews/class-cr-reviews-list-table.php:442
 #: blocks/build/email-review-button/index.js:1
 #: blocks/src/email-review-button/edit.js:8
 #: blocks/src/email-review-button/edit.js:17
@@ -2318,7 +2318,7 @@ msgstr ""
 
 #: includes/misc/class-cr-admin-menu-diagnostics.php:312
 #: includes/qna/class-cr-qna-list-table.php:436
-#: includes/reviews/class-cr-reviews-list-table.php:439
+#: includes/reviews/class-cr-reviews-list-table.php:446
 msgid "Product"
 msgstr ""
 
@@ -2485,7 +2485,7 @@ msgstr ""
 #: includes/qna/class-cr-qna-list-table.php:431
 #: includes/reminders/class-cr-reminders-list-table.php:210
 #: includes/reminders/class-cr-reminders-log-table.php:91
-#: includes/reviews/class-cr-reviews-list-table.php:434
+#: includes/reviews/class-cr-reviews-list-table.php:441
 msgid "Customer"
 msgstr ""
 
@@ -2494,12 +2494,12 @@ msgid "Question / Answer"
 msgstr ""
 
 #: includes/qna/class-cr-qna-list-table.php:439
-#: includes/reviews/class-cr-reviews-list-table.php:442
+#: includes/reviews/class-cr-reviews-list-table.php:449
 msgid "Submitted On"
 msgstr ""
 
 #: includes/qna/class-cr-qna-list-table.php:677
-#: includes/reviews/class-cr-reviews-list-table.php:856
+#: includes/reviews/class-cr-reviews-list-table.php:863
 #, php-format
 msgid "In reply to %s"
 msgstr ""
@@ -2527,38 +2527,42 @@ msgid "Data validation error."
 msgstr ""
 
 #: includes/qna/class-cr-qna.php:215
+msgid "The answer could not be added because the question is invalid or unavailable."
+msgstr ""
+
+#: includes/qna/class-cr-qna.php:227
 msgid "Captcha verification failed. Please try again."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:257
+#: includes/qna/class-cr-qna.php:263
 msgid "An error when adding the answer."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:258
+#: includes/qna/class-cr-qna.php:264
 msgid "The answer was successfully added."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:260
+#: includes/qna/class-cr-qna.php:266
 msgid "An error when adding the question."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:261
+#: includes/qna/class-cr-qna.php:267
 msgid "The question was successfully added."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:284
+#: includes/qna/class-cr-qna.php:290
 msgid "Nonce validation error"
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:288
+#: includes/qna/class-cr-qna.php:294
 msgid "No authorization to ask or answer questions"
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:863
+#: includes/qna/class-cr-qna.php:869
 msgid "A similar answer has already been provided. Please rephrase your answer."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:865
+#: includes/qna/class-cr-qna.php:871
 msgid "A similar question has already been asked. Please rephrase your question."
 msgstr ""
 
@@ -3122,8 +3126,8 @@ msgid "Print"
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:663
-#: includes/reviews/class-cr-reviews-list-table.php:1094
-#: includes/reviews/class-cr-reviews-list-table.php:1118
+#: includes/reviews/class-cr-reviews-list-table.php:1101
+#: includes/reviews/class-cr-reviews-list-table.php:1125
 #: includes/reviews/class-cr-reviews-media-meta-box.php:76
 #: includes/reviews/class-cr-reviews-media-meta-box.php:140
 #: includes/reviews/class-cr-reviews.php:319
@@ -3420,48 +3424,48 @@ msgstr ""
 #: includes/reviews/class-cr-admin-menu-reviews.php:608
 #: includes/reviews/class-cr-admin-menu-reviews.php:615
 #: includes/reviews/class-cr-admin-menu-reviews.php:617
-#: includes/reviews/class-cr-reviews-list-table.php:872
-#: includes/reviews/class-cr-reviews-list-table.php:874
-#: includes/reviews/class-cr-reviews-list-table.php:889
-#: includes/reviews/class-cr-reviews-list-table.php:891
-#: includes/reviews/class-cr-reviews-list-table.php:906
-#: includes/reviews/class-cr-reviews-list-table.php:908
-#: includes/reviews/class-cr-reviews-list-table.php:923
-#: includes/reviews/class-cr-reviews-list-table.php:925
+#: includes/reviews/class-cr-reviews-list-table.php:879
+#: includes/reviews/class-cr-reviews-list-table.php:881
+#: includes/reviews/class-cr-reviews-list-table.php:896
+#: includes/reviews/class-cr-reviews-list-table.php:898
+#: includes/reviews/class-cr-reviews-list-table.php:913
+#: includes/reviews/class-cr-reviews-list-table.php:915
+#: includes/reviews/class-cr-reviews-list-table.php:930
+#: includes/reviews/class-cr-reviews-list-table.php:932
 msgid "CusRev portal"
 msgstr ""
 
 #: includes/reviews/class-cr-admin-menu-reviews.php:592
-#: includes/reviews/class-cr-reviews-list-table.php:879
+#: includes/reviews/class-cr-reviews-list-table.php:886
 #, php-format
 msgid "A verified copy of this reply was published on %s"
 msgstr ""
 
 #: includes/reviews/class-cr-admin-menu-reviews.php:601
-#: includes/reviews/class-cr-reviews-list-table.php:896
+#: includes/reviews/class-cr-reviews-list-table.php:903
 #, php-format
 msgid "This reply was originally posted on %s. If this copy of the reply is edited, the original reply will NOT be updated. Only the customer can edit the original reply on CusRev portal."
 msgstr ""
 
 #: includes/reviews/class-cr-admin-menu-reviews.php:610
-#: includes/reviews/class-cr-reviews-list-table.php:913
+#: includes/reviews/class-cr-reviews-list-table.php:920
 #, php-format
 msgid "This reply was originally posted on %s. This copy of the reply was modified and might be different from the original published on CusRev portal."
 msgstr ""
 
 #: includes/reviews/class-cr-admin-menu-reviews.php:619
-#: includes/reviews/class-cr-reviews-list-table.php:930
+#: includes/reviews/class-cr-reviews-list-table.php:937
 #, php-format
 msgid "A verified copy published on %s could not be updated because it is not the last reply for the review. The verified copy might be different from this reply."
 msgstr ""
 
 #: includes/reviews/class-cr-admin-menu-reviews.php:622
-#: includes/reviews/class-cr-reviews-list-table.php:936
+#: includes/reviews/class-cr-reviews-list-table.php:943
 msgid "Reply could not be published to CusRev portal. Error "
 msgstr ""
 
 #: includes/reviews/class-cr-admin-menu-reviews.php:653
-#: includes/reviews/class-cr-reviews-list-table.php:1265
+#: includes/reviews/class-cr-reviews-list-table.php:1272
 #: templates/cr-review.php:126
 #: templates/reviews-grid.php:142
 #: templates/reviews-grid.php:267
@@ -3471,7 +3475,7 @@ msgstr ""
 
 #: includes/reviews/class-cr-admin-menu-reviews.php:672
 #: includes/reviews/class-cr-admin-menu-reviews.php:681
-#: includes/reviews/class-cr-reviews-list-table.php:1248
+#: includes/reviews/class-cr-reviews-list-table.php:1255
 #: templates/cr-review.php:111
 #: templates/reviews-grid.php:263
 msgid "Store manager"
@@ -3494,12 +3498,12 @@ msgid "This reply was originally posted on CusRev portal. This copy of the reply
 msgstr ""
 
 #: includes/reviews/class-cr-admin-menu-reviews.php:782
-#: includes/reviews/class-cr-reviews-list-table.php:780
+#: includes/reviews/class-cr-reviews-list-table.php:787
 msgid "Feature"
 msgstr ""
 
 #: includes/reviews/class-cr-admin-menu-reviews.php:788
-#: includes/reviews/class-cr-reviews-list-table.php:782
+#: includes/reviews/class-cr-reviews-list-table.php:789
 msgid "Unfeature"
 msgstr ""
 
@@ -4374,17 +4378,17 @@ msgstr ""
 msgid "This reply was originally posted on CR portal"
 msgstr ""
 
-#: includes/reviews/class-cr-endpoint.php:578
+#: includes/reviews/class-cr-endpoint.php:586
 #, php-format
 msgid "CR: a discount coupon could not be created. Error: %s"
 msgstr ""
 
-#: includes/reviews/class-cr-endpoint.php:635
+#: includes/reviews/class-cr-endpoint.php:643
 #, php-format
 msgid "CR: the configured discount coupon could not be used because it does not exist or is not a published coupon. Coupon ID: %d."
 msgstr ""
 
-#: includes/reviews/class-cr-endpoint.php:641
+#: includes/reviews/class-cr-endpoint.php:649
 msgid "CR: a discount coupon could not be created or is not a published coupon."
 msgstr ""
 
@@ -4401,16 +4405,16 @@ msgstr ""
 msgid "ID of the current user is not set"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:211
+#: includes/reviews/class-cr-reviews-list-table.php:218
 msgid "No reviews found."
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:352
-#: includes/reviews/class-cr-reviews-list-table.php:799
+#: includes/reviews/class-cr-reviews-list-table.php:359
+#: includes/reviews/class-cr-reviews-list-table.php:806
 msgid "Unverify"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:436
+#: includes/reviews/class-cr-reviews-list-table.php:443
 #: includes/tags/class-cr-admin-menu-tags.php:62
 #: blocks/build/reviews-grid/index.js:11
 #: blocks/build/reviews-grid/index.js:12
@@ -4422,114 +4426,114 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:464
+#: includes/reviews/class-cr-reviews-list-table.php:471
 msgid "Featured product reviews"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:465
+#: includes/reviews/class-cr-reviews-list-table.php:472
 msgid "Product reviews"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:466
+#: includes/reviews/class-cr-reviews-list-table.php:473
 msgid "Featured store reviews"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:467
+#: includes/reviews/class-cr-reviews-list-table.php:474
 msgid "Store reviews"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:471
+#: includes/reviews/class-cr-reviews-list-table.php:478
 msgid "1 star"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:472
+#: includes/reviews/class-cr-reviews-list-table.php:479
 msgid "2 stars"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:473
+#: includes/reviews/class-cr-reviews-list-table.php:480
 msgid "3 stars"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:474
+#: includes/reviews/class-cr-reviews-list-table.php:481
 msgid "4 stars"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:475
+#: includes/reviews/class-cr-reviews-list-table.php:482
 msgid "5 stars"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:479
+#: includes/reviews/class-cr-reviews-list-table.php:486
 msgid "Filter by review type"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:483
+#: includes/reviews/class-cr-reviews-list-table.php:490
 msgid "All review types"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:531
+#: includes/reviews/class-cr-reviews-list-table.php:538
 msgid "Filter by rating"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:535
+#: includes/reviews/class-cr-reviews-list-table.php:542
 msgid "All ratings"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:653
-#: includes/reviews/class-cr-reviews-list-table.php:669
+#: includes/reviews/class-cr-reviews-list-table.php:660
+#: includes/reviews/class-cr-reviews-list-table.php:676
 msgid "via CR"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:659
+#: includes/reviews/class-cr-reviews-list-table.php:666
 msgid "via CR (Local)"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:664
+#: includes/reviews/class-cr-reviews-list-table.php:671
 msgid "via CR (Test)"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:877
+#: includes/reviews/class-cr-reviews-list-table.php:884
 #, php-format
 msgid "A verified copy of this reply was published on %1$s. If this reply is deleted, the verified copy will remain published. If this reply is edited, the verified copy will be updated. The page with verified copies of reviews and replies to reviews for your shop on CusRev portal can be completely hidden by disabling Trust Badges in the %2$s."
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:882
-#: includes/reviews/class-cr-reviews-list-table.php:933
+#: includes/reviews/class-cr-reviews-list-table.php:889
+#: includes/reviews/class-cr-reviews-list-table.php:940
 msgid "A copy of this reply was published on CusRev portal"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:894
-#: includes/reviews/class-cr-reviews-list-table.php:911
+#: includes/reviews/class-cr-reviews-list-table.php:901
+#: includes/reviews/class-cr-reviews-list-table.php:918
 #, php-format
 msgid "This reply was originally posted on %1$s. If this copy of the reply is deleted, the original on CusRev portal will remain published. If this copy is edited, the original reply will NOT be updated. Only the customer can edit the original reply on CusRev portal. The page with verified copies of reviews and replies to reviews for your shop on CusRev portal can be completely hidden by disabling Trust Badges in the %2$s."
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:899
-#: includes/reviews/class-cr-reviews-list-table.php:916
+#: includes/reviews/class-cr-reviews-list-table.php:906
+#: includes/reviews/class-cr-reviews-list-table.php:923
 msgid "This reply was originally posted on CusRev portal"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:928
+#: includes/reviews/class-cr-reviews-list-table.php:935
 #, php-format
 msgid "A verified copy of this reply was published on %1$s. If this reply is deleted, the verified copy will remain published. The page with verified copies of reviews and replies to reviews for your shop on CusRev portal can be completely hidden by disabling Trust Badges in the %2$s."
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:976
+#: includes/reviews/class-cr-reviews-list-table.php:983
 #: includes/reviews/class-cr-reviews.php:1179
 #: templates/cr-review.php:138
 msgid "Featured Review"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:991
+#: includes/reviews/class-cr-reviews-list-table.php:998
 #, php-format
 msgid "This review was submitted in response to a review invitation sent for the order %s"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:1015
+#: includes/reviews/class-cr-reviews-list-table.php:1022
 msgid "Coupon code that was sent to the reviewer after they submitted this review"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:1048
-#: includes/reviews/class-cr-reviews-list-table.php:1069
+#: includes/reviews/class-cr-reviews-list-table.php:1055
+#: includes/reviews/class-cr-reviews-list-table.php:1076
 #: includes/reviews/class-cr-reviews-media-meta-box.php:56
 #: includes/reviews/class-cr-reviews-media-meta-box.php:104
 #: includes/reviews/class-cr-reviews.php:277
@@ -4544,8 +4548,8 @@ msgstr ""
 msgid "Image #%1$d from %2$s"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:1092
-#: includes/reviews/class-cr-reviews-list-table.php:1116
+#: includes/reviews/class-cr-reviews-list-table.php:1099
+#: includes/reviews/class-cr-reviews-list-table.php:1123
 #: includes/reviews/class-cr-reviews-media-meta-box.php:74
 #: includes/reviews/class-cr-reviews-media-meta-box.php:138
 #: includes/reviews/class-cr-reviews.php:317
@@ -4561,7 +4565,7 @@ msgstr ""
 msgid "Video #%1$d from %2$s"
 msgstr ""
 
-#: includes/reviews/class-cr-reviews-list-table.php:1169
+#: includes/reviews/class-cr-reviews-list-table.php:1176
 msgid "Add a tag"
 msgstr ""
 

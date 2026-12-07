@@ -4,7 +4,7 @@ Tags: woocommerce, review plugin, review reminder, customer reviews, review for 
 Requires at least: 4.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.130.0
+Stable tag: 5.131.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl.html
 
@@ -246,6 +246,10 @@ QR Code is a registered trademark of DENSO WAVE INCORPORATED.
 
 == Changelog ==
 
+= 5.131.0 =
+* Security: enforce moderation for grid replies and prevent Q & A reply misattribution
+* Security: prevent reflected XSS in review filters on the admin Reviews page
+* Bug fix: remove unwanted backslashes from answer text and author names in Q & A reply notification emails
 = 5.130.0 =
 * Improvement: selectable CAPTCHA providers for Q & A
 * Improvement: standard WordPress column filters and hidden-column preferences on the admin Reviews table
