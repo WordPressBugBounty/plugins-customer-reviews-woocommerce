@@ -91,7 +91,7 @@ class CR_Reminders_Log {
 		return 0;
 	}
 
-	public function add( $order_id, $type, $channel, $result ) {
+	public function add( $order_id, $type, $channel, $result, $scheduler = null ) {
 		global $wpdb;
 		if ( 0 === $this->check_create_table() ) {
 			$customerEmail = '';
@@ -102,6 +102,18 @@ class CR_Reminders_Log {
 			$dateSent = gmdate('Y-m-d H:i:s');
 			$language = '';
 			$reminder = array();
+			if ( null === $scheduler ) {
+				if ( doing_action( CR_Reminders_Scheduler::ACTION ) ) {
+					$scheduler = 'as';
+				} elseif ( doing_action( 'ivole_send_reminder' ) && defined( 'DOING_CRON' ) && DOING_CRON ) {
+					$scheduler = 'wp';
+				} elseif ( 'm' === $type || doing_action( 'ivole_send_reminder' ) ) {
+					$scheduler = 'none';
+				}
+			}
+			if ( in_array( $scheduler, array( 'wp', 'as', 'cr', 'none' ), true ) ) {
+				$reminder['scheduler'] = $scheduler;
+			}
 			$extId = NULL;
 			if (
 				isset( $result[2] ) &&
@@ -492,6 +504,21 @@ class CR_Reminders_Log {
 			$description,
 			$type
 		);
+	}
+
+	public static function get_scheduler_description( $scheduler ) {
+		switch ( $scheduler ) {
+			case 'wp':
+				return __( 'WordPress Cron', 'customer-reviews-woocommerce' );
+			case 'as':
+				return __( 'Action Scheduler', 'customer-reviews-woocommerce' );
+			case 'cr':
+				return __( 'CR Cron', 'customer-reviews-woocommerce' );
+			case 'none':
+				return __( 'None (sent manually)', 'customer-reviews-woocommerce' );
+			default:
+				return '';
+		}
 	}
 
 }

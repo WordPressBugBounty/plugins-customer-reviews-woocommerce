@@ -250,14 +250,14 @@ if ( ! class_exists( 'CR_Manual' ) ) :
 					0 === $result ||
 					( is_array( $result ) && count( $result ) > 1 && 0 === $result[0] )
 				) {
-					// unschedule automatic review reminder if manual sending was successful (for reminders sent via WP Cron)
+					// Cancel the local automatic reminder after successful manual sending.
 					if ( ! $schedule ) {
-						$timestamp = wp_next_scheduled( 'ivole_send_reminder', array( $order_id ) );
-						if ( $timestamp ) {
-							wp_unschedule_event( $timestamp, 'ivole_send_reminder', array( $order_id ) );
+						$order->add_order_note( __( 'CR: a review reminder was triggered manually via email.', 'customer-reviews-woocommerce' ) );
+						$cancelled = CR_Reminders_Scheduler::cancel( array( $order_id ) );
+						if ( is_wp_error( $cancelled ) ) {
+							wp_send_json( array( 'code' => 99, 'message' => __( 'The reminder was sent, but the queued automatic reminder could not be cancelled.', 'customer-reviews-woocommerce' ) . ' ' . $cancelled->get_error_message(), 'order_id' => $order_id ) );
 						}
 						do_action( 'cr_manual_unschedule', $order_id );
-						$order->add_order_note( __( 'CR: a review reminder was triggered manually via email.', 'customer-reviews-woocommerce' ) );
 					} else {
 						$msg = __( 'Successfully synced with CR Cron', 'customer-reviews-woocommerce' );
 					}
@@ -453,10 +453,10 @@ if ( ! class_exists( 'CR_Manual' ) ) :
 				return array( 'type' => 'error', 'label' => __( 'Reminder history unavailable', 'customer-reviews-woocommerce' ) );
 			}
 
-			$first = wp_next_scheduled( 'ivole_send_reminder', array( $order->get_id() ) );
-			$second = wp_next_scheduled( 'ivole_send_reminder', array( $order->get_id(), 2 ) );
+			$first = CR_Reminders_Scheduler::next_scheduled( array( $order->get_id() ) );
+			$second = CR_Reminders_Scheduler::next_scheduled( array( $order->get_id(), 2 ) );
 			if ( $first < 0 || $second < 0 ) {
-				return array( 'type' => 'error', 'label' => __( 'WP Cron error', 'customer-reviews-woocommerce' ) );
+				return array( 'type' => 'error', 'label' => __( 'Reminder scheduler error', 'customer-reviews-woocommerce' ) );
 			}
 			if ( $first || $second || $order->get_meta( '_ivole_cr_cron', true ) ) {
 				return array( 'type' => 'success', 'label' => __( 'Reminder scheduled', 'customer-reviews-woocommerce' ) );
@@ -544,14 +544,16 @@ if ( ! class_exists( 'CR_Manual' ) ) :
 							echo __( 'No reminders sent', 'customer-reviews-woocommerce' ) . $reviews_text;
 						}
 					}
-					$timestamp = wp_next_scheduled( 'ivole_send_reminder', array( $order->get_id() ) );
+					$timestamp = CR_Reminders_Scheduler::next_scheduled( array( $order->get_id() ) );
 					if( $timestamp ) {
 						echo ';<br> ';
-						if( $timestamp >= 0 ) {
+						if ( true === $timestamp ) {
+							echo esc_html__( 'A reminder is being processed', 'customer-reviews-woocommerce' );
+						} elseif( $timestamp >= 0 ) {
 							$local_timestamp = get_date_from_gmt( date( 'Y-m-d H:i:s', $timestamp ), get_option( 'date_format' ) . ', ' . get_option( 'time_format' ) . ' (T)' );
 							echo esc_html( __( 'A reminder is scheduled for ', 'customer-reviews-woocommerce' ) . $local_timestamp );
 						} else {
-							echo esc_html__( 'WP Cron error', 'customer-reviews-woocommerce' );
+							echo esc_html__( 'Reminder scheduler error', 'customer-reviews-woocommerce' );
 						}
 					} else {
 						do_action( 'cr_manual_next_scheduled', $order );
@@ -852,13 +854,13 @@ if ( ! class_exists( 'CR_Manual' ) ) :
 							)
 						);
 					} else {
-						// unschedule automatic review reminder if manual sending was successful (for reminders sent via WP Cron)
+						// Cancel the local automatic reminder after successful manual sending.
 						if( !$schedule ) {
-							$timestamp = wp_next_scheduled( 'ivole_send_reminder', array( $order_id ) );
-							if( $timestamp ) {
-								wp_unschedule_event( $timestamp, 'ivole_send_reminder', array( $order_id ) );
-							}
 							$order->add_order_note( __( 'CR: a review reminder was triggered manually via WhatsApp.', 'customer-reviews-woocommerce' ) );
+							$cancelled = CR_Reminders_Scheduler::cancel( array( $order_id ) );
+							if ( is_wp_error( $cancelled ) ) {
+								wp_send_json( array( 'code' => 1, 'message' => __( 'The reminder was sent, but the queued automatic reminder could not be cancelled.', 'customer-reviews-woocommerce' ) . ' ' . $cancelled->get_error_message() ) );
+							}
 						}
 						// get an updated count of reminders for the review reminder column
 						$order->read_meta_data( true );

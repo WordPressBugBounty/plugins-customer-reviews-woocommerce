@@ -615,7 +615,9 @@
 		});
 
 		// Initialize tags
-		jQuery(".cr_tags").select2({
+		var crTagControls = jQuery(".cr-reviews-list-table > tbody > tr > td.tags > .cr-tags-edit > select.cr_tags");
+		crTagControls.select2({
+			dropdownParent: jQuery(document.body),
 			tags: true,
 			tokenSeparators: [',', ' ', ';'],
 			width: '100%',
@@ -649,7 +651,7 @@
 			minimumInputLength: 1
 		});
 
-		jQuery("select").on("select2:select", function (evt) {
+		crTagControls.on("select2:select", function (evt) {
 			var element = evt.params.data.element;
 			var $element = $(element);
 
@@ -773,7 +775,8 @@
 			keepAlive: false,
 		} );
 
-		jQuery( ".cr-review-loc-country" ).select2( {
+		jQuery( "select#cr_review_country.cr-review-loc-country" ).select2( {
+			dropdownParent: jQuery(document.body),
 			templateResult: cr_formatCountry,
 			templateSelection: cr_formatCountry
 		} );

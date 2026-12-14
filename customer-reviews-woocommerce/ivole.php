@@ -3,7 +3,7 @@
 Plugin Name: Customer Reviews for WooCommerce
 Description: Customer Reviews for WooCommerce plugin helps you get more customer reviews for your shop by sending automated reminders and coupons.
 Plugin URI: https://wordpress.org/plugins/customer-reviews-woocommerce/
-Version: 5.131.0
+Version: 5.132.0
 Author: CusRev
 Author URI: https://www.cusrev.com/business/
 Text Domain: customer-reviews-woocommerce
@@ -271,7 +271,7 @@ function cr_activate_the_plugin() {
 // deactivation clean-up
 register_deactivation_hook( __FILE__, 'cr_deactivate_the_plugin' );
 function cr_deactivate_the_plugin() {
-	wp_unschedule_hook( 'ivole_send_reminder' );
+	CR_Reminders_Scheduler::cancel_all();
 	// deactivate products XML feed
 	$feed = new CR_Google_Shopping_Prod_Feed();
 	$feed->deactivate();

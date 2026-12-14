@@ -103,6 +103,10 @@ if ( ! class_exists( 'CR_Review_Reminder_Settings' ) ):
 
 			//check that a license key is entered when CR scheduler is enabled
 			if( ! empty( $_POST ) && isset( $_POST['ivole_scheduler_type'] ) ) {
+				if ( 'as' === $_POST['ivole_scheduler_type'] && ! CR_Reminders_Scheduler::is_available() ) {
+					$_POST['ivole_scheduler_type'] = get_option( 'ivole_scheduler_type', 'wp' );
+					WC_Admin_Settings::add_error( __( 'Action Scheduler is unavailable. The reminders scheduler setting was not changed.', 'customer-reviews-woocommerce' ) );
+				}
 				if( 'cr' === $_POST['ivole_scheduler_type'] ) {
 					$licenseKey = trim( get_option( 'ivole_license_key', '' ) );
 					if( 0 === strlen( $licenseKey ) ) {
@@ -132,7 +136,9 @@ if ( ! class_exists( 'CR_Review_Reminder_Settings' ) ):
 				}
 				if ( 'no' === $_POST['ivole_verified_reviews'] ) {
 					update_option( 'ivole_mailer_review_reminder', 'wp', false );
-					$_POST['ivole_scheduler_type'] = 'wp';
+					if ( ! isset( $_POST['ivole_scheduler_type'] ) || 'cr' === $_POST['ivole_scheduler_type'] ) {
+						$_POST['ivole_scheduler_type'] = 'wp';
+					}
 				}
 			}
 
@@ -224,6 +230,9 @@ if ( ! class_exists( 'CR_Review_Reminder_Settings' ) ):
 				$scheduler_options = array(
 					'wp'  => __( 'WordPress Cron', 'customer-reviews-woocommerce' )
 				);
+			}
+			if ( CR_Reminders_Scheduler::is_available() || 'as' === get_option( 'ivole_scheduler_type', 'wp' ) ) {
+				$scheduler_options['as'] = __( 'Action Scheduler', 'customer-reviews-woocommerce' );
 			}
 
 			$this->settings = array(
@@ -330,7 +339,7 @@ if ( ! class_exists( 'CR_Review_Reminder_Settings' ) ):
 				50 => array(
 					'title' => __( 'Reminders Scheduler', 'customer-reviews-woocommerce' ),
 					'type' => 'select',
-					'desc' => __( 'Define which scheduler the plugin will use to schedule automatic review reminders. The default option is to use WordPress Cron (WP-Cron) for scheduling automatic reminders. If your hosting limits WordPress Cron functionality and automatic reminders are not sent as expected, try CR Cron. CR Cron is an external service that requires a license key (free or pro).', 'customer-reviews-woocommerce' ),
+					'desc' => __( 'Choose the scheduler for new automatic review reminders. WordPress Cron (WP-Cron) is the default. Action Scheduler is an alternative that processes reminders in batches, making it useful for stores with large reminder queues. CR Cron is an external service requiring a free or pro license key. Existing local reminders keep their original scheduler.', 'customer-reviews-woocommerce' ),
 					'default'  => 'wp',
 					'id' => 'ivole_scheduler_type',
 					'desc_tip' => true,

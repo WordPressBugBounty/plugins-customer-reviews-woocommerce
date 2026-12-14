@@ -42,7 +42,7 @@ class CR_Reminders_List_Table extends WP_List_Table {
 	 */
 	public function prepare_items() {
 		global $search;
-		$crons = _get_cron_array();
+		$crons = CR_Reminders_Scheduler::get_cron_array();
 		$reminders = [];
 
 		$search = ( isset( $_REQUEST['s'] ) ) ? trim( $_REQUEST['s'] ) : '';
@@ -61,7 +61,7 @@ class CR_Reminders_List_Table extends WP_List_Table {
 					if( $order ) {
 						$reminder_type = apply_filters(
 							'cr_reminders_table_type',
-							1,
+							isset( $event['args'][1] ) ? intval( $event['args'][1] ) : 1,
 							$event
 						);
 						$type_name = apply_filters(
@@ -346,7 +346,7 @@ class CR_Reminders_List_Table extends WP_List_Table {
 			_e( 'The reminder is overdue', 'customer-reviews-woocommerce' );
 			echo CR_Admin::cr_help_tip(
 				__(
-					'The reminder was not sent as scheduled, which may indicate an issue with WP Cron on this website. Try refreshing the page 2-3 times to see if the issue resolves. If the problem persists, contact your web hosting provider and request that WP Cron be enabled on your website.',
+					'The reminder was not sent as scheduled. Check that WP-Cron or your configured queue runner is working. For Action Scheduler reminders, also check WooCommerce > Status > Scheduled Actions for execution logs. If the problem persists, contact your web hosting provider.',
 					'customer-reviews-woocommerce'
 					)
 			);

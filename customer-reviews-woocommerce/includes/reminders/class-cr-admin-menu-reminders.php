@@ -122,7 +122,15 @@ class CR_Reminders_Admin_Menu {
 			switch ( $action ) {
 				case 'cancel':
 				case 'cancelreminder':
-					wp_clear_scheduled_hook( 'ivole_send_reminder', $cron_arg );
+					$scheduler = '';
+					if ( wp_next_scheduled( 'ivole_send_reminder', $cron_arg ) ) {
+						$scheduler = 'wp';
+					} elseif ( CR_Reminders_Scheduler::is_available() && as_next_scheduled_action( CR_Reminders_Scheduler::ACTION, $cron_arg, CR_Reminders_Scheduler::GROUP ) ) {
+						$scheduler = 'as';
+					}
+					if ( is_wp_error( CR_Reminders_Scheduler::cancel( $cron_arg ) ) ) {
+						break;
+					}
 					// logging
 					$ord = wc_get_order( $order[0] );
 					if ( $ord ) {
@@ -151,7 +159,8 @@ class CR_Reminders_Admin_Menu {
 										'language' => Ivole_Email::fetch_language_trnsl( $order[0], $ord )
 									)
 								)
-							)
+							),
+							$scheduler
 						);
 					}
 					// end of logging
@@ -159,7 +168,9 @@ class CR_Reminders_Admin_Menu {
 					break;
 				case 'send':
 				case 'sendreminder':
-					wp_clear_scheduled_hook( 'ivole_send_reminder', $cron_arg );
+					if ( is_wp_error( CR_Reminders_Scheduler::cancel( $cron_arg ) ) ) {
+						break;
+					}
 					do_action( 'ivole_send_reminder', ...$cron_arg );
 					$sent++;
 					break;
@@ -287,7 +298,7 @@ class CR_Reminders_Admin_Menu {
 				'class' => 'chartColor2'
 			)
 		);
-		$crons = _get_cron_array();
+		$crons = CR_Reminders_Scheduler::get_cron_array();
 		foreach ( $crons as $timestamp => $hooks ) {
 			if ( isset( $hooks['ivole_send_reminder'] ) ) {
 				foreach ( $hooks['ivole_send_reminder'] as $hash => $event ) {

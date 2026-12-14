@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Customer Reviews for WooCommerce 5.131.0\n"
+"Project-Id-Version: Customer Reviews for WooCommerce 5.132.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/customer-reviews-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T02:04:58+00:00\n"
+"POT-Creation-Date: 2026-12-14T02:19:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: customer-reviews-woocommerce\n"
@@ -39,43 +39,43 @@ msgstr ""
 msgid "https://www.cusrev.com/business/"
 msgstr ""
 
-#: class-ivole.php:178
+#: class-ivole.php:180
 msgid "View CusRev documentation"
 msgstr ""
 
-#: class-ivole.php:178
+#: class-ivole.php:180
 msgid "Docs"
 msgstr ""
 
-#: class-ivole.php:179
+#: class-ivole.php:181
 msgid "Visit community forums"
 msgstr ""
 
-#: class-ivole.php:179
+#: class-ivole.php:181
 msgid "Community support"
 msgstr ""
 
-#: class-ivole.php:189
+#: class-ivole.php:191
 msgid "View Customer Reviews settings"
 msgstr ""
 
-#: class-ivole.php:189
+#: class-ivole.php:191
 #: includes/settings/class-cr-admin-menu-settings.php:67
 #: includes/settings/class-cr-admin-menu-settings.php:68
 msgid "Settings"
 msgstr ""
 
 #. translators: %1$s: order ID, %2$s: error description.
-#: includes/analytics/class-cr-reminders-log.php:146
+#: includes/analytics/class-cr-reminders-log.php:158
 #, php-format
 msgid "A review reminder for order %1$s could not be sent. %2$s"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:151
+#: includes/analytics/class-cr-reminders-log.php:163
 msgid "View reminders"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:428
+#: includes/analytics/class-cr-reminders-log.php:440
 #: includes/reminders/class-cr-reminders-log-table.php:94
 #: templates/reminders-admin-page.php:23
 #: admin/build/index.js:1
@@ -83,33 +83,33 @@ msgstr ""
 msgid "Sent"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:431
+#: includes/analytics/class-cr-reminders-log.php:443
 #: includes/misc/class-cr-admin-menu-diagnostics.php:364
 #: includes/reminders/class-cr-local-forms.php:298
-#: includes/reminders/class-cr-manual.php:604
+#: includes/reminders/class-cr-manual.php:606
 msgid "Error"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:434
+#: includes/analytics/class-cr-reminders-log.php:446
 msgid "Reminder Opened"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:437
+#: includes/analytics/class-cr-reminders-log.php:449
 msgid "Form Opened"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:440
+#: includes/analytics/class-cr-reminders-log.php:452
 msgid "Canceled"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:452
+#: includes/analytics/class-cr-reminders-log.php:464
 #: includes/google/class-cr-product-fields.php:90
 #: includes/google/class-cr-product-fields.php:259
 #: includes/misc/class-cr-admin-menu-diagnostics.php:276
 #: includes/misc/class-cr-admin-menu-diagnostics.php:414
 #: includes/qna/class-cr-admin-menu-qna.php:217
-#: includes/reminders/class-cr-manual.php:614
-#: includes/reminders/class-cr-manual.php:637
+#: includes/reminders/class-cr-manual.php:616
+#: includes/reminders/class-cr-manual.php:639
 #: includes/reviews/class-cr-admin-menu-reviews.php:246
 #: includes/reviews/class-cr-admin-menu-reviews.php:255
 #: includes/reviews/class-cr-reviews-media-meta-box.php:100
@@ -120,14 +120,14 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:455
+#: includes/analytics/class-cr-reminders-log.php:467
 #: includes/google/class-cr-product-fields.php:91
 #: includes/google/class-cr-product-fields.php:260
 #: includes/misc/class-cr-admin-menu-diagnostics.php:281
 #: includes/misc/class-cr-admin-menu-diagnostics.php:414
 #: includes/qna/class-cr-admin-menu-qna.php:218
-#: includes/reminders/class-cr-manual.php:615
-#: includes/reminders/class-cr-manual.php:638
+#: includes/reminders/class-cr-manual.php:617
+#: includes/reminders/class-cr-manual.php:640
 #: includes/reviews/class-cr-admin-menu-reviews.php:247
 #: includes/reviews/class-cr-admin-menu-reviews.php:256
 #: includes/reviews/class-cr-reviews-media-meta-box.php:99
@@ -138,11 +138,11 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:467
-#: includes/reminders/class-cr-manual.php:584
+#: includes/analytics/class-cr-reminders-log.php:479
+#: includes/reminders/class-cr-manual.php:586
 #: includes/settings/class-cr-settings-emails.php:113
 #: includes/settings/class-cr-settings-review-discount.php:965
-#: includes/settings/class-cr-settings-review-reminder.php:1271
+#: includes/settings/class-cr-settings-review-reminder.php:1280
 #: templates/cr-review-form.php:118
 #: templates/cr-review-form.php:120
 #: templates/qna-list.php:167
@@ -150,20 +150,40 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:470
-#: includes/reminders/class-cr-manual.php:588
+#: includes/analytics/class-cr-reminders-log.php:482
+#: includes/reminders/class-cr-manual.php:590
 msgid "WhatsApp"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:482
+#: includes/analytics/class-cr-reminders-log.php:494
 #: includes/analytics/class-cr-reviews-top-charts.php:261
 msgid "Manual"
 msgstr ""
 
-#: includes/analytics/class-cr-reminders-log.php:485
+#: includes/analytics/class-cr-reminders-log.php:497
 #: includes/analytics/class-cr-reviews-top-charts.php:254
 #: includes/reminders/class-cr-reminders-list-table.php:69
 msgid "Automatic"
+msgstr ""
+
+#: includes/analytics/class-cr-reminders-log.php:512
+#: includes/settings/class-cr-settings-review-reminder.php:226
+#: includes/settings/class-cr-settings-review-reminder.php:231
+msgid "WordPress Cron"
+msgstr ""
+
+#: includes/analytics/class-cr-reminders-log.php:514
+#: includes/settings/class-cr-settings-review-reminder.php:235
+msgid "Action Scheduler"
+msgstr ""
+
+#: includes/analytics/class-cr-reminders-log.php:516
+#: includes/settings/class-cr-settings-review-reminder.php:227
+msgid "CR Cron"
+msgstr ""
+
+#: includes/analytics/class-cr-reminders-log.php:518
+msgid "None (sent manually)"
 msgstr ""
 
 #: includes/analytics/class-cr-reviews-top-charts.php:179
@@ -346,7 +366,7 @@ msgstr ""
 #: includes/blocks/class-cr-all-reviews.php:1308
 #: includes/qna/class-cr-admin-menu-qna.php:222
 #: includes/qna/class-cr-qna.php:186
-#: includes/reminders/class-cr-manual.php:631
+#: includes/reminders/class-cr-manual.php:633
 #: includes/reviews/class-cr-admin-menu-reviews.php:251
 #: includes/reviews/class-cr-reviews.php:466
 msgid "OK"
@@ -755,25 +775,25 @@ msgstr ""
 msgid "CR: a review reminder could not be scheduled via CR Cron. Error %d."
 msgstr ""
 
-#: includes/emails/class-cr-sender.php:175
+#: includes/emails/class-cr-sender.php:176
 msgid "CR: a review reminder could not be scheduled."
 msgstr ""
 
-#: includes/emails/class-cr-sender.php:183
+#: includes/emails/class-cr-sender.php:189
 #, php-format
 msgid "CR: a review reminder was successfully scheduled for %s."
 msgstr ""
 
-#: includes/emails/class-cr-sender.php:228
+#: includes/emails/class-cr-sender.php:239
 msgid "CR: a review reminder was cancelled because the order was refunded."
 msgstr ""
 
-#: includes/emails/class-cr-sender.php:237
+#: includes/emails/class-cr-sender.php:252
 msgid "CR: a review reminder was cancelled because the order was cancelled."
 msgstr ""
 
 #: includes/emails/class-cr-woo-emails.php:177
-#: includes/reminders/class-cr-manual.php:1053
+#: includes/reminders/class-cr-manual.php:1055
 msgid "Error: could not copy a link to an aggregated review form"
 msgstr ""
 
@@ -1623,7 +1643,7 @@ msgstr ""
 #: includes/import-export/class-cr-import-qna.php:140
 #: includes/import-export/class-cr-import-reviews.php:147
 #: includes/qna/class-cr-admin-menu-qna.php:219
-#: includes/reminders/class-cr-manual.php:625
+#: includes/reminders/class-cr-manual.php:627
 #: includes/reminders/class-cr-reminders-list-table.php:194
 #: includes/reminders/class-cr-reminders-list-table.php:399
 #: includes/reviews/class-cr-admin-menu-reviews.php:248
@@ -1797,7 +1817,7 @@ msgstr ""
 #: includes/import-export/class-cr-import-reviews.php:183
 #: includes/import-export/class-cr-import-reviews.php:378
 #: includes/settings/class-cr-admin-menu-settings.php:732
-#: includes/settings/class-cr-settings-review-reminder.php:952
+#: includes/settings/class-cr-settings-review-reminder.php:961
 msgid "Permission denied"
 msgstr ""
 
@@ -1813,7 +1833,7 @@ msgstr ""
 #: includes/settings/class-cr-admin-menu-settings.php:654
 #: includes/settings/class-cr-admin-menu-settings.php:738
 #: includes/settings/class-cr-settings-review-discount.php:539
-#: includes/settings/class-cr-settings-review-reminder.php:963
+#: includes/settings/class-cr-settings-review-reminder.php:972
 msgid "Error: nonce expired, please reload the page and try again"
 msgstr ""
 
@@ -2711,15 +2731,15 @@ msgstr ""
 msgid "Reminders"
 msgstr ""
 
-#: includes/reminders/class-cr-admin-menu-reminders.php:140
+#: includes/reminders/class-cr-admin-menu-reminders.php:148
 msgid "Review reminder was canceled by a manual action"
 msgstr ""
 
-#: includes/reminders/class-cr-admin-menu-reminders.php:320
+#: includes/reminders/class-cr-admin-menu-reminders.php:331
 msgid "Reminder opened"
 msgstr ""
 
-#: includes/reminders/class-cr-admin-menu-reminders.php:326
+#: includes/reminders/class-cr-admin-menu-reminders.php:337
 msgid "Form opened"
 msgstr ""
 
@@ -2852,26 +2872,26 @@ msgid "If you would like to send a review reminder manually, please set the orde
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:133
-#: includes/reminders/class-cr-manual.php:685
-#: includes/reminders/class-cr-manual.php:800
-#: includes/reminders/class-cr-manual.php:898
-#: includes/reminders/class-cr-manual.php:972
+#: includes/reminders/class-cr-manual.php:687
+#: includes/reminders/class-cr-manual.php:802
+#: includes/reminders/class-cr-manual.php:900
+#: includes/reminders/class-cr-manual.php:974
 msgid "A security token expired, please refresh the page and try again."
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:143
-#: includes/reminders/class-cr-manual.php:695
-#: includes/reminders/class-cr-manual.php:809
-#: includes/reminders/class-cr-manual.php:908
-#: includes/reminders/class-cr-manual.php:982
+#: includes/reminders/class-cr-manual.php:697
+#: includes/reminders/class-cr-manual.php:811
+#: includes/reminders/class-cr-manual.php:910
+#: includes/reminders/class-cr-manual.php:984
 msgid "Your user account does not have permissions for sending review reminders."
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:152
-#: includes/reminders/class-cr-manual.php:704
-#: includes/reminders/class-cr-manual.php:820
-#: includes/reminders/class-cr-manual.php:920
-#: includes/reminders/class-cr-manual.php:993
+#: includes/reminders/class-cr-manual.php:706
+#: includes/reminders/class-cr-manual.php:822
+#: includes/reminders/class-cr-manual.php:922
+#: includes/reminders/class-cr-manual.php:995
 msgid "Error: invalid order ID."
 msgstr ""
 
@@ -2880,30 +2900,35 @@ msgid "Error: a review reminder could not be sent because reviews(s) have alread
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:190
-#: includes/reminders/class-cr-manual.php:761
+#: includes/reminders/class-cr-manual.php:763
 msgid "Error: a review reminder could not be sent because reviews(s) have already been collected with a CusRev mailer for this order."
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:236
 #: includes/reminders/class-cr-manual.php:544
-#: includes/reminders/class-cr-manual.php:865
+#: includes/reminders/class-cr-manual.php:867
 msgid "No reminders sent"
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:240
-#: includes/reminders/class-cr-manual.php:946
+#: includes/reminders/class-cr-manual.php:948
 msgid " reminder(s) sent"
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:242
 #: includes/reminders/class-cr-manual.php:516
 #: includes/reminders/class-cr-manual.php:529
-#: includes/reminders/class-cr-manual.php:948
+#: includes/reminders/class-cr-manual.php:950
 msgid "No reminders sent yet"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:260
+#: includes/reminders/class-cr-manual.php:255
 msgid "CR: a review reminder was triggered manually via email."
+msgstr ""
+
+#: includes/reminders/class-cr-manual.php:258
+#: includes/reminders/class-cr-manual.php:862
+msgid "The reminder was sent, but the queued automatic reminder could not be cancelled."
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:262
@@ -2962,8 +2987,8 @@ msgid "Reminder history unavailable"
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:459
-#: includes/reminders/class-cr-manual.php:554
-msgid "WP Cron error"
+#: includes/reminders/class-cr-manual.php:556
+msgid "Reminder scheduler error"
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:462
@@ -3026,106 +3051,110 @@ msgstr ""
 
 #. translators: %d will be automatically replaced with the count of review reminders
 #: includes/reminders/class-cr-manual.php:542
-#: includes/reminders/class-cr-manual.php:871
+#: includes/reminders/class-cr-manual.php:873
 #, php-format
 msgid "%d reminder sent"
 msgid_plural "%d reminders sent"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/reminders/class-cr-manual.php:552
+#: includes/reminders/class-cr-manual.php:551
+msgid "A reminder is being processed"
+msgstr ""
+
+#: includes/reminders/class-cr-manual.php:554
 msgid "A reminder is scheduled for "
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:584
+#: includes/reminders/class-cr-manual.php:586
 msgid "Send a review invitation by email to the customer for this order."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:587
+#: includes/reminders/class-cr-manual.php:589
 msgid "A review invitation cannot be sent by WhatsApp because no phone number is found in the order."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:591
+#: includes/reminders/class-cr-manual.php:593
 msgid "Copy a link to an aggregated review form for this order."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:592
+#: includes/reminders/class-cr-manual.php:594
 msgid "Link"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:595
+#: includes/reminders/class-cr-manual.php:597
 msgid "Create a QR code with a link to an aggregated review form for this order."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:596
-#: includes/reminders/class-cr-manual.php:657
+#: includes/reminders/class-cr-manual.php:598
+#: includes/reminders/class-cr-manual.php:659
 msgid "QR code"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:600
+#: includes/reminders/class-cr-manual.php:602
 msgid "Copying..."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:608
+#: includes/reminders/class-cr-manual.php:610
 msgid "Copied"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:612
+#: includes/reminders/class-cr-manual.php:614
 msgid "Has the customer provided a consent to receive a review invitation?"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:622
+#: includes/reminders/class-cr-manual.php:624
 #: includes/settings/class-cr-admin-menu-settings.php:403
 msgid "Send"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:635
+#: includes/reminders/class-cr-manual.php:637
 msgid "Have you sent the review invitation?"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:643
+#: includes/reminders/class-cr-manual.php:645
 #: includes/settings/class-cr-admin-menu-settings.php:152
 msgid "Sending..."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:644
+#: includes/reminders/class-cr-manual.php:646
 msgid "Syncing..."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:645
+#: includes/reminders/class-cr-manual.php:647
 msgid "Error code 1"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:646
+#: includes/reminders/class-cr-manual.php:648
 #, php-format
 msgid "Error code 2 (%s)."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:647
+#: includes/reminders/class-cr-manual.php:649
 msgid "Link to the aggregated review form copied. Paste it where you need it."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:658
+#: includes/reminders/class-cr-manual.php:660
 msgid "Creating QR code..."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:659
+#: includes/reminders/class-cr-manual.php:661
 msgid "Scan this QR code to open the review form for this order."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:660
+#: includes/reminders/class-cr-manual.php:662
 msgid "Share this QR code only with the customer for this order. It opens their personalized review form."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:661
+#: includes/reminders/class-cr-manual.php:663
 msgid "Copy image"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:662
+#: includes/reminders/class-cr-manual.php:664
 msgid "Print"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:663
+#: includes/reminders/class-cr-manual.php:665
 #: includes/reviews/class-cr-reviews-list-table.php:1101
 #: includes/reviews/class-cr-reviews-list-table.php:1125
 #: includes/reviews/class-cr-reviews-media-meta-box.php:76
@@ -3136,87 +3165,87 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:664
+#: includes/reminders/class-cr-manual.php:666
 msgid "QR code image copied"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:665
+#: includes/reminders/class-cr-manual.php:667
 msgid "The image could not be copied. Please check your browser clipboard permissions or print the QR code instead."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:666
+#: includes/reminders/class-cr-manual.php:668
 msgid "Copying images is not supported in this browser or connection. You can still print the QR code."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:667
+#: includes/reminders/class-cr-manual.php:669
 msgid "The QR code could not be created. Please refresh the page and try again."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:668
+#: includes/reminders/class-cr-manual.php:670
 msgid "The QR code could not be printed. Please try again."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:669
+#: includes/reminders/class-cr-manual.php:671
 msgid "Created with"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:721
-#: includes/reminders/class-cr-manual.php:837
+#: includes/reminders/class-cr-manual.php:723
+#: includes/reminders/class-cr-manual.php:839
 msgid "Error: a review reminder could not be sent because reviews(s) have already been collected via a local review form for this order."
-msgstr ""
-
-#: includes/reminders/class-cr-manual.php:733
-#: includes/reminders/class-cr-manual.php:773
-#, php-format
-msgid "Check that the customer's phone number %s is formatted correctly."
-msgstr ""
-
-#: includes/reminders/class-cr-manual.php:734
-#: includes/reminders/class-cr-manual.php:774
-msgid "Examples"
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:735
 #: includes/reminders/class-cr-manual.php:775
 #, php-format
-msgid "Correct: %s"
+msgid "Check that the customer's phone number %s is formatted correctly."
 msgstr ""
 
 #: includes/reminders/class-cr-manual.php:736
 #: includes/reminders/class-cr-manual.php:776
+msgid "Examples"
+msgstr ""
+
+#: includes/reminders/class-cr-manual.php:737
+#: includes/reminders/class-cr-manual.php:777
+#, php-format
+msgid "Correct: %s"
+msgstr ""
+
+#: includes/reminders/class-cr-manual.php:738
+#: includes/reminders/class-cr-manual.php:778
 #, php-format
 msgid "Incorrect: %s"
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:861
+#: includes/reminders/class-cr-manual.php:859
 msgid "CR: a review reminder was triggered manually via WhatsApp."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:878
+#: includes/reminders/class-cr-manual.php:880
 msgid "A review reminder has been successfully sent via WhatsApp."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:940
+#: includes/reminders/class-cr-manual.php:942
 msgid "CR: a review reminder was sent via WhatsApp manually."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:1002
+#: includes/reminders/class-cr-manual.php:1004
 msgid "Error: links to aggregated review forms can be copied only with the self-hosted setting."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:1019
+#: includes/reminders/class-cr-manual.php:1021
 msgid "Error: a link to an aggregated review form cannot be copied because reviews(s) have already been collected with a CusRev mailer for this order."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:1038
+#: includes/reminders/class-cr-manual.php:1040
 msgid "CR: a QR code for an aggregated review form was requested manually."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:1039
+#: includes/reminders/class-cr-manual.php:1041
 msgid "CR: a link to an aggregated review form was copied manually."
 msgstr ""
 
-#: includes/reminders/class-cr-manual.php:1061
+#: includes/reminders/class-cr-manual.php:1063
 msgid "Error: order ID is missing"
 msgstr ""
 
@@ -3225,8 +3254,8 @@ msgstr ""
 msgid "Not available"
 msgstr ""
 
-#: includes/reminders/class-cr-reminders-details.php:93
-#: includes/reminders/class-cr-reminders-details.php:96
+#: includes/reminders/class-cr-reminders-details.php:105
+#: includes/reminders/class-cr-reminders-details.php:108
 msgid "Not opened yet"
 msgstr ""
 
@@ -3267,7 +3296,7 @@ msgstr ""
 #: includes/reminders/class-cr-reminders-log-table.php:92
 #: includes/settings/class-cr-settings-forms.php:574
 #: includes/settings/class-cr-settings-forms.php:688
-#: includes/settings/class-cr-settings-review-reminder.php:1229
+#: includes/settings/class-cr-settings-review-reminder.php:1238
 #: templates/reminder-details-admin-page.php:162
 msgid "Type"
 msgstr ""
@@ -3286,7 +3315,7 @@ msgid "The reminder is overdue"
 msgstr ""
 
 #: includes/reminders/class-cr-reminders-list-table.php:348
-msgid "The reminder was not sent as scheduled, which may indicate an issue with WP Cron on this website. Try refreshing the page 2-3 times to see if the issue resolves. If the problem persists, contact your web hosting provider and request that WP Cron be enabled on your website."
+msgid "The reminder was not sent as scheduled. Check that WP-Cron or your configured queue runner is working. For Action Scheduler reminders, also check WooCommerce > Status > Scheduled Actions for execution logs. If the problem persists, contact your web hosting provider."
 msgstr ""
 
 #. translators: please keep '%1$s' and '%2$s' as is
@@ -3316,9 +3345,9 @@ msgid "Verification"
 msgstr ""
 
 #: includes/reminders/class-cr-reminders-log-table.php:96
-#: includes/settings/class-cr-settings-review-reminder.php:422
-#: includes/settings/class-cr-settings-review-reminder.php:428
-#: templates/reminder-details-admin-page.php:173
+#: includes/settings/class-cr-settings-review-reminder.php:431
+#: includes/settings/class-cr-settings-review-reminder.php:437
+#: templates/reminder-details-admin-page.php:184
 msgid "Language"
 msgstr ""
 
@@ -3369,6 +3398,54 @@ msgid "Form Opened <span class=\"count\">(%s)</span>"
 msgid_plural "Form Opened <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:14
+msgid "Action Scheduler is unavailable. Automatic review reminders cannot be scheduled. Select WordPress Cron or restore Action Scheduler."
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:31
+msgid "Reminder settings"
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:57
+msgid "Action Scheduler is unavailable."
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:67
+msgid "Action Scheduler could not schedule the review reminder."
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:73
+msgid "Action Scheduler is unavailable. Its queued review reminders could not be cancelled."
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:88
+msgid "Action Scheduler could not cancel the review reminder."
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:90
+msgid "The review reminder is already being processed and could not be cancelled."
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:94
+msgid "A review reminder could not be cancelled."
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:134
+msgid "Action Scheduler could not cancel all queued review reminders."
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:138
+msgid "Queued review reminders could not be cancelled."
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:182
+msgid "The review reminder was not sent because the order was cancelled or refunded."
+msgstr ""
+
+#: includes/reminders/class-cr-reminders-scheduler.php:195
+msgid "The review reminder could not be sent."
+msgstr ""
 
 #: includes/reviews/class-cr-admin-menu-reviews.php:254
 msgid "Would you like to remove verification from this review?"
@@ -4729,7 +4806,7 @@ msgid "DNS record copied"
 msgstr ""
 
 #: includes/settings/class-cr-admin-menu-settings.php:160
-#: includes/settings/class-cr-settings-review-reminder.php:1096
+#: includes/settings/class-cr-settings-review-reminder.php:1105
 msgid "Enabled"
 msgstr ""
 
@@ -4971,7 +5048,7 @@ msgid "Specific roles"
 msgstr ""
 
 #: includes/settings/class-cr-settings-discount-tiers.php:146
-#: includes/settings/class-cr-settings-review-reminder.php:313
+#: includes/settings/class-cr-settings-review-reminder.php:322
 msgid "Roles"
 msgstr ""
 
@@ -5146,7 +5223,7 @@ msgstr ""
 
 #: includes/settings/class-cr-settings-email-template.php:29
 #: includes/settings/class-cr-settings-review-reminder.php:54
-#: includes/settings/class-cr-settings-review-reminder.php:1139
+#: includes/settings/class-cr-settings-review-reminder.php:1148
 msgid "Review Reminder"
 msgstr ""
 
@@ -5637,7 +5714,7 @@ msgid "Maximum size of media file"
 msgstr ""
 
 #: includes/settings/class-cr-settings-forms.php:278
-msgid "Specify the maximum size (in MB) of an image or a video that can be uploaded with a review. This setting applies only to reviews submitted on single product pages."
+msgid "Specify the maximum size (in MB) of an image or a video that can be uploaded with a review. This setting applies to reviews submitted on single product pages and via self-hosted aggregated review forms."
 msgstr ""
 
 #: includes/settings/class-cr-settings-forms.php:285
@@ -5976,7 +6053,7 @@ msgid "Reply-To Address"
 msgstr ""
 
 #: includes/settings/class-cr-settings-review-discount.php:150
-#: includes/settings/class-cr-settings-review-reminder.php:445
+#: includes/settings/class-cr-settings-review-reminder.php:454
 msgid "Email Template"
 msgstr ""
 
@@ -6041,7 +6118,7 @@ msgid "Enable"
 msgstr ""
 
 #: includes/settings/class-cr-settings-review-discount.php:621
-#: includes/settings/class-cr-settings-review-reminder.php:1104
+#: includes/settings/class-cr-settings-review-reminder.php:1113
 #: templates/reminder-details-admin-page.php:151
 #: admin/build/index.js:1
 #: admin/src/Reminders.jsx:35
@@ -6260,533 +6337,528 @@ msgstr ""
 msgid "Choose how customer avatars are displayed on WooCommerce single product pages. You can use either the standard WordPress avatars or avatars created based on initial letters of customer names."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:118
+#: includes/settings/class-cr-settings-review-reminder.php:108
+msgid "Action Scheduler is unavailable. The reminders scheduler setting was not changed."
+msgstr ""
+
+#: includes/settings/class-cr-settings-review-reminder.php:122
 msgid "It was not possible to enable 'Shop Rating' option because no 'Shop page' is set in WooCommerce settings (WooCommerce > Settings) on 'Products' tab. Please configure a 'Shop page' in WooCommerce settings first."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:143
+#: includes/settings/class-cr-settings-review-reminder.php:149
 msgid "Choose language that will be used for various elements of emails and review forms."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:148
+#: includes/settings/class-cr-settings-review-reminder.php:154
 msgid "Arabic"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:149
+#: includes/settings/class-cr-settings-review-reminder.php:155
 msgid "Bulgarian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:150
+#: includes/settings/class-cr-settings-review-reminder.php:156
 msgid "Chinese (Traditional)"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:151
+#: includes/settings/class-cr-settings-review-reminder.php:157
 msgid "Chinese (Simplified)"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:152
+#: includes/settings/class-cr-settings-review-reminder.php:158
 msgid "Croatian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:153
+#: includes/settings/class-cr-settings-review-reminder.php:159
 msgid "Czech"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:154
+#: includes/settings/class-cr-settings-review-reminder.php:160
 msgid "Danish"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:155
+#: includes/settings/class-cr-settings-review-reminder.php:161
 msgid "Dutch"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:156
+#: includes/settings/class-cr-settings-review-reminder.php:162
 msgid "English"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:157
+#: includes/settings/class-cr-settings-review-reminder.php:163
 msgid "Estonian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:158
+#: includes/settings/class-cr-settings-review-reminder.php:164
 msgid "Persian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:159
+#: includes/settings/class-cr-settings-review-reminder.php:165
 msgid "Finnish"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:160
+#: includes/settings/class-cr-settings-review-reminder.php:166
 msgid "French"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:161
+#: includes/settings/class-cr-settings-review-reminder.php:167
 msgid "Georgian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:162
+#: includes/settings/class-cr-settings-review-reminder.php:168
 msgid "German"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:163
+#: includes/settings/class-cr-settings-review-reminder.php:169
 msgid "German (Formal)"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:164
+#: includes/settings/class-cr-settings-review-reminder.php:170
 msgid "Greek"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:165
+#: includes/settings/class-cr-settings-review-reminder.php:171
 msgid "Hebrew"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:166
+#: includes/settings/class-cr-settings-review-reminder.php:172
 msgid "Hungarian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:167
+#: includes/settings/class-cr-settings-review-reminder.php:173
 msgid "Icelandic"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:168
+#: includes/settings/class-cr-settings-review-reminder.php:174
 msgid "Indonesian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:169
+#: includes/settings/class-cr-settings-review-reminder.php:175
 msgid "Italian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:170
+#: includes/settings/class-cr-settings-review-reminder.php:176
 msgid "Japanese"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:171
+#: includes/settings/class-cr-settings-review-reminder.php:177
 msgid "Korean"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:172
+#: includes/settings/class-cr-settings-review-reminder.php:178
 msgid "Latvian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:173
+#: includes/settings/class-cr-settings-review-reminder.php:179
 msgid "Lithuanian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:174
+#: includes/settings/class-cr-settings-review-reminder.php:180
 msgid "Macedonian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:175
+#: includes/settings/class-cr-settings-review-reminder.php:181
 msgid "Norwegian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:176
+#: includes/settings/class-cr-settings-review-reminder.php:182
 msgid "Polish"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:177
+#: includes/settings/class-cr-settings-review-reminder.php:183
 msgid "Portuguese"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:178
+#: includes/settings/class-cr-settings-review-reminder.php:184
 msgid "Portuguese (Brazil)"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:179
+#: includes/settings/class-cr-settings-review-reminder.php:185
 msgid "Romanian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:180
+#: includes/settings/class-cr-settings-review-reminder.php:186
 msgid "Russian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:181
+#: includes/settings/class-cr-settings-review-reminder.php:187
 msgid "Serbian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:182
+#: includes/settings/class-cr-settings-review-reminder.php:188
 msgid "Slovak"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:183
+#: includes/settings/class-cr-settings-review-reminder.php:189
 msgid "Slovenian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:184
+#: includes/settings/class-cr-settings-review-reminder.php:190
 msgid "Spanish"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:185
+#: includes/settings/class-cr-settings-review-reminder.php:191
 msgid "Swedish"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:186
+#: includes/settings/class-cr-settings-review-reminder.php:192
 msgid "Thai"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:187
+#: includes/settings/class-cr-settings-review-reminder.php:193
 msgid "Turkish"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:188
+#: includes/settings/class-cr-settings-review-reminder.php:194
 msgid "Ukrainian"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:189
+#: includes/settings/class-cr-settings-review-reminder.php:195
 msgid "Vietnamese"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:193
+#: includes/settings/class-cr-settings-review-reminder.php:199
 msgid "It looks like you have qTranslate-X plugin activated. You might want to choose \"qTranslate-X Automatic\" option to enable automatic selection of language."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:194
+#: includes/settings/class-cr-settings-review-reminder.php:200
 msgid "qTranslate-X Automatic"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:198
+#: includes/settings/class-cr-settings-review-reminder.php:204
 msgid "It looks like you have WPML or Polylang plugins activated. You might want to choose \"WPML/Polylang Automatic\" option to enable automatic selection of language."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:199
+#: includes/settings/class-cr-settings-review-reminder.php:205
 msgid "WPML/Polylang Automatic"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:220
-#: includes/settings/class-cr-settings-review-reminder.php:225
-msgid "WordPress Cron"
-msgstr ""
-
-#: includes/settings/class-cr-settings-review-reminder.php:221
-msgid "CR Cron"
-msgstr ""
-
-#: includes/settings/class-cr-settings-review-reminder.php:231
+#: includes/settings/class-cr-settings-review-reminder.php:240
 msgid "Reminders for Customer Reviews"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:233
+#: includes/settings/class-cr-settings-review-reminder.php:242
 msgid "Configure the plugin to send automatic or manual follow-up emails (reminders) that collect store and product reviews."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:237
+#: includes/settings/class-cr-settings-review-reminder.php:246
 msgid "Enable Automatic Reminders"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:238
+#: includes/settings/class-cr-settings-review-reminder.php:247
 msgid "Enable automatic follow-up emails with an invitation to submit a review. Before enabling this feature, you MUST update your terms and conditions and make sure that customers consent to receive invitations to review their orders. Depending on the location of your customers, it might also be necessary to receive an explicit consent to send review reminders. In this case, it is mandatory to enable the ‘Customer Consent’ option below."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:245
+#: includes/settings/class-cr-settings-review-reminder.php:254
 msgid "Verified Reviews"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:252
+#: includes/settings/class-cr-settings-review-reminder.php:261
 msgid "Sending Delay"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:254
+#: includes/settings/class-cr-settings-review-reminder.php:263
 msgid "Sending delay settings for automatic review reminders."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:261
+#: includes/settings/class-cr-settings-review-reminder.php:270
 msgid "Order Status"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:263
+#: includes/settings/class-cr-settings-review-reminder.php:272
 msgid "Review reminders will be sent N days after this order status. It is recommended to use 'Completed' status."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:273
+#: includes/settings/class-cr-settings-review-reminder.php:282
 msgid "Enable for"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:275
+#: includes/settings/class-cr-settings-review-reminder.php:284
 msgid "Define if reminders will be send for all or only specific categories of products."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:282
+#: includes/settings/class-cr-settings-review-reminder.php:291
 msgid "All Categories"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:283
+#: includes/settings/class-cr-settings-review-reminder.php:292
 msgid "Specific Categories"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:288
+#: includes/settings/class-cr-settings-review-reminder.php:297
 msgid "Categories"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:290
+#: includes/settings/class-cr-settings-review-reminder.php:299
 msgid "If reminders are enabled only for specific categories of products, this field enables you to choose these categories."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:298
+#: includes/settings/class-cr-settings-review-reminder.php:307
 msgid "Enable for Roles"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:300
+#: includes/settings/class-cr-settings-review-reminder.php:309
 msgid "Define if reminders will be send for all or only specific roles of users."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:307
+#: includes/settings/class-cr-settings-review-reminder.php:316
 msgid "All Roles"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:308
+#: includes/settings/class-cr-settings-review-reminder.php:317
 msgid "Specific Roles"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:315
+#: includes/settings/class-cr-settings-review-reminder.php:324
 msgid "If reminders are enabled only for specific user roles, this field enables you to choose these roles."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:323
+#: includes/settings/class-cr-settings-review-reminder.php:332
 msgid "Enable for Guests"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:324
+#: includes/settings/class-cr-settings-review-reminder.php:333
 msgid "Enable sending of review reminders to customers who place orders without an account (guest checkout). It is recommended to enable this checkbox, if you allow customers to place orders without creating an account on your site."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:331
+#: includes/settings/class-cr-settings-review-reminder.php:340
 msgid "Reminders Scheduler"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:333
-msgid "Define which scheduler the plugin will use to schedule automatic review reminders. The default option is to use WordPress Cron (WP-Cron) for scheduling automatic reminders. If your hosting limits WordPress Cron functionality and automatic reminders are not sent as expected, try CR Cron. CR Cron is an external service that requires a license key (free or pro)."
+#: includes/settings/class-cr-settings-review-reminder.php:342
+msgid "Choose the scheduler for new automatic review reminders. WordPress Cron (WP-Cron) is the default. Action Scheduler is an alternative that processes reminders in batches, making it useful for stores with large reminder queues. CR Cron is an external service requiring a free or pro license key. Existing local reminders keep their original scheduler."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:343
+#: includes/settings/class-cr-settings-review-reminder.php:352
 msgid "Enable Manual Reminders"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:344
+#: includes/settings/class-cr-settings-review-reminder.php:353
 #, php-format
 msgid "Enable manual sending of follow-up emails with a reminder to submit a review. Manual reminders can be sent for completed orders from %1$sOrders%2$s page after enabling this option."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:351
+#: includes/settings/class-cr-settings-review-reminder.php:360
 msgid "Limit Number of Reminders"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:352
+#: includes/settings/class-cr-settings-review-reminder.php:361
 msgid "Enable this checkbox to make sure that no more than one review reminder is sent for each order."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:359
+#: includes/settings/class-cr-settings-review-reminder.php:368
 msgid "Customer Consent Text"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:360
+#: includes/settings/class-cr-settings-review-reminder.php:369
 msgid "Text of the message shown to customers next to the consent checkbox on the checkout page."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:369
+#: includes/settings/class-cr-settings-review-reminder.php:378
 msgid "Registered Customers"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:370
+#: includes/settings/class-cr-settings-review-reminder.php:379
 msgid "By default, review reminders are sent to billing emails provided by customers during checkout. If you enable this option, the plugin will check if customers have accounts on your website, and review reminders will be sent to emails associated with their accounts. It is recommended to keep this option disabled."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:377
+#: includes/settings/class-cr-settings-review-reminder.php:386
 msgid "Moderation of Reviews"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:378
+#: includes/settings/class-cr-settings-review-reminder.php:387
 msgid "Enable manual moderation of reviews submitted by your verified customers. This setting applies only to reviews submitted in response to reminders sent by this plugin."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:385
+#: includes/settings/class-cr-settings-review-reminder.php:394
 msgid "Exclude Free Products"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:386
+#: includes/settings/class-cr-settings-review-reminder.php:395
 msgid "Enable this checkbox to exclude free products from review invitations."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:393
+#: includes/settings/class-cr-settings-review-reminder.php:402
 msgid "Shop Name"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:395
+#: includes/settings/class-cr-settings-review-reminder.php:404
 msgid "Specify your shop name that will be used in emails and review forms generated by this plugin."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:408
+#: includes/settings/class-cr-settings-review-reminder.php:417
 msgid "Track Opens"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:410
+#: includes/settings/class-cr-settings-review-reminder.php:419
 #, php-format
 msgid "Enable this checkbox to discover when customers open emails with review invitations by embedding an invisible pixel into email templates and tracking when it is downloaded. The tracking status will be displayed on the <a href=\"%s\">Reminders</a> page."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:430
+#: includes/settings/class-cr-settings-review-reminder.php:439
 msgid "Choose one of the available languages."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:447
+#: includes/settings/class-cr-settings-review-reminder.php:456
 #, php-format
 msgid "The email template of review reminders can be configured on the <a href=\"%s\">Emails</a> tab."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:462
+#: includes/settings/class-cr-settings-review-reminder.php:471
 msgid "Customer Consent"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:463
+#: includes/settings/class-cr-settings-review-reminder.php:472
 msgid "If this option is enabled, customers will be asked to tick a checkbox on the checkout page to indicate that they would like to receive an invitation to review their order."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:470
+#: includes/settings/class-cr-settings-review-reminder.php:479
 msgid "Review Form Template"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:472
+#: includes/settings/class-cr-settings-review-reminder.php:481
 #, php-format
 msgid "The review form template for review reminders can be configured on the <a href=\"%s\">Forms</a> tab."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:522
+#: includes/settings/class-cr-settings-review-reminder.php:531
 msgid "Before you can send emails via CusRev (AWS SES) mailer, it is necessary to verify that you own the email address. If you have not verified an email address yet, click on the Verify button to start the verification process."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:527
+#: includes/settings/class-cr-settings-review-reminder.php:536
 msgid "Email verification"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:542
+#: includes/settings/class-cr-settings-review-reminder.php:551
 msgid "DKIM stands for DomainKeys Identified Mail. DKIM-signed messages help receiving mail servers validate that a message was not forged or altered in transit. Enabling DKIM reduces the risk that your emails could go to SPAM."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:547
+#: includes/settings/class-cr-settings-review-reminder.php:556
 msgid "DKIM signature"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:560
+#: includes/settings/class-cr-settings-review-reminder.php:569
 msgid "DNS Records"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:562
+#: includes/settings/class-cr-settings-review-reminder.php:571
 msgid "DNS records are used for DKIM authentication. Publish CNAME records from the table below to your domain’s DNS provider to enable DKIM signature for emails sent by CusRev mailer."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:725
+#: includes/settings/class-cr-settings-review-reminder.php:734
 msgid "The \"Independently Verified\" option cannot be activated without a license key (either Free or Pro)"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:726
+#: includes/settings/class-cr-settings-review-reminder.php:735
 msgid "A license key (either Free or Pro) is required for security purposes to ensure that only you can use CusRev to send review reminders on behalf of your business. No license key is required if you wish to collect reviews locally without third-party verification."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:741
+#: includes/settings/class-cr-settings-review-reminder.php:750
 msgid "Self-hosted"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:747
+#: includes/settings/class-cr-settings-review-reminder.php:756
 msgid "Collect reviews locally without third-party verification"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:749
+#: includes/settings/class-cr-settings-review-reminder.php:758
 msgid "A complete reviews collection solution hosted on your server"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:755
+#: includes/settings/class-cr-settings-review-reminder.php:764
 msgid "Review invitations will be sent by the default mailer from your website"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:757
+#: includes/settings/class-cr-settings-review-reminder.php:766
 msgid "The plugin will use the standard 'wp_mail' function for sending emails in WordPress"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:763
+#: includes/settings/class-cr-settings-review-reminder.php:772
 msgid "Aggregated review forms and on-site review forms will be hosted locally on your server"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:765
-#: includes/settings/class-cr-settings-review-reminder.php:828
+#: includes/settings/class-cr-settings-review-reminder.php:774
+#: includes/settings/class-cr-settings-review-reminder.php:837
 msgid "An aggregated review form is a review form that supports collection of reviews for multiple products at the same time. On-site review forms are normally displayed on product pages. They can also be displayed in other places on your website using shortcodes."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:771
+#: includes/settings/class-cr-settings-review-reminder.php:780
 msgid "No restrictions on collection of reviews for prohibited product categories"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:773
+#: includes/settings/class-cr-settings-review-reminder.php:782
 msgid "Since CusRev does not display copies of reviews, there are no restrictions on allowed categories of products"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:779
+#: includes/settings/class-cr-settings-review-reminder.php:788
 msgid "A self-hosted review system that is managed and run directly on your own WordPress website"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:781
+#: includes/settings/class-cr-settings-review-reminder.php:790
 msgid "No dependency on third-party review platforms"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:806
+#: includes/settings/class-cr-settings-review-reminder.php:815
 #: includes/trust-badge/class-cr-trust-badge.php:170
 msgid "Independently verified"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:813
+#: includes/settings/class-cr-settings-review-reminder.php:822
 #, php-format
 msgid "Use %1$s for collection and verification of reviews"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:820
+#: includes/settings/class-cr-settings-review-reminder.php:829
 msgid "CusRev (Customer Reviews) is a service for businesses that offers a voluntary scheme for verification of reviews submitted by customers"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:826
+#: includes/settings/class-cr-settings-review-reminder.php:835
 msgid "Aggregated review forms will be hosted by CusRev while on-site review forms will be hosted on your server"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:834
+#: includes/settings/class-cr-settings-review-reminder.php:843
 msgid "CusRev is unable to collect and verify reviews for certain products"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:836
+#: includes/settings/class-cr-settings-review-reminder.php:845
 msgid "Due to regulatory restrictions, CusRev is unable to collect and verify reviews for prohibited categories of products (e.g., CBD or Kratom)"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:842
+#: includes/settings/class-cr-settings-review-reminder.php:851
 msgid "Increased store visibility through the CusRev platform and cross-store product recommendations"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:844
+#: includes/settings/class-cr-settings-review-reminder.php:853
 msgid "Gain greater exposure for your store through the CusRev platform, with cross-store product recommendations that help attract new customers"
 msgstr ""
 
 #. translators: please keep %1$s and %2$s in the translation - they will be replaced with a link markup
-#: includes/settings/class-cr-settings-review-reminder.php:852
+#: includes/settings/class-cr-settings-review-reminder.php:861
 #, php-format
 msgid "I confirm that I will send review invitations only with consent of customers and agree to CusRev’s %1$sterms and conditions%2$s"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1016
+#: includes/settings/class-cr-settings-review-reminder.php:1025
 msgid "<strong>CR Cron could not be enabled because no license key was entered. A license key (free or pro) is required to use CR Cron.</strong>"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1097
+#: includes/settings/class-cr-settings-review-reminder.php:1106
 msgid "Enable automatic follow-up emails with an invitation to submit a review."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1100
+#: includes/settings/class-cr-settings-review-reminder.php:1109
 msgid "Delay (Days)"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1101
+#: includes/settings/class-cr-settings-review-reminder.php:1110
 msgid "If automatic review reminders are enabled, review invitations will be sent N days after order status is changed to the value specified in the field below. N is a sending delay (in days) that needs to be defined here."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1105
+#: includes/settings/class-cr-settings-review-reminder.php:1114
 msgid "A channel for sending review invitations to customers. For example, by email."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1232
+#: includes/settings/class-cr-settings-review-reminder.php:1241
 #: templates/cr-review-form.php:109
 #: templates/cr-review-form.php:111
 #: templates/qna-list.php:158
@@ -6794,7 +6866,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1235
+#: includes/settings/class-cr-settings-review-reminder.php:1244
 msgid "Value"
 msgstr ""
 
@@ -7797,71 +7869,79 @@ msgstr ""
 msgid "An indicator showing whether this review reminder was sent manually or automatically"
 msgstr ""
 
+#: templates/reminder-details-admin-page.php:173
+msgid "Scheduler"
+msgstr ""
+
 #: templates/reminder-details-admin-page.php:176
+msgid "Scheduler used for this review reminder"
+msgstr ""
+
+#: templates/reminder-details-admin-page.php:187
 msgid "Language of this review reminder"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:190
+#: templates/reminder-details-admin-page.php:201
 msgid "Technical information"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:196
+#: templates/reminder-details-admin-page.php:207
 msgid "ID"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:197
+#: templates/reminder-details-admin-page.php:208
 msgid "Internal ID number for this review reminder"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:205
+#: templates/reminder-details-admin-page.php:216
 msgid "Tracking ID"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:206
+#: templates/reminder-details-admin-page.php:217
 msgid "External ID number for this review reminder"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:215
+#: templates/reminder-details-admin-page.php:226
 msgid "Tracking details"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:221
+#: templates/reminder-details-admin-page.php:232
 msgid "Reminder created date"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:222
+#: templates/reminder-details-admin-page.php:233
 msgid "Date when this review reminder was created"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:231
+#: templates/reminder-details-admin-page.php:242
 msgid "Reminder canceled date"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:232
+#: templates/reminder-details-admin-page.php:243
 msgid "Date when this review reminder was canceled"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:234
+#: templates/reminder-details-admin-page.php:245
 msgid "Message sent date"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:235
+#: templates/reminder-details-admin-page.php:246
 msgid "Date when this review reminder was sent to a customer"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:244
+#: templates/reminder-details-admin-page.php:255
 msgid "Message opened date"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:245
+#: templates/reminder-details-admin-page.php:256
 msgid "Date when a customer viewed this review reminder"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:253
+#: templates/reminder-details-admin-page.php:264
 msgid "Review form opened date"
 msgstr ""
 
-#: templates/reminder-details-admin-page.php:254
+#: templates/reminder-details-admin-page.php:265
 msgid "Date when a customer opened an aggregated review form from this review reminder"
 msgstr ""
 

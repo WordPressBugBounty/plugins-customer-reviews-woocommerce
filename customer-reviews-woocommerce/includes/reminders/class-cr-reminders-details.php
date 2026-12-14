@@ -39,6 +39,7 @@ if ( ! class_exists( 'CR_Reminders_Details' ) ) :
 			$reminder_verification = '';
 			$reminder_channel = '';
 			$reminder_type = '';
+			$reminder_scheduler = $this->not_available_lbl;
 			$reminder_language = '';
 			//
 			$log = new CR_Reminders_Log();
@@ -85,6 +86,17 @@ if ( ! class_exists( 'CR_Reminders_Details' ) ) :
 				$reminder_verification = CR_Reminders_Log::get_verification_description( $reminder['verification'] );
 				$reminder_channel = CR_Reminders_Log::get_channel_description( $reminder['channel'] );
 				$reminder_type = CR_Reminders_Log::get_type_description( $reminder['type'] );
+				$reminder_info = json_decode( $reminder['reminder'] );
+				$scheduler = '';
+				if ( is_object( $reminder_info ) && isset( $reminder_info->scheduler ) && is_string( $reminder_info->scheduler ) ) {
+					$scheduler = $reminder_info->scheduler;
+				} elseif ( 'm' === $reminder['type'] ) {
+					$scheduler = 'none';
+				}
+				$scheduler_description = CR_Reminders_Log::get_scheduler_description( $scheduler );
+				if ( $scheduler_description ) {
+					$reminder_scheduler = $scheduler_description;
+				}
 				if ( $reminder['language'] ) {
 					$reminder_language = $reminder['language'];
 				}

@@ -52,7 +52,7 @@ if ( ! class_exists( 'CR_Local_Forms_Ajax' ) ) :
 						foreach( $db_items as $key => $item ) {
 							if ( intval( $review_item['id'] ) === intval( $item['id'] ) ) {
 								$db_items[$key]['rating'] = intval( $review_item['rating'] );
-								$db_items[$key]['comment'] = wp_kses_post( $review_item['comment'] );
+								$db_items[$key]['comment'] = CR_Utils::sanitize_review_content( $review_item['comment'] );
 								if ( isset( $review_item['media'] ) && is_array( $review_item['media'] ) ) {
 									$validated_media = array();
 									foreach ( $review_item['media'] as $media_item ) {

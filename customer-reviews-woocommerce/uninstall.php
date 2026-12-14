@@ -8,6 +8,10 @@ if( !defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	die;
 }
 
+require_once __DIR__ . '/includes/misc/class-cr-error-log.php';
+require_once __DIR__ . '/includes/reminders/class-cr-reminders-scheduler.php';
+CR_Reminders_Scheduler::cancel_all();
+
 $cr_uninstall_options = array(
 	'ivole_ajax_reviews_per_page',
 	'ivole_ajax_reviews_sort',

@@ -275,7 +275,7 @@ if ( ! class_exists( 'CR_Forms_Settings' ) ) :
 				),
 				20 => array(
 					'title'    => __( 'Maximum size of media file', 'customer-reviews-woocommerce' ),
-					'desc'     => __( 'Specify the maximum size (in MB) of an image or a video that can be uploaded with a review. This setting applies only to reviews submitted on single product pages.', 'customer-reviews-woocommerce' ),
+					'desc'     => __( 'Specify the maximum size (in MB) of an image or a video that can be uploaded with a review. This setting applies to reviews submitted on single product pages and via self-hosted aggregated review forms.', 'customer-reviews-woocommerce' ),
 					'id'       => 'ivole_attach_image_size',
 					'default'  => 25,
 					'type'     => 'number',

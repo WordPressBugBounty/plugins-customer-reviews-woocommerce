@@ -170,6 +170,17 @@
 							</tr>
 							<tr>
 								<td>
+									<?php echo esc_html__( 'Scheduler', 'customer-reviews-woocommerce' ); ?>
+								</td>
+								<td class="cr-reminder-details-help">
+									<?php echo CR_Admin::cr_help_tip( __( 'Scheduler used for this review reminder', 'customer-reviews-woocommerce' ) ); ?>
+								</td>
+								<td>
+									<?php echo esc_html( $reminder_scheduler ); ?>
+								</td>
+							</tr>
+							<tr>
+								<td>
 									<?php echo esc_html__( 'Language', 'customer-reviews-woocommerce' ); ?>
 								</td>
 								<td class="cr-reminder-details-help">

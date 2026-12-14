@@ -56,6 +56,20 @@ if ( ! class_exists( 'CR_Utils' ) ) :
 			return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), (string) $text );
 		}
 
+		public static function sanitize_review_content( $text ) {
+			$allowed_html = wp_kses_allowed_html( 'post' );
+			foreach ( $allowed_html as $tag => $attributes ) {
+				foreach ( $attributes as $attribute => $rules ) {
+					$attribute_name = strtolower( $attribute );
+					// Review markup must not opt into JavaScript widgets or their data options
+					if ( 'class' === $attribute_name || 0 === strpos( $attribute_name, 'data-' ) ) {
+						unset( $allowed_html[$tag][$attribute] );
+					}
+				}
+			}
+			return wp_kses( $text, $allowed_html );
+		}
+
 		/**
 		* Base URL of the CusRev API. Define CR_API_URL in wp-config.php to point it
 		* at a local/dev environment

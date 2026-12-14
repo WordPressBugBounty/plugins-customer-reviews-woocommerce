@@ -9,6 +9,7 @@ require_once( __DIR__ . '/includes/misc/class-cr-captcha.php' );
 require_once( __DIR__ . '/includes/misc/class-cr-error-log.php' );
 require_once( __DIR__ . '/includes/misc/class-cr-error-notice.php' );
 require_once( __DIR__ . '/includes/emails/class-cr-email-func.php' );
+require_once( __DIR__ . '/includes/reminders/class-cr-reminders-scheduler.php' );
 require_once( __DIR__ . '/includes/emails/class-cr-sender.php' );
 require_once( __DIR__ . '/includes/emails/class-cr-email.php' );
 require_once( __DIR__ . '/includes/emails/class-cr-email-coupon.php' );
@@ -88,11 +89,12 @@ require_once( __DIR__ . '/includes/analytics/class-cr-reminders-log.php' );
 require_once( __DIR__ . '/includes/analytics/class-cr-reviews-top-charts.php' );
 
 class Ivole {
-	const CR_VERSION = '5.131.0';
+	const CR_VERSION = '5.132.0';
 
 	public function __construct() {
 		if( function_exists( 'wc' ) ) {
 			$cr_admin = new CR_Admin();
+			new CR_Reminders_Scheduler();
 			$cr_sender = new CR_Sender();
 			$cr_reviews = new CR_Reviews();
 			$cr_endpoint = new CR_Endpoint();

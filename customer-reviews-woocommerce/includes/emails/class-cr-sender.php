@@ -166,13 +166,19 @@ if ( ! class_exists( 'CR_Sender' ) ) :
 						}
 					}
 				} else {
-					//the logic for WP Cron otherwise
+					// Local scheduling via WP Cron or Action Scheduler.
 					$delay_channel = self::get_sending_delays();
-					if ( ! wp_next_scheduled( 'ivole_send_reminder', array( $order_id ) ) ) {
+					if ( ! CR_Reminders_Scheduler::next_scheduled( array( $order_id ) ) ) {
 						$delay = $delay_channel[0]['delay'];
 						$timestamp = apply_filters( 'cr_reminder_delay', time() + $delay * DAY_IN_SECONDS, $order_id, $delay );
-						if ( false === wp_schedule_single_event( $timestamp, 'ivole_send_reminder', array( $order_id ) ) ) {
-							$order->add_order_note( __( 'CR: a review reminder could not be scheduled.', 'customer-reviews-woocommerce' ) );
+						$scheduled = CR_Reminders_Scheduler::schedule( $timestamp, array( $order_id ) );
+						if ( is_wp_error( $scheduled ) || false === $scheduled ) {
+							$message = __( 'CR: a review reminder could not be scheduled.', 'customer-reviews-woocommerce' );
+							if ( is_wp_error( $scheduled ) ) {
+								$message .= ' ' . $scheduled->get_error_message();
+							}
+							$order->add_order_note( $message );
+							CR_Reminders_Scheduler::record_error( $message );
 						} else {
 							$count = $order->get_meta( '_ivole_review_reminder', true );
 							if ( ! $count ) {
@@ -194,6 +200,7 @@ if ( ! class_exists( 'CR_Sender' ) ) :
 			//check for duplicate / staging / test site
 			if( ivole_is_duplicate_site() ) {
 				update_option( 'ivole_enable', 'no' );
+				CR_Reminders_Scheduler::check_result( -1 );
 				return -1;
 			}
 
@@ -218,14 +225,19 @@ if ( ! class_exists( 'CR_Sender' ) ) :
 				// end of logging
 			}
 
+			CR_Reminders_Scheduler::check_result( $result );
 			return $result;
 		}
 
 		public function refund_trigger( $order_id ) {
 			if( $order_id ) {
 				$order = new WC_Order( $order_id );
-				wp_clear_scheduled_hook( 'ivole_send_reminder', array( $order_id ) );
-				$order->add_order_note( __( 'CR: a review reminder was cancelled because the order was refunded.', 'customer-reviews-woocommerce' ) );
+				$result = CR_Reminders_Scheduler::cancel_order( $order_id );
+				if ( is_wp_error( $result ) ) {
+					$order->add_order_note( $result->get_error_message() );
+				} else {
+					$order->add_order_note( __( 'CR: a review reminder was cancelled because the order was refunded.', 'customer-reviews-woocommerce' ) );
+				}
 				do_action( 'cr_wp_reminder_refund', $order_id );
 			}
 		}
@@ -233,8 +245,12 @@ if ( ! class_exists( 'CR_Sender' ) ) :
 		public function cancellation_trigger( $order_id ) {
 			if( $order_id ) {
 				$order = new WC_Order( $order_id );
-				wp_clear_scheduled_hook( 'ivole_send_reminder', array( $order_id ) );
-				$order->add_order_note( __( 'CR: a review reminder was cancelled because the order was cancelled.', 'customer-reviews-woocommerce' ) );
+				$result = CR_Reminders_Scheduler::cancel_order( $order_id );
+				if ( is_wp_error( $result ) ) {
+					$order->add_order_note( $result->get_error_message() );
+				} else {
+					$order->add_order_note( __( 'CR: a review reminder was cancelled because the order was cancelled.', 'customer-reviews-woocommerce' ) );
+				}
 				do_action( 'cr_wp_reminder_cancellation', $order_id );
 			}
 		}
