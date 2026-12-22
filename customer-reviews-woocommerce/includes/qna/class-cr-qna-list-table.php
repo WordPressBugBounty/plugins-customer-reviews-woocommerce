@@ -60,6 +60,10 @@ class CR_Qna_List_Table extends WP_List_Table {
 		if ( ! in_array( $comment_status, array( 'all', 'moderated', 'approved', 'spam', 'trash' ) ) ) {
 			$comment_status = 'all';
 		}
+		$qna_filter = isset( $_REQUEST['qna_filter'] ) && is_string( $_REQUEST['qna_filter'] ) ? sanitize_key( $_REQUEST['qna_filter'] ) : '';
+		if ( 'unanswered' !== $qna_filter ) {
+			$qna_filter = '';
+		}
 
 		$search = ( isset( $_REQUEST['s'] ) ) ? $_REQUEST['s'] : '';
 
@@ -117,6 +121,11 @@ class CR_Qna_List_Table extends WP_List_Table {
 			'type' => 'cr_qna'
 		);
 
+		if ( 'unanswered' === $qna_filter ) {
+			$args['status'] = 'approve';
+			$args['parent'] = 0;
+		}
+
 		// Threading requires the full matching set to know where each answer belongs, but we
 		// avoid hydrating full comment objects for it: only IDs + parent/date are fetched here,
 		// full objects are loaded later just for the page being displayed.
@@ -125,6 +134,20 @@ class CR_Qna_List_Table extends WP_List_Table {
 			'offset' => 0,
 			'number' => 0,
 		) ) );
+
+		if ( 'unanswered' === $qna_filter && ! empty( $_comment_ids ) ) {
+			global $wpdb;
+
+			$id_list = implode( ',', array_map( 'absint', $_comment_ids ) );
+			$answered_ids = $wpdb->get_col(
+				"SELECT DISTINCT comment_parent
+				FROM {$wpdb->comments}
+				WHERE comment_type = 'cr_qna'
+				AND comment_approved = '1'
+				AND comment_parent IN ( $id_list )"
+			);
+			$_comment_ids = array_values( array_diff( $_comment_ids, array_map( 'intval', $answered_ids ) ) );
+		}
 
 		if ( is_array( $_comment_ids ) && ! empty( $_comment_ids ) ) {
 			global $wpdb;
@@ -240,7 +263,9 @@ class CR_Qna_List_Table extends WP_List_Table {
 	public function no_items() {
 		global $comment_status;
 
-		if ( 'moderated' === $comment_status ) {
+		if ( isset( $_REQUEST['qna_filter'] ) && is_string( $_REQUEST['qna_filter'] ) && 'unanswered' === sanitize_key( $_REQUEST['qna_filter'] ) ) {
+			_e( 'No unanswered questions found.', 'customer-reviews-woocommerce' );
+		} elseif ( 'moderated' === $comment_status ) {
 			_e( 'No questions / answers awaiting moderation.', 'customer-reviews-woocommerce' );
 		} else {
 			_e( 'No questions / answers found.', 'customer-reviews-woocommerce' );
@@ -257,6 +282,8 @@ class CR_Qna_List_Table extends WP_List_Table {
 
 		$status_links = array();
 		$num_comments = ( $post_id ) ? $this->count_reviews( $post_id ) : $this->count_reviews();
+		$unanswered_count = $this->count_unanswered_questions( $post_id );
+		$qna_filter = isset( $_REQUEST['qna_filter'] ) && is_string( $_REQUEST['qna_filter'] ) ? sanitize_key( $_REQUEST['qna_filter'] ) : '';
 
 		$stati = array(
 			'all' => _nx_noop(
@@ -298,7 +325,7 @@ class CR_Qna_List_Table extends WP_List_Table {
 		foreach ( $stati as $status => $label ) {
 			$current_link_attributes = '';
 
-			if ( $status === $comment_status ) {
+			if ( '' === $qna_filter && $status === $comment_status ) {
 				$current_link_attributes = ' class="current" aria-current="page"';
 			}
 
@@ -319,6 +346,28 @@ class CR_Qna_List_Table extends WP_List_Table {
 			)
 			) . '</a>';
 		}
+
+		$unanswered_link = add_query_arg(
+			array(
+				'comment_status' => 'approved',
+				'qna_filter' => 'unanswered',
+			),
+			admin_url( 'admin.php?page=cr-qna' )
+		);
+		if ( $post_id ) {
+			$unanswered_link = add_query_arg( 'p', absint( $post_id ), $unanswered_link );
+		}
+		$current_link_attributes = ( 'unanswered' === $qna_filter ) ? ' class="current" aria-current="page"' : '';
+		$status_links['unanswered'] = sprintf(
+			'<a href="%s"%s>%s <span class="count">(%s)</span></a>',
+			esc_url( $unanswered_link ),
+			$current_link_attributes,
+			esc_html__( 'Unanswered', 'customer-reviews-woocommerce' ),
+			number_format_i18n( $unanswered_count )
+		);
+		$status_links = array_slice( $status_links, 0, 1, true )
+			+ array( 'unanswered' => $status_links['unanswered'] )
+			+ array_slice( $status_links, 1, null, true );
 
 		/**
 		* Filters the comment status links.
@@ -967,6 +1016,37 @@ protected function count_reviews( $post_id = 0 ) {
 	wp_cache_set( "reviews-{$post_id}", $stats_object, 'counts' );
 
 	return $stats_object;
+}
+
+/**
+* Count approved questions that do not have an approved answer.
+* Uses the same criteria as the Unanswered view so the count matches the listed rows.
+*
+* @param int $post_id Optional post ID to limit the count.
+* @return int
+*/
+protected function count_unanswered_questions( $post_id = 0 ) {
+	global $wpdb;
+
+	$post_id = (int) $post_id;
+	$where = "q.comment_type = 'cr_qna'
+		AND q.comment_approved = '1'
+		AND q.comment_parent = 0
+		AND a.comment_ID IS NULL";
+
+	if ( $post_id > 0 ) {
+		$where .= $wpdb->prepare( ' AND q.comment_post_ID = %d', $post_id );
+	}
+
+	return (int) $wpdb->get_var(
+		"SELECT COUNT(*)
+		FROM {$wpdb->comments} AS q
+		LEFT JOIN {$wpdb->comments} AS a
+			ON a.comment_parent = q.comment_ID
+			AND a.comment_type = 'cr_qna'
+			AND a.comment_approved = '1'
+		WHERE {$where}"
+	);
 }
 
 protected function comments_bubble( $post_id, $pending_comments ) {

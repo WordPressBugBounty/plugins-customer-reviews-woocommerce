@@ -4,7 +4,7 @@ Tags: woocommerce, review plugin, review reminder, customer reviews, review for 
 Requires at least: 4.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.132.0
+Stable tag: 5.133.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl.html
 
@@ -246,6 +246,12 @@ QR Code is a registered trademark of DENSO WAVE INCORPORATED.
 
 == Changelog ==
 
+= 5.133.0 =
+* Improvement: display expired license notifications on the Reviews page in WordPress admin
+* Improvement: new variable to include the original question in Q & A reply notification emails
+* Improvement: add an Unanswered filter to the admin Questions and Answers page to find questions without answers
+* Security: protect Google Shopping feed generation from unauthorized requests and language path traversal
+* Security: prevent review author account misattribution
 = 5.132.0 =
 * New feature: Action Scheduler as an alternative to WP Cron for automatic review reminders
 * Security: restrict review HTML attributes and scope admin review tag controls to prevent stored XSS

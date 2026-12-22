@@ -34,27 +34,33 @@ if ( ! class_exists( 'CR_Product_Feed_Admin_Menu' ) ):
 				$this->current_tab = $_GET['tab'];
 			}
 
-			if ( isset( $_GET['cr_gen_prod_feed'] ) && 'true' === $_GET['cr_gen_prod_feed'] ) {
-				// WPML compatibility for XML feeds in different languages
-				if ( isset( $_GET['cr_prod_feed_lang'] ) && $_GET['cr_prod_feed_lang'] ) {
-					do_action( 'cr_generate_prod_feed_chunk', $_GET['cr_prod_feed_lang'] );
-				} else {
-					do_action( 'cr_generate_prod_feed_chunk', '' );
-				}
-			}
-			if ( isset( $_GET['cr_gen_rev_feed'] ) && 'true' === $_GET['cr_gen_rev_feed'] ) {
-				// WPML compatibility for XML feeds in different languages
-				if ( isset( $_GET['cr_rev_feed_lang'] ) && $_GET['cr_rev_feed_lang'] ) {
-					do_action( 'cr_generate_product_reviews_feed_chunk', $_GET['cr_rev_feed_lang'] );
-				} else {
-					do_action( 'cr_generate_product_reviews_feed_chunk', '' );
-				}
-			}
-
 			add_action( 'admin_init', array( $this, 'save_settings' ) );
+			add_action( 'admin_init', array( $this, 'process_feed_chunk_request' ) );
 			add_action( 'admin_notices', array( $this, 'check_cron' ) );
 			add_action( 'admin_menu', array( $this, 'register_settings_menu' ), 11 );
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_product_feed_css_js' ) );
+		}
+
+		public function process_feed_chunk_request() {
+			$generate_prod_feed = isset( $_GET['cr_gen_prod_feed'] ) && 'true' === wp_unslash( $_GET['cr_gen_prod_feed'] );
+			$generate_reviews_feed = isset( $_GET['cr_gen_rev_feed'] ) && 'true' === wp_unslash( $_GET['cr_gen_rev_feed'] );
+			if ( $generate_prod_feed || $generate_reviews_feed ) {
+				if ( ! current_user_can( 'manage_options' ) ) {
+					wp_die( esc_html__( 'You are not allowed to generate product feeds.', 'customer-reviews-woocommerce' ), '', array( 'response' => 403 ) );
+				}
+				check_admin_referer( 'cr-productfeed' );
+			}
+
+			if ( $generate_prod_feed ) {
+				// WPML compatibility for XML feeds in different languages
+				$language = isset( $_GET['cr_prod_feed_lang'] ) ? wp_unslash( $_GET['cr_prod_feed_lang'] ) : '';
+				do_action( 'cr_generate_prod_feed_chunk', $language );
+			}
+			if ( $generate_reviews_feed ) {
+				// WPML compatibility for XML feeds in different languages
+				$language = isset( $_GET['cr_rev_feed_lang'] ) ? wp_unslash( $_GET['cr_rev_feed_lang'] ) : '';
+				do_action( 'cr_generate_product_reviews_feed_chunk', $language );
+			}
 		}
 
 		public function check_cron() {
@@ -101,7 +107,7 @@ if ( ! class_exists( 'CR_Product_Feed_Admin_Menu' ) ):
 									$options['total']
 								)
 							);
-							echo '</p><a class="button button-small" href="' . esc_url( $link ) . '">' . esc_html__( 'Update progress', 'customer-reviews-woocommerce' ) . '</a>';
+							echo '</p><a class="button button-small" href="' . esc_url( wp_nonce_url( $link, 'cr-productfeed' ) ) . '">' . esc_html__( 'Update progress', 'customer-reviews-woocommerce' ) . '</a>';
 							echo '</div>';
 						}
 					}
@@ -145,7 +151,7 @@ if ( ! class_exists( 'CR_Product_Feed_Admin_Menu' ) ):
 									$options['total']
 								)
 							);
-							echo '</p><a class="button button-small" href="' . esc_url( $link ) . '">' . esc_html__( 'Update progress', 'customer-reviews-woocommerce' ) . '</a>';
+							echo '</p><a class="button button-small" href="' . esc_url( wp_nonce_url( $link, 'cr-productfeed' ) ) . '">' . esc_html__( 'Update progress', 'customer-reviews-woocommerce' ) . '</a>';
 							echo '</div>';
 						}
 					}

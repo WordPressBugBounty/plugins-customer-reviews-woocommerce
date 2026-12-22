@@ -24,6 +24,7 @@ if ( ! class_exists( 'CR_License' ) ) :
 					'info' => __( 'Error: cURL library is missing on the server.', 'customer-reviews-woocommerce' )
 				);
 			}
+			$notice_check = get_transient( CR_Error_Notice::LICENSE_CHECK_TRANSIENT );
 			$data = array(
 				'token' => '164592f60fbf658711d47b2f55a1bbba',
 				'licenseKey' => $licenseKey,
@@ -35,6 +36,8 @@ if ( ! class_exists( 'CR_License' ) ) :
 			curl_setopt( $ch, CURLOPT_URL, $api_url );
 			curl_setopt( $ch, CURLOPT_RETURNTRANSFER, true );
 			curl_setopt( $ch, CURLOPT_CUSTOMREQUEST, "POST" );
+			curl_setopt( $ch, CURLOPT_CONNECTTIMEOUT, 5 );
+			curl_setopt( $ch, CURLOPT_TIMEOUT, 15 );
 			curl_setopt($ch, CURLOPT_POSTFIELDS, $data_string);
 			curl_setopt( $ch, CURLOPT_HTTPHEADER, array(
 				'Content-Type: application/json',
@@ -47,42 +50,73 @@ if ( ! class_exists( 'CR_License' ) ) :
 					'info' => __( 'Unknown: ', 'customer-reviews-woocommerce' ) . curl_error( $ch )
 				);
 			}
+			$http_code = curl_getinfo( $ch, CURLINFO_HTTP_CODE );
+			if ( 200 !== $http_code ) {
+				return array(
+					'code' => -3,
+					'info' => __( 'License check failed.', 'customer-reviews-woocommerce' )
+				);
+			}
+			// Do not apply a response for a key that changed during the request.
+			wp_cache_delete( 'ivole_license_key', 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
+			if ( $licenseKey !== get_option( 'ivole_license_key', '' ) ) {
+				return array(
+					'code' => -3,
+					'info' => __( 'License check failed.', 'customer-reviews-woocommerce' )
+				);
+			}
+			if ( $notice_check !== CR_Error_Notice::get_current_license_check() ) {
+				return array(
+					'code' => -3,
+					'info' => __( 'License check failed.', 'customer-reviews-woocommerce' )
+				);
+			}
 			$result = json_decode( $result );
 			if( isset( $result->error ) ) {
-				update_option( 'ivole_form_rating_bar', 'smiley' );
-				update_option( 'ivole_form_geolocation', 'no' );
-				return array(
+				$license_status = array(
 					'code' => -4,
 					'info' => __( 'Not Active: ', 'customer-reviews-woocommerce' ) . $result->error
 				);
 			} else if( isset( $result->valid ) && 1 == $result->valid ) {
-				return array(
+				$license_status = array(
 					'code' => 1,
 					'info' => __( 'Active: Professional Version', 'customer-reviews-woocommerce' )
 				);
 			} else if( isset( $result->expired ) && 1 == $result->expired ) {
-				update_option( 'ivole_form_rating_bar', 'smiley' );
-				update_option( 'ivole_form_geolocation', 'no' );
-				return array(
+				$license_status = array(
 					'code' => -5,
 					'info' => __( 'Expired: Professional Version', 'customer-reviews-woocommerce' )
 				);
 			} else if( isset( $result->expired ) && isset( $result->valid )
 			&& false === $result->expired && false === $result->valid ) {
-				update_option( 'ivole_form_rating_bar', 'smiley' );
-				update_option( 'ivole_form_geolocation', 'no' );
-				return array(
+				$license_status = array(
 					'code' => 0,
 					'info' => __( 'Active: Free Version', 'customer-reviews-woocommerce' )
 				);
 			} else {
-				update_option( 'ivole_form_rating_bar', 'smiley' );
-				update_option( 'ivole_form_geolocation', 'no' );
-				return array(
+				$license_status = array(
 					'code' => -6,
 					'info' => __( 'Unknown Error', 'customer-reviews-woocommerce' )
 				);
 			}
+
+			if ( in_array( $license_status['code'], array( -5, 0, 1 ), true ) &&
+				! CR_Error_Notice::update_license_notice( $licenseKey, $license_status, $notice_check ) ) {
+				return array(
+					'code' => -3,
+					'info' => __( 'License check failed.', 'customer-reviews-woocommerce' )
+				);
+			}
+			if ( 1 !== $license_status['code'] ) {
+				$this->reset_pro_form_settings();
+			}
+			return $license_status;
+		}
+
+		private function reset_pro_form_settings() {
+			update_option( 'ivole_form_rating_bar', 'smiley' );
+			update_option( 'ivole_form_geolocation', 'no' );
 		}
 
 		public function register_license( $new_license ) {

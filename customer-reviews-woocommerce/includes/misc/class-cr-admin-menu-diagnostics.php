@@ -110,6 +110,7 @@ if ( ! class_exists( 'CR_Diagnostics_Admin_Menu' ) ):
 			add_action( 'woocommerce_admin_field_crdiagdelprod', array( $this, 'show_delprod' ) );
 			add_action( 'woocommerce_admin_field_crerrors', array( $this, 'show_errors' ) );
 			add_action( 'wp_ajax_cr_check_duplicate_site_url', array( $this, 'cr_check_duplicate_site_url' ) );
+			add_action( 'admin_post_cr_clear_diagnostic_error', array( $this, 'clear_error' ) );
 		}
 
 		public function register_diagnostics_menu() {
@@ -126,6 +127,9 @@ if ( ! class_exists( 'CR_Diagnostics_Admin_Menu' ) ):
 		public function display_diagnostics_admin_page() {
 			echo '<div class="wrap">';
 			echo '<h1 class="wp-heading-inline">' . esc_html( get_admin_page_title() ) . '</h1>';
+			if ( isset( $_GET['cr_error_cleared'] ) && '1' === $_GET['cr_error_cleared'] ) {
+				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Error cleared', 'customer-reviews-woocommerce' ) . '</p></div>';
+			}
 			WC_Admin_Settings::output_fields( $this->settings );
 			echo '</div>';
 		}
@@ -358,7 +362,7 @@ if ( ! class_exists( 'CR_Diagnostics_Admin_Menu' ) ):
 		public function show_errors( $value ) {
 			$date_format = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 			?>
-			<table class="wc_status_table widefat" cellspacing="0" id="crerrors">
+			<table class="wc_status_table widefat cr-diagnostics-errors-table" cellspacing="0" id="crerrors">
 				<thead>
 					<tr>
 						<th><?php esc_html_e( 'Error', 'customer-reviews-woocommerce' ); ?></th>
@@ -366,10 +370,11 @@ if ( ! class_exists( 'CR_Diagnostics_Admin_Menu' ) ):
 						<th><?php esc_html_e( 'Occurrences', 'customer-reviews-woocommerce' ); ?></th>
 						<th><?php esc_html_e( 'First Occurrence', 'customer-reviews-woocommerce' ); ?></th>
 						<th><?php esc_html_e( 'Last Occurrence', 'customer-reviews-woocommerce' ); ?></th>
+						<th></th>
 					</tr>
 				</thead>
 				<tbody>
-					<?php foreach ( $this->errors as $error ) : ?>
+					<?php foreach ( $this->errors as $type => $error ) : ?>
 						<tr>
 							<td><?php echo esc_html( $error['message'] ); ?></td>
 							<td>
@@ -380,11 +385,38 @@ if ( ! class_exists( 'CR_Diagnostics_Admin_Menu' ) ):
 							<td><?php echo esc_html( intval( $error['count'] ) ); ?></td>
 							<td><?php echo esc_html( wp_date( $date_format, $error['first_seen'] ) ); ?></td>
 							<td><?php echo esc_html( wp_date( $date_format, $error['last_seen'] ) ); ?></td>
+							<td>
+								<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+									<input type="hidden" name="action" value="cr_clear_diagnostic_error">
+									<input type="hidden" name="error_type" value="<?php echo esc_attr( $type ); ?>">
+									<?php wp_nonce_field( 'cr_clear_diagnostic_error_' . $type ); ?>
+									<button type="submit" class="button button-secondary cr-diagnostics-clear-error" aria-label="<?php esc_attr_e( 'Clear error', 'customer-reviews-woocommerce' ); ?>" title="<?php esc_attr_e( 'Clear error', 'customer-reviews-woocommerce' ); ?>">
+										<span class="dashicons dashicons-no-alt cr-diagnostics-clear-error-icon" aria-hidden="true"></span>
+									</button>
+								</form>
+							</td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>
 			</table>
 			<?php
+		}
+
+		public function clear_error() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( esc_html__( 'You do not have permission to clear diagnostic errors', 'customer-reviews-woocommerce' ) );
+			}
+
+			$type = isset( $_POST['error_type'] ) ? sanitize_key( wp_unslash( $_POST['error_type'] ) ) : '';
+			if ( ! $type ) {
+				wp_die( esc_html__( 'Invalid error type', 'customer-reviews-woocommerce' ) );
+			}
+
+			check_admin_referer( 'cr_clear_diagnostic_error_' . $type );
+			CR_Error_Log::clear( $type );
+
+			wp_safe_redirect( add_query_arg( 'cr_error_cleared', '1', $this->page_url ) );
+			exit;
 		}
 
 		private function get_woo_version_number() {

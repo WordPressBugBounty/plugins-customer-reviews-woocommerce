@@ -122,7 +122,7 @@
 			>
 		</div>
 
-		<?php CR_Error_Notice::output_notice(); ?>
+		<div id="cr-reviews-errors" data-check-license="<?php echo CR_Error_Notice::should_check_license() ? '1' : '0'; ?>"><?php CR_Error_Notice::output_notice(); ?></div>
 
 		<?php $list_table->views(); ?>
 

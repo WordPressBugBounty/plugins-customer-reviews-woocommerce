@@ -1,5 +1,46 @@
 (function(){
-	jQuery(function($) {
+	jQuery( function() {
+		const container = jQuery( '#cr-reviews-errors' );
+		if ( '1' !== container.attr( 'data-check-license' ) ) {
+			return;
+		}
+
+		const licenseSelector = '.cr-errors-notice-item[data-error-type="license_expired"]';
+		const hadLicenseNotice = container.find( licenseSelector ).length > 0;
+		jQuery.post( cr_ajax_object.ajax_url, {
+			action: 'cr_check_license_notice',
+			nonce: cr_ajax_object.dismiss_error_nonce
+		} ).done( function( response ) {
+			if ( ! response.success ) {
+				return;
+			}
+			if ( ! response.data.checked ) {
+				return;
+			}
+			if ( ! response.data.expired ) {
+				container.find( licenseSelector ).remove();
+				container.find( '.cr-errors-notice' ).each( function() {
+					if ( ! jQuery( this ).find( '.cr-errors-notice-item' ).length ) {
+						jQuery( this ).remove();
+					}
+				} );
+			} else if ( ! hadLicenseNotice && ! container.find( licenseSelector ).length ) {
+				const notice = jQuery( response.data.notice );
+				const item = notice.find( licenseSelector );
+				if ( item.length ) {
+					const existing = container.find( '.cr-errors-notice-list' );
+					if ( existing.length ) {
+						existing.append( item );
+					} else {
+						notice.find( '.cr-errors-notice-item' ).not( item ).remove();
+						container.append( notice );
+					}
+				}
+			}
+		} );
+	} );
+
+	jQuery(function() {
 		const crAddCaptionText = function( item, captionElement ) {
 			const caption = captionElement.children[ 0 ];
 			if ( ! caption ) {
@@ -83,7 +124,7 @@
 
 		//show a div with a checkbox to send a copy of reply to CR
 		jQuery("#the-comment-list").on("click", ".comment-inline", function (e) {
-			var $el = $( this ), action = 'replyto';
+			var $el = jQuery( this ), action = 'replyto';
 			if ( 'undefined' !== typeof $el.data( 'action' ) ) {
 				action = $el.data( 'action' );
 			}
@@ -653,7 +694,7 @@
 
 		crTagControls.on("select2:select", function (evt) {
 			var element = evt.params.data.element;
-			var $element = $(element);
+			var $element = jQuery(element);
 
 			$element.detach();
 			jQuery(this).append($element);

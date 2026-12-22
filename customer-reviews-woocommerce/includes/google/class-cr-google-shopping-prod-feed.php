@@ -20,7 +20,7 @@ class CR_Google_Shopping_Prod_Feed {
 	private $language;
 
 	public function __construct( $language = '' ) {
-		$this->language = $language;
+		$this->language = CR_XML_Feeds::normalize_language( $language );
 		if ( $this->language ) {
 			// WPML compatibility for creation of XML feeds in multiple languages
 			$this->default_limit = apply_filters( 'cr_gs_product_feed_cron_reduced_limit', 100 );
@@ -68,6 +68,9 @@ class CR_Google_Shopping_Prod_Feed {
 	}
 
 	public function start_cron() {
+		if ( null === $this->language ) {
+			return;
+		}
 		$this->cron_options['started'] = true;
 		$this->cron_options['offset'] = 0;
 		$this->cron_options['limit'] = $this->default_limit;
@@ -86,6 +89,9 @@ class CR_Google_Shopping_Prod_Feed {
 	}
 
 	public function finish_cron( $w_file ) {
+		if ( null === $this->language ) {
+			return;
+		}
 		$this->cron_options['started'] = false;
 		$this->cron_options['offset'] = 0;
 		$this->cron_options['current'] = 0;
@@ -111,6 +117,9 @@ class CR_Google_Shopping_Prod_Feed {
 	}
 
 	public function generate() {
+		if ( null === $this->language ) {
+			return;
+		}
 		if ( ! $this->is_enabled() ) {
 			$this->deactivate();
 			return;

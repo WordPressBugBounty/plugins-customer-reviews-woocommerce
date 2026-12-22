@@ -13,6 +13,19 @@ if ( ! class_exists( 'CR_XML_Feeds' ) ) :
 	*/
 	class CR_XML_Feeds {
 
+		/**
+		* @return string|null A safe language path segment, an empty string for the default feed, or null if invalid.
+		*/
+		public static function normalize_language( $language ) {
+			if ( '' === $language ) {
+				return '';
+			}
+			if ( ! is_string( $language ) || ! preg_match( '/\A[a-zA-Z0-9_-]+\z/', $language ) ) {
+				return null;
+			}
+			return $language;
+		}
+
 		public function __construct() {
 			//daily hook
 			add_action( 'cr_generate_prod_feed', array( $this, 'generate_google_shopping_prod_feed' ) );

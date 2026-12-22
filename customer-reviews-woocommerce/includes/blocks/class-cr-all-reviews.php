@@ -1375,12 +1375,6 @@ if (! class_exists('CR_All_Reviews')) :
 										__( 'Only customers who have placed an order may leave a review. Please use the same email address as in your order.', 'customer-reviews-woocommerce' ) :
 										__( 'Only customers who have purchased this product may leave a review. Please use the same email address as in your order for this product.', 'customer-reviews-woocommerce' );
 								} else {
-									$user = get_user_by( 'email', $email );
-									if( $user ) {
-										$user = $user->ID;
-									} else {
-										$user = 0;
-									}
 									$commentdata = array(
 										'comment_author' => $name,
 										'comment_author_email' => $email,
@@ -1388,7 +1382,7 @@ if (! class_exists('CR_All_Reviews')) :
 										'comment_content' => $review,
 										'comment_type' => 'review',
 										'comment_post_ID' => $page_id,
-										'user_id' => $user,
+										'user_id' => get_current_user_id(),
 										'comment_meta' => array(
 											'rating' => intval( $rating )
 										)

@@ -469,6 +469,7 @@ if ( ! class_exists( 'CR_Email_Template' ) ):
 						'<code>{customer_name}</code> - ' . __( 'The full name of the customer who purchased from your store.', 'customer-reviews-woocommerce' ),
 						'<code>{user_name}</code> - ' . __( 'The full name of a person who responded to a question.', 'customer-reviews-woocommerce' ),
 						'<code>{product_name}</code> - ' . __( 'The name of the product for which a Q & A reply was posted.', 'customer-reviews-woocommerce' ),
+						'<code>{question}</code> - ' . __( 'A copy of the original question posted to the Q & A.', 'customer-reviews-woocommerce' ),
 						'<code>{answer}</code> - ' . __( 'A copy of the answer posted to the Q & A.', 'customer-reviews-woocommerce' ),
 						'<code>{product_button}</code> - ' . __( 'A button with a link to the page with Q & A.', 'customer-reviews-woocommerce' )
 					);

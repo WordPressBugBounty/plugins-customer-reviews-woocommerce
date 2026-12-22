@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Customer Reviews for WooCommerce 5.132.0\n"
+"Project-Id-Version: Customer Reviews for WooCommerce 5.133.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/customer-reviews-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T02:19:59+00:00\n"
+"POT-Creation-Date: 2026-12-22T00:13:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: customer-reviews-woocommerce\n"
@@ -84,7 +84,7 @@ msgid "Sent"
 msgstr ""
 
 #: includes/analytics/class-cr-reminders-log.php:443
-#: includes/misc/class-cr-admin-menu-diagnostics.php:364
+#: includes/misc/class-cr-admin-menu-diagnostics.php:368
 #: includes/reminders/class-cr-local-forms.php:298
 #: includes/reminders/class-cr-manual.php:606
 msgid "Error"
@@ -105,8 +105,8 @@ msgstr ""
 #: includes/analytics/class-cr-reminders-log.php:464
 #: includes/google/class-cr-product-fields.php:90
 #: includes/google/class-cr-product-fields.php:259
-#: includes/misc/class-cr-admin-menu-diagnostics.php:276
-#: includes/misc/class-cr-admin-menu-diagnostics.php:414
+#: includes/misc/class-cr-admin-menu-diagnostics.php:280
+#: includes/misc/class-cr-admin-menu-diagnostics.php:446
 #: includes/qna/class-cr-admin-menu-qna.php:217
 #: includes/reminders/class-cr-manual.php:616
 #: includes/reminders/class-cr-manual.php:639
@@ -123,8 +123,8 @@ msgstr ""
 #: includes/analytics/class-cr-reminders-log.php:467
 #: includes/google/class-cr-product-fields.php:91
 #: includes/google/class-cr-product-fields.php:260
-#: includes/misc/class-cr-admin-menu-diagnostics.php:281
-#: includes/misc/class-cr-admin-menu-diagnostics.php:414
+#: includes/misc/class-cr-admin-menu-diagnostics.php:285
+#: includes/misc/class-cr-admin-menu-diagnostics.php:446
 #: includes/qna/class-cr-admin-menu-qna.php:218
 #: includes/reminders/class-cr-manual.php:617
 #: includes/reminders/class-cr-manual.php:640
@@ -142,7 +142,7 @@ msgstr ""
 #: includes/reminders/class-cr-manual.php:586
 #: includes/settings/class-cr-settings-emails.php:113
 #: includes/settings/class-cr-settings-review-discount.php:965
-#: includes/settings/class-cr-settings-review-reminder.php:1280
+#: includes/settings/class-cr-settings-review-reminder.php:1281
 #: templates/cr-review-form.php:118
 #: templates/cr-review-form.php:120
 #: templates/qna-list.php:167
@@ -390,11 +390,11 @@ msgstr ""
 msgid "Only customers who have purchased this product may leave a review. Please use the same email address as in your order for this product."
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1403
+#: includes/blocks/class-cr-all-reviews.php:1397
 msgid "Your review could not be added"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1404
+#: includes/blocks/class-cr-all-reviews.php:1398
 #: includes/qna/class-cr-admin-menu-qna.php:221
 #: includes/qna/class-cr-qna.php:188
 #: includes/reviews/class-cr-admin-menu-reviews.php:250
@@ -402,11 +402,11 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1405
+#: includes/blocks/class-cr-all-reviews.php:1399
 msgid "Your review has been successfully added"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1406
+#: includes/blocks/class-cr-all-reviews.php:1400
 #: includes/qna/class-cr-qna.php:189
 #: templates/cr-review-form.php:209
 #: templates/qna-list.php:207
@@ -414,32 +414,32 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1433
+#: includes/blocks/class-cr-all-reviews.php:1427
 msgid "Error: no shop page configured in WooCommerce settings (WooCommerce > Settings > Products > Shop page)"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1435
+#: includes/blocks/class-cr-all-reviews.php:1429
 #, php-format
 msgid "Error: no product with ID %d found"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1471
+#: includes/blocks/class-cr-all-reviews.php:1465
 msgid "Error: attachment of media files is disabled in the settings"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1478
+#: includes/blocks/class-cr-all-reviews.php:1472
 msgid "Error: nonce validation failed. Please refresh the page and try again."
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1487
+#: includes/blocks/class-cr-all-reviews.php:1481
 msgid "Currently, we are not accepting new reviews or media files"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1506
+#: includes/blocks/class-cr-all-reviews.php:1500
 msgid "You must be logged in to upload media files"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1516
+#: includes/blocks/class-cr-all-reviews.php:1510
 #: includes/reminders/class-cr-local-forms-ajax.php:141
 #: includes/reminders/class-cr-local-forms.php:163
 #: includes/reviews/class-cr-reviews.php:435
@@ -447,7 +447,7 @@ msgstr ""
 msgid "The file cannot be uploaded because its size exceeds the limit of %d MB"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1525
+#: includes/blocks/class-cr-all-reviews.php:1519
 #: includes/reminders/class-cr-local-forms-ajax.php:150
 #: includes/reminders/class-cr-local-forms.php:164
 #: includes/reviews/class-cr-reviews.php:433
@@ -591,7 +591,7 @@ msgstr ""
 #: includes/emails/class-cr-email-coupon.php:139
 #: includes/emails/class-cr-email.php:160
 #: includes/misc/class-cr-license.php:24
-#: includes/misc/class-cr-license.php:93
+#: includes/misc/class-cr-license.php:127
 #: includes/trust-badge/class-cr-verified-reviews.php:60
 #: includes/trust-badge/class-cr-verified-reviews.php:112
 msgid "Error: cURL library is missing on the server."
@@ -831,36 +831,40 @@ msgstr ""
 msgid "An error occurred when sending a test message by WhatsApp."
 msgstr ""
 
+#: includes/google/class-cr-admin-menu-product-feed.php:49
+msgid "You are not allowed to generate product feeds."
+msgstr ""
+
 #. translators: please keep %1$s, %2$s, and %3$s in the translation - they will be replaced with the counts of products
-#: includes/google/class-cr-admin-menu-product-feed.php:95
+#: includes/google/class-cr-admin-menu-product-feed.php:101
 #, php-format
 msgid "XML Product Feed for Google Shopping is being generated in background - products %1$s to %2$s out of %3$s."
 msgstr ""
 
-#: includes/google/class-cr-admin-menu-product-feed.php:104
-#: includes/google/class-cr-admin-menu-product-feed.php:148
+#: includes/google/class-cr-admin-menu-product-feed.php:110
+#: includes/google/class-cr-admin-menu-product-feed.php:154
 msgid "Update progress"
 msgstr ""
 
 #. translators: please keep %1$s, %2$s, and %3$s in the translation - they will be replaced with the counts of products
-#: includes/google/class-cr-admin-menu-product-feed.php:139
+#: includes/google/class-cr-admin-menu-product-feed.php:145
 #, php-format
 msgid "XML Product Review Feed for Google Shopping is being generated in background - reviews %1$s to %2$s out of %3$s."
 msgstr ""
 
-#: includes/google/class-cr-admin-menu-product-feed.php:157
+#: includes/google/class-cr-admin-menu-product-feed.php:163
 msgid "XML Feeds might not be created correctly because WP Cron is disabled"
 msgstr ""
 
-#: includes/google/class-cr-admin-menu-product-feed.php:167
+#: includes/google/class-cr-admin-menu-product-feed.php:173
 msgid "Integration with Google Services"
 msgstr ""
 
-#: includes/google/class-cr-admin-menu-product-feed.php:168
+#: includes/google/class-cr-admin-menu-product-feed.php:174
 msgid "Google"
 msgstr ""
 
-#: includes/google/class-cr-admin-menu-product-feed.php:233
+#: includes/google/class-cr-admin-menu-product-feed.php:239
 #: includes/google/class-cr-product-feed-reviews.php:31
 #: includes/reviews/class-cr-admin-menu-reviews.php:55
 #: includes/reviews/class-cr-admin-menu-reviews.php:56
@@ -873,30 +877,30 @@ msgstr ""
 msgid "Reviews"
 msgstr ""
 
-#: includes/google/class-cr-admin-menu-product-feed.php:241
+#: includes/google/class-cr-admin-menu-product-feed.php:247
 msgid "Select a category"
 msgstr ""
 
-#: includes/google/class-cr-admin-menu-product-feed.php:242
+#: includes/google/class-cr-admin-menu-product-feed.php:248
 msgid "Select a field"
 msgstr ""
 
-#: includes/google/class-cr-google-shopping-feed.php:176
-#: includes/google/class-cr-google-shopping-feed.php:183
+#: includes/google/class-cr-google-shopping-feed.php:185
+#: includes/google/class-cr-google-shopping-feed.php:192
 msgid "Error: no products found for the XML Product Review Feed. Please check exclusion settings for products and product categories."
 msgstr ""
 
-#: includes/google/class-cr-google-shopping-feed.php:441
+#: includes/google/class-cr-google-shopping-feed.php:450
 #: includes/reminders/class-cr-local-forms.php:238
 msgid "Anonymous"
 msgstr ""
 
-#: includes/google/class-cr-google-shopping-prod-feed.php:127
+#: includes/google/class-cr-google-shopping-prod-feed.php:136
 msgid "Error: XMLWriter PHP extension could not be found. Please reach out to the hosting support to enable it."
 msgstr ""
 
-#: includes/google/class-cr-google-shopping-prod-feed.php:165
-#: includes/google/class-cr-google-shopping-prod-feed.php:172
+#: includes/google/class-cr-google-shopping-prod-feed.php:174
+#: includes/google/class-cr-google-shopping-prod-feed.php:181
 msgid "Error: no products found for the XML Product Feed. Please check exclusion settings for products and product categories."
 msgstr ""
 
@@ -1541,7 +1545,7 @@ msgstr ""
 msgid "Brand: "
 msgstr ""
 
-#: includes/google/class-cr-xml-feeds.php:104
+#: includes/google/class-cr-xml-feeds.php:117
 #, php-format
 msgid "Once in %d day"
 msgid_plural "Once in %d days"
@@ -1816,8 +1820,9 @@ msgstr ""
 #: includes/import-export/class-cr-import-qna.php:353
 #: includes/import-export/class-cr-import-reviews.php:183
 #: includes/import-export/class-cr-import-reviews.php:378
+#: includes/misc/class-cr-error-notice.php:148
 #: includes/settings/class-cr-admin-menu-settings.php:732
-#: includes/settings/class-cr-settings-review-reminder.php:961
+#: includes/settings/class-cr-settings-review-reminder.php:962
 msgid "Permission denied"
 msgstr ""
 
@@ -1833,7 +1838,7 @@ msgstr ""
 #: includes/settings/class-cr-admin-menu-settings.php:654
 #: includes/settings/class-cr-admin-menu-settings.php:738
 #: includes/settings/class-cr-settings-review-discount.php:539
-#: includes/settings/class-cr-settings-review-reminder.php:972
+#: includes/settings/class-cr-settings-review-reminder.php:973
 msgid "Error: nonce expired, please reload the page and try again"
 msgstr ""
 
@@ -2203,163 +2208,179 @@ msgstr ""
 msgid "Reviews that are hidden because products were deleted in WooCommerce."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:118
 #: includes/misc/class-cr-admin-menu-diagnostics.php:119
+#: includes/misc/class-cr-admin-menu-diagnostics.php:120
 msgid "Diagnostics"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:163
+#: includes/misc/class-cr-admin-menu-diagnostics.php:131
+msgid "Error cleared"
+msgstr ""
+
+#: includes/misc/class-cr-admin-menu-diagnostics.php:167
 msgid "Error code: "
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:169
+#: includes/misc/class-cr-admin-menu-diagnostics.php:173
 msgid "Error message: "
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:176
+#: includes/misc/class-cr-admin-menu-diagnostics.php:180
 msgid "Details: "
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:182
+#: includes/misc/class-cr-admin-menu-diagnostics.php:186
 msgid " Error message: "
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:192
+#: includes/misc/class-cr-admin-menu-diagnostics.php:196
 msgid "WP Version:"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:193
+#: includes/misc/class-cr-admin-menu-diagnostics.php:197
 msgid "The version of WordPress installed on your site."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:197
+#: includes/misc/class-cr-admin-menu-diagnostics.php:201
 msgid "WC Version:"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:198
+#: includes/misc/class-cr-admin-menu-diagnostics.php:202
 msgid "The version of WooCommerce installed on your site."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:202
+#: includes/misc/class-cr-admin-menu-diagnostics.php:206
 msgid "cURL Version:"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:203
+#: includes/misc/class-cr-admin-menu-diagnostics.php:207
 msgid "The version of cURL library installed on your site."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:207
+#: includes/misc/class-cr-admin-menu-diagnostics.php:211
 msgid "WP Cron:"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:208
+#: includes/misc/class-cr-admin-menu-diagnostics.php:212
 msgid "Displays whether or not WP Cron Jobs are enabled."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:218
+#: includes/misc/class-cr-admin-menu-diagnostics.php:222
 msgid "WP REST API:"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:219
+#: includes/misc/class-cr-admin-menu-diagnostics.php:223
 msgid "Displays whether or not WP REST API is enabled."
 msgstr ""
 
 #. translators: please keep '%s' before 'support article'
-#: includes/misc/class-cr-admin-menu-diagnostics.php:225
+#: includes/misc/class-cr-admin-menu-diagnostics.php:229
 #, php-format
 msgid "The plugin will not be able to receive reviews because REST API is disabled. Additional information can be found in this %ssupport article"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:232
+#: includes/misc/class-cr-admin-menu-diagnostics.php:236
 msgid "WC Slider:"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:233
+#: includes/misc/class-cr-admin-menu-diagnostics.php:237
 msgid "Displays whether or not WooCommerce Slider library is enabled."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:233
-#: includes/misc/class-cr-admin-menu-diagnostics.php:242
-#: includes/misc/class-cr-admin-menu-diagnostics.php:251
+#: includes/misc/class-cr-admin-menu-diagnostics.php:237
+#: includes/misc/class-cr-admin-menu-diagnostics.php:246
+#: includes/misc/class-cr-admin-menu-diagnostics.php:255
 msgid "This warning can be safely ignored, if your theme does not use the offical WooCommerce libraries."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:241
+#: includes/misc/class-cr-admin-menu-diagnostics.php:245
 msgid "WC Zoom:"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:242
+#: includes/misc/class-cr-admin-menu-diagnostics.php:246
 msgid "Displays whether or not WooCommerce Zoom library is enabled."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:250
+#: includes/misc/class-cr-admin-menu-diagnostics.php:254
 msgid "WC Lightbox:"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:251
+#: includes/misc/class-cr-admin-menu-diagnostics.php:255
 msgid "Displays whether or not WooCommerce Lightbox library is enabled."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:259
+#: includes/misc/class-cr-admin-menu-diagnostics.php:263
 msgid "XMLWriter:"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:260
+#: includes/misc/class-cr-admin-menu-diagnostics.php:264
 msgid "Displays whether or not XMLWriter extension is enabled. This extension is required to generate XML feeds with products and reviews. If the extension is disabled, please reach out to your hosting support and ask them to enable it."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:268
+#: includes/misc/class-cr-admin-menu-diagnostics.php:272
 msgid "Duplicate Site (disable automatic review reminders):"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:270
+#: includes/misc/class-cr-admin-menu-diagnostics.php:274
 msgid "It looks like this site has moved or is a duplicate site. The plugin has disabled sending automatic review reminder emails on this site to prevent duplicate reminders from a staging or test environment."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:272
+#: includes/misc/class-cr-admin-menu-diagnostics.php:276
 msgid "The plugin checks if this site has moved or is a duplicate site. If the check is positive, the plugin will disable sending automatic review reminder emails to prevent duplicate reminders from a staging or test environment."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:277
+#: includes/misc/class-cr-admin-menu-diagnostics.php:281
 msgid "This is not a duplicate site"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:286
+#: includes/misc/class-cr-admin-menu-diagnostics.php:290
 msgid "WooCommerce Reviews:"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:287
+#: includes/misc/class-cr-admin-menu-diagnostics.php:291
 msgid "The plugin is based on the standard WooCommerce product reviews. Please make sure they are enabled in WooCommerce settings (go to WooCommerce > Settings, then click on the 'Products' tab)."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:295
+#: includes/misc/class-cr-admin-menu-diagnostics.php:299
 msgid "Product ratings will not be displayed because WooCommerce product reviews are disabled."
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:312
-#: includes/qna/class-cr-qna-list-table.php:436
+#: includes/misc/class-cr-admin-menu-diagnostics.php:316
+#: includes/qna/class-cr-qna-list-table.php:485
 #: includes/reviews/class-cr-reviews-list-table.php:446
 msgid "Product"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:313
+#: includes/misc/class-cr-admin-menu-diagnostics.php:317
 msgid "Review(s)"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:365
+#: includes/misc/class-cr-admin-menu-diagnostics.php:369
 msgid "Action"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:366
+#: includes/misc/class-cr-admin-menu-diagnostics.php:370
 msgid "Occurrences"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:367
+#: includes/misc/class-cr-admin-menu-diagnostics.php:371
 msgid "First Occurrence"
 msgstr ""
 
-#: includes/misc/class-cr-admin-menu-diagnostics.php:368
+#: includes/misc/class-cr-admin-menu-diagnostics.php:372
 msgid "Last Occurrence"
+msgstr ""
+
+#: includes/misc/class-cr-admin-menu-diagnostics.php:393
+msgid "Clear error"
+msgstr ""
+
+#: includes/misc/class-cr-admin-menu-diagnostics.php:407
+msgid "You do not have permission to clear diagnostic errors"
+msgstr ""
+
+#: includes/misc/class-cr-admin-menu-diagnostics.php:412
+msgid "Invalid error type"
 msgstr ""
 
 #: includes/misc/class-cr-captcha.php:27
@@ -2390,60 +2411,79 @@ msgstr ""
 msgid "Would you like to be invited to review your order? Check here to receive a message from CusRev (an independent reviews service) with a review form."
 msgstr ""
 
-#: includes/misc/class-cr-error-notice.php:34
+#: includes/misc/class-cr-error-notice.php:40
 msgid "Issues Detected"
 msgstr ""
 
-#: includes/misc/class-cr-error-notice.php:44
+#: includes/misc/class-cr-error-notice.php:50
 msgid "Don't show again"
 msgstr ""
 
-#: includes/misc/class-cr-error-notice.php:49
+#: includes/misc/class-cr-error-notice.php:55
 msgid "Dismiss"
+msgstr ""
+
+#: includes/misc/class-cr-error-notice.php:126
+msgid "Your Pro license has expired. Renew your license to restore Pro features."
+msgstr ""
+
+#: includes/misc/class-cr-error-notice.php:128
+msgid "License settings"
+msgstr ""
+
+#: includes/misc/class-cr-error-notice.php:175
+msgid "Could not confirm the license status. The check will be retried later."
 msgstr ""
 
 #: includes/misc/class-cr-license.php:18
 msgid "No license key entered"
 msgstr ""
 
-#: includes/misc/class-cr-license.php:47
+#: includes/misc/class-cr-license.php:50
 msgid "Unknown: "
 msgstr ""
 
-#: includes/misc/class-cr-license.php:56
+#: includes/misc/class-cr-license.php:57
+#: includes/misc/class-cr-license.php:66
+#: includes/misc/class-cr-license.php:72
+#: includes/misc/class-cr-license.php:108
+msgid "License check failed."
+msgstr ""
+
+#: includes/misc/class-cr-license.php:79
 msgid "Not Active: "
 msgstr ""
 
-#: includes/misc/class-cr-license.php:61
+#: includes/misc/class-cr-license.php:84
 msgid "Active: Professional Version"
 msgstr ""
 
-#: includes/misc/class-cr-license.php:68
+#: includes/misc/class-cr-license.php:89
 msgid "Expired: Professional Version"
 msgstr ""
 
-#: includes/misc/class-cr-license.php:76
+#: includes/misc/class-cr-license.php:95
 msgid "Active: Free Version"
 msgstr ""
 
-#: includes/misc/class-cr-license.php:83
+#: includes/misc/class-cr-license.php:100
 msgid "Unknown Error"
 msgstr ""
 
 #. translators: %s will be replaced with a description of the error
-#: includes/misc/class-cr-license.php:115
-#: includes/misc/class-cr-license.php:126
+#: includes/misc/class-cr-license.php:149
+#: includes/misc/class-cr-license.php:160
 #, php-format
 msgid "License registration error: %s."
 msgstr ""
 
 #. translators: %s will be replaced with a domain of the website
-#: includes/misc/class-cr-license.php:121
+#: includes/misc/class-cr-license.php:155
 #, php-format
 msgid "License has been successfully registered for '%s'."
 msgstr ""
 
-#: includes/misc/class-cr-license.php:129
+#: includes/misc/class-cr-license.php:163
 msgid "License registration error #99"
 msgstr ""
 
@@ -2490,50 +2530,58 @@ msgstr ""
 msgid "Reply to Question"
 msgstr ""
 
-#: includes/qna/class-cr-qna-email.php:132
+#: includes/qna/class-cr-qna-email.php:136
 msgid "wp_mail failed to send test email"
 msgstr ""
 
-#: includes/qna/class-cr-qna-list-table.php:244
+#: includes/qna/class-cr-qna-list-table.php:267
+msgid "No unanswered questions found."
+msgstr ""
+
+#: includes/qna/class-cr-qna-list-table.php:269
 msgid "No questions / answers awaiting moderation."
 msgstr ""
 
-#: includes/qna/class-cr-qna-list-table.php:246
+#: includes/qna/class-cr-qna-list-table.php:271
 msgid "No questions / answers found."
 msgstr ""
 
-#: includes/qna/class-cr-qna-list-table.php:431
+#: includes/qna/class-cr-qna-list-table.php:365
+msgid "Unanswered"
+msgstr ""
+
+#: includes/qna/class-cr-qna-list-table.php:480
 #: includes/reminders/class-cr-reminders-list-table.php:210
 #: includes/reminders/class-cr-reminders-log-table.php:91
 #: includes/reviews/class-cr-reviews-list-table.php:441
 msgid "Customer"
 msgstr ""
 
-#: includes/qna/class-cr-qna-list-table.php:433
+#: includes/qna/class-cr-qna-list-table.php:482
 msgid "Question / Answer"
 msgstr ""
 
-#: includes/qna/class-cr-qna-list-table.php:439
+#: includes/qna/class-cr-qna-list-table.php:488
 #: includes/reviews/class-cr-reviews-list-table.php:449
 msgid "Submitted On"
 msgstr ""
 
-#: includes/qna/class-cr-qna-list-table.php:677
+#: includes/qna/class-cr-qna-list-table.php:726
 #: includes/reviews/class-cr-reviews-list-table.php:863
 #, php-format
 msgid "In reply to %s"
 msgstr ""
 
-#: includes/qna/class-cr-qna-list-table.php:688
+#: includes/qna/class-cr-qna-list-table.php:737
 #, php-format
 msgid "ID: %s"
 msgstr ""
 
-#: includes/qna/class-cr-qna-list-table.php:694
+#: includes/qna/class-cr-qna-list-table.php:743
 msgid "This is the internal reference number for a question"
 msgstr ""
 
-#: includes/qna/class-cr-qna-list-table.php:698
+#: includes/qna/class-cr-qna-list-table.php:747
 msgid "This is the internal reference number for an answer"
 msgstr ""
 
@@ -3296,7 +3344,7 @@ msgstr ""
 #: includes/reminders/class-cr-reminders-log-table.php:92
 #: includes/settings/class-cr-settings-forms.php:574
 #: includes/settings/class-cr-settings-forms.php:688
-#: includes/settings/class-cr-settings-review-reminder.php:1238
+#: includes/settings/class-cr-settings-review-reminder.php:1239
 #: templates/reminder-details-admin-page.php:162
 msgid "Type"
 msgstr ""
@@ -4806,7 +4854,7 @@ msgid "DNS record copied"
 msgstr ""
 
 #: includes/settings/class-cr-admin-menu-settings.php:160
-#: includes/settings/class-cr-settings-review-reminder.php:1105
+#: includes/settings/class-cr-settings-review-reminder.php:1106
 msgid "Enabled"
 msgstr ""
 
@@ -4881,7 +4929,7 @@ msgstr ""
 #: includes/settings/class-cr-admin-menu-settings.php:367
 #: includes/settings/class-cr-admin-menu-settings.php:402
 #: includes/settings/class-cr-admin-menu-settings.php:437
-#: includes/settings/class-cr-settings-email-template.php:630
+#: includes/settings/class-cr-settings-email-template.php:631
 #: includes/settings/class-cr-settings-wa-template.php:121
 msgid "Send Test"
 msgstr ""
@@ -4980,7 +5028,7 @@ msgid "Discount Tier 3"
 msgstr ""
 
 #: includes/settings/class-cr-settings-discount-tiers.php:72
-#: includes/settings/class-cr-settings-email-template.php:602
+#: includes/settings/class-cr-settings-email-template.php:603
 #: includes/settings/class-cr-settings-review-discount.php:773
 msgid "Photos/videos uploaded"
 msgstr ""
@@ -5223,7 +5271,7 @@ msgstr ""
 
 #: includes/settings/class-cr-settings-email-template.php:29
 #: includes/settings/class-cr-settings-review-reminder.php:54
-#: includes/settings/class-cr-settings-review-reminder.php:1148
+#: includes/settings/class-cr-settings-review-reminder.php:1149
 msgid "Review Reminder"
 msgstr ""
 
@@ -5403,121 +5451,125 @@ msgid "The name of the product for which a Q & A reply was posted."
 msgstr ""
 
 #: includes/settings/class-cr-settings-email-template.php:472
-msgid "A copy of the answer posted to the Q & A."
+msgid "A copy of the original question posted to the Q & A."
 msgstr ""
 
 #: includes/settings/class-cr-settings-email-template.php:473
+msgid "A copy of the answer posted to the Q & A."
+msgstr ""
+
+#: includes/settings/class-cr-settings-email-template.php:474
 msgid "A button with a link to the page with Q & A."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:483
+#: includes/settings/class-cr-settings-email-template.php:484
 msgid "Email Body"
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:485
+#: includes/settings/class-cr-settings-email-template.php:486
 msgid "Body of the email that will be sent to customers."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:511
+#: includes/settings/class-cr-settings-email-template.php:512
 msgid "Email Footer"
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:513
+#: includes/settings/class-cr-settings-email-template.php:514
 msgid "Footer of the email that will be sent to customers. Modification of this field is possible with the professional license."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:537
+#: includes/settings/class-cr-settings-email-template.php:538
 msgid "Background color for heading of the email and review button."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:542
+#: includes/settings/class-cr-settings-email-template.php:543
 msgid "Background color for heading of the email."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:547
+#: includes/settings/class-cr-settings-email-template.php:548
 msgid "Background color for the Q&A reply email header and action button."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:557
+#: includes/settings/class-cr-settings-email-template.php:558
 msgid "Email Color 1"
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:569
+#: includes/settings/class-cr-settings-email-template.php:570
 msgid "Text color for heading of the email and review button."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:574
+#: includes/settings/class-cr-settings-email-template.php:575
 msgid "Text color for heading of the email."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:579
+#: includes/settings/class-cr-settings-email-template.php:580
 msgid "Text color for the Q&A reply email header and action button."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:589
+#: includes/settings/class-cr-settings-email-template.php:590
 msgid "Email Color 2"
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:605
+#: includes/settings/class-cr-settings-email-template.php:606
 #: includes/settings/class-cr-settings-review-discount.php:776
 msgid "Simulate sending of different coupons depending on how many photos/videos a customer attached to their review. This field can be changed without saving changes."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:632
+#: includes/settings/class-cr-settings-email-template.php:633
 #: includes/settings/class-cr-settings-review-discount.php:190
 msgid "Send a test email to this address. You must save changes before sending a test email."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:647
+#: includes/settings/class-cr-settings-email-template.php:648
 msgid "Return to emails"
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:670
+#: includes/settings/class-cr-settings-email-template.php:671
 msgid "Email template"
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:678
+#: includes/settings/class-cr-settings-email-template.php:679
 msgid "Delete template file"
 msgstr ""
 
 #. translators: %s: Path to template file
-#: includes/settings/class-cr-settings-email-template.php:684
+#: includes/settings/class-cr-settings-email-template.php:685
 #, php-format
 msgid "This template has been overridden by your theme and can be found in: %s."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:714
+#: includes/settings/class-cr-settings-email-template.php:715
 msgid "Copy file to theme"
 msgstr ""
 
 #. translators: 1: Path to template file 2: Path to theme folder
-#: includes/settings/class-cr-settings-email-template.php:720
+#: includes/settings/class-cr-settings-email-template.php:721
 #, php-format
 msgid "To override and edit this email template copy %1$s to your theme folder: %2$s."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:728
+#: includes/settings/class-cr-settings-email-template.php:729
 msgid "File was not found."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:739
-#: includes/settings/class-cr-settings-email-template.php:745
+#: includes/settings/class-cr-settings-email-template.php:740
+#: includes/settings/class-cr-settings-email-template.php:746
 msgid "'Email Body' field cannot be empty"
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:783
+#: includes/settings/class-cr-settings-email-template.php:784
 msgid "Action failed. Please refresh the page and retry."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:787
+#: includes/settings/class-cr-settings-email-template.php:788
 msgid "You don&#8217;t have permission to do this."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:809
+#: includes/settings/class-cr-settings-email-template.php:810
 msgid "Template file copied to theme."
 msgstr ""
 
-#: includes/settings/class-cr-settings-email-template.php:821
+#: includes/settings/class-cr-settings-email-template.php:822
 msgid "Template file deleted from theme."
 msgstr ""
 
@@ -6118,7 +6170,7 @@ msgid "Enable"
 msgstr ""
 
 #: includes/settings/class-cr-settings-review-discount.php:621
-#: includes/settings/class-cr-settings-review-reminder.php:1113
+#: includes/settings/class-cr-settings-review-reminder.php:1114
 #: templates/reminder-details-admin-page.php:151
 #: admin/build/index.js:1
 #: admin/src/Reminders.jsx:35
@@ -6838,27 +6890,27 @@ msgstr ""
 msgid "I confirm that I will send review invitations only with consent of customers and agree to CusRev’s %1$sterms and conditions%2$s"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1025
+#: includes/settings/class-cr-settings-review-reminder.php:1026
 msgid "<strong>CR Cron could not be enabled because no license key was entered. A license key (free or pro) is required to use CR Cron.</strong>"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1106
+#: includes/settings/class-cr-settings-review-reminder.php:1107
 msgid "Enable automatic follow-up emails with an invitation to submit a review."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1109
+#: includes/settings/class-cr-settings-review-reminder.php:1110
 msgid "Delay (Days)"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1110
+#: includes/settings/class-cr-settings-review-reminder.php:1111
 msgid "If automatic review reminders are enabled, review invitations will be sent N days after order status is changed to the value specified in the field below. N is a sending delay (in days) that needs to be defined here."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1114
+#: includes/settings/class-cr-settings-review-reminder.php:1115
 msgid "A channel for sending review invitations to customers. For example, by email."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1241
+#: includes/settings/class-cr-settings-review-reminder.php:1242
 #: templates/cr-review-form.php:109
 #: templates/cr-review-form.php:111
 #: templates/qna-list.php:158
@@ -6866,7 +6918,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-reminder.php:1244
+#: includes/settings/class-cr-settings-review-reminder.php:1245
 msgid "Value"
 msgstr ""
 

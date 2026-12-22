@@ -24,7 +24,7 @@ if ( ! class_exists( 'CR_Qna_Email' ) ) :
 		private $color_bg = '#0f9d58';
 		private $color_text = '#ffffff';
 
-		public static $qna_reply_def_body = "Hi {customer_name},\n\n{user_name} responded to your question about <b>{product_name}</b>. Here is a copy of their response:\n\n<i>{answer}</i>\n\nYou can view <b>{product_name}</b> here:\n\n{product_button}\n\nBest wishes,\n{site_title} Team";
+		public static $qna_reply_def_body = "Hi {customer_name},\n\n{user_name} responded to your question about <b>{product_name}</b>:\n\n<i>{question}</i>\n\nHere is a copy of their response:\n\n<i>{answer}</i>\n\nYou can view <b>{product_name}</b> here:\n\n{product_button}\n\nBest wishes,\n{site_title} Team";
 
 		public function __construct( $name, $language = NULL ) {
 			$this->name = $name;
@@ -38,6 +38,7 @@ if ( ! class_exists( 'CR_Qna_Email' ) ) :
 			$this->find['user-name'] = '{user_name}';
 			$this->find['product-name'] = '{product_name}';
 			$this->find['product-link'] = '{product_link}';
+			$this->find['question'] = '{question}';
 			$this->find['answer'] = '{answer}';
 			$this->find['product-button'] = '{product_button}';
 			$this->replace['site-title'] = Ivole_Email::get_blogname();
@@ -45,6 +46,7 @@ if ( ! class_exists( 'CR_Qna_Email' ) ) :
 			$this->replace['user-name'] = '';
 			$this->replace['product-name'] = '';
 			$this->replace['product-link'] = '';
+			$this->replace['question'] = '';
 			$this->replace['answer'] = '';
 			$this->color_bg = get_option( 'ivole_email_qna_color_bg', '#0f9d58' );
 			$this->color_text = get_option( 'ivole_email_qna_color_text', '#ffffff' );
@@ -105,6 +107,7 @@ if ( ! class_exists( 'CR_Qna_Email' ) ) :
 				$this->replace['product-name'] = 'T-Shirt';
 			}
 
+			$this->replace['question'] = 'What are the dimensions of this product?';
 			$this->replace['answer'] = 'This is a test email with a test answer. \'Ann\' is a name of a fictional person who posted a question. \'John\' is a name of a fictional person who posted an answer. If somebody replies to a real question, these fictional names will be replaced with actual names.';
 			$this->replace['product-button'] = $this->replace_variables( $this->replace['product-button'] );
 
@@ -119,6 +122,7 @@ if ( ! class_exists( 'CR_Qna_Email' ) ) :
 				'user_name' => $this->replace['user-name'],
 				'product_name' => $this->replace['product-name'],
 				'product_link' => $this->replace['product-link'],
+				'question' => $this->replace['question'],
 				'answer' => $this->replace['answer'],
 				'is_test' => true
 			);
@@ -156,7 +160,7 @@ if ( ! class_exists( 'CR_Qna_Email' ) ) :
 		}
 
 		private function replace_variables( $input ) {
-			return str_replace( $this->find, $this->replace, $input );
+			return strtr( $input, array_combine( $this->find, $this->replace ) );
 		}
 
 		public function trigger_email( $question_id, $user_name, $product_id, $answer, $answer_id ) {
@@ -173,6 +177,7 @@ if ( ! class_exists( 'CR_Qna_Email' ) ) :
 						$this->replace['user-name'] = $user_name;
 						$this->replace['product-name'] = get_the_title( $product_id );
 						$this->replace['product-link'] = get_permalink( $product_id );
+						$this->replace['question'] = esc_html( get_comment_text( $question_id ) );
 						$this->replace['answer'] = $answer;
 						$this->replace['product-button'] = $this->replace_variables( $this->replace['product-button'] );
 
@@ -187,6 +192,7 @@ if ( ! class_exists( 'CR_Qna_Email' ) ) :
 							'user_name' => $this->replace['user-name'],
 							'product_name' => $this->replace['product-name'],
 							'product_link' => $this->replace['product-link'],
+							'question' => $this->replace['question'],
 							'answer' => $this->replace['answer'],
 							'is_test' => false
 						);

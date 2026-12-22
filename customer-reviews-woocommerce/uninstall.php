@@ -182,6 +182,8 @@ foreach ( $cr_uninstall_options as $uninstall_option ) {
 }
 
 delete_metadata( 'user', 0, 'cr_dismissed_errors', '', true );
+delete_transient( 'cr_license_notice_check' );
+delete_transient( CR_Error_Log::LOCK_PREFIX . 'license_expired' );
 
 global $wpdb;
 $forms_table = $wpdb->prefix . 'cr_local_forms';

@@ -942,6 +942,7 @@ if ( ! class_exists( 'CR_Review_Reminder_Settings' ) ):
 				wp_send_json(
 					array (
 						'license' => $lval['code'],
+						'message' => $lval['info'],
 						'email' => 0,
 						'fromEmail' => '',
 						'fromName' => '',

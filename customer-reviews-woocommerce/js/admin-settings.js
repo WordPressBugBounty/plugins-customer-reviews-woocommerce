@@ -832,6 +832,9 @@
 						jQuery('#ivole_email_from_verify_button').show();
 						jQuery('#ivole_email_from_status').text( 'This email address is unverified. You must verify it to send emails.' );
 					}
+				} else if ( -3 === response.license ) {
+					jQuery('#ivole_email_from, #ivole_email_from_name, #ivole_email_footer').val( cr_settings_object.checking_license );
+					jQuery('#ivole_email_from_status, #ivole_email_from_name_status, #ivole_email_footer_status, #ivole_form_rating_bar_status, #ivole_form_geolocation_status').text( response.message );
 				} else {
 					jQuery('#ivole_email_from').val( '' );
 					jQuery('#ivole_email_from_status').html( cr_settings_object.info_from );

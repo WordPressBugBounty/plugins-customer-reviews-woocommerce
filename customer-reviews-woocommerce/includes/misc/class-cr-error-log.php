@@ -20,8 +20,9 @@ if ( ! class_exists( 'CR_Error_Log' ) ) :
 		 * Stores the latest occurrence of an error of a given type.
 		 * Only one entry per type is kept; repeated occurrences bump the counter.
 		 * $action is an array with 'label' and 'url' keys, shown as a link next to the message.
+		 * $context contains additional data associated with the error.
 		 */
-		public static function record( $type, $message, $action ) {
+		public static function record( $type, $message, $action, $context = array() ) {
 			$type = sanitize_key( $type );
 			if ( ! $type ) {
 				return;
@@ -48,6 +49,9 @@ if ( ! class_exists( 'CR_Error_Log' ) ) :
 				'last_seen' => $now,
 				'count' => isset( $existing['count'] ) ? intval( $existing['count'] ) + 1 : 1
 			);
+			if ( is_array( $context ) && $context ) {
+				$errors[$type]['context'] = $context;
+			}
 
 			if ( count( $errors ) > self::MAX_TYPES ) {
 				uasort( $errors, function( $a, $b ) {

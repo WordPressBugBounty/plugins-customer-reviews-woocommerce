@@ -108,6 +108,9 @@
             <input type="hidden" name="p" value="<?php echo esc_attr( intval( $post_id ) ); ?>" />
         <?php endif; ?>
         <input type="hidden" name="comment_status" value="<?php global $comment_status; echo esc_attr($comment_status); ?>" />
+        <?php if ( isset( $_REQUEST['qna_filter'] ) && is_string( $_REQUEST['qna_filter'] ) && 'unanswered' === sanitize_key( $_REQUEST['qna_filter'] ) ) : ?>
+            <input type="hidden" name="qna_filter" value="unanswered" />
+        <?php endif; ?>
         <input type="hidden" name="pagegen_timestamp" value="<?php echo esc_attr(current_time('mysql', 1)); ?>" />
 
         <input type="hidden" name="_total" value="<?php echo esc_attr( $list_table->get_pagination_arg( 'total_items' ) ); ?>" />
