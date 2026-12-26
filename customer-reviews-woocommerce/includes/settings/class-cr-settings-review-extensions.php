@@ -145,7 +145,8 @@ if ( ! class_exists( 'CR_Review_Extensions_Settings' ) ):
 				$sorting_options = array(
 					'recent'  => __( 'Recent reviews first', 'customer-reviews-woocommerce' ),
 					'ratinghigh' => __( 'Reviews with the highest rating first', 'customer-reviews-woocommerce' ),
-					'ratinglow' => __( 'Reviews with the lowest rating first', 'customer-reviews-woocommerce' )
+					'ratinglow' => __( 'Reviews with the lowest rating first', 'customer-reviews-woocommerce' ),
+					'media' => __( 'Reviews with the most media files first', 'customer-reviews-woocommerce' )
 				);
 				// if voting for reviews is enabled, add an option to sort reviews by the helpful rating
 				if ( 'yes' === get_option( 'ivole_reviews_voting', 'no' ) ) {
@@ -248,6 +249,8 @@ if ( ! class_exists( 'CR_Review_Extensions_Settings' ) ):
 				'type' => 'sectionend',
 				'id'   => 'cr_ext_options'
 			);
+
+			$this->settings = apply_filters( 'cr_settings_review_extensions', $this->settings );
 		}
 
 		public function is_this_tab() {

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Customer Reviews for WooCommerce 5.133.0\n"
+"Project-Id-Version: Customer Reviews for WooCommerce 5.134.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/customer-reviews-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T00:13:10+00:00\n"
+"POT-Creation-Date: 2026-12-26T02:05:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: customer-reviews-woocommerce\n"
@@ -261,25 +261,25 @@ msgstr ""
 msgid "Revenue attributed to purchases influenced by product recommendations shown on aggregated review forms."
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:521
-#: includes/blocks/class-cr-all-reviews.php:569
+#: includes/blocks/class-cr-all-reviews.php:527
+#: includes/blocks/class-cr-all-reviews.php:575
 #: templates/cr-ajax-product-reviews.php:130
 #: templates/reviews-grid.php:340
 msgid "Sorry, no reviews match your current selections"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:564
-#: includes/blocks/class-cr-all-reviews.php:684
-#: includes/reviews/class-cr-ajax-reviews.php:328
-#: includes/reviews/class-cr-ajax-reviews.php:425
-#: includes/reviews/class-cr-ajax-reviews.php:506
+#: includes/blocks/class-cr-all-reviews.php:570
+#: includes/blocks/class-cr-all-reviews.php:690
+#: includes/reviews/class-cr-ajax-reviews.php:364
+#: includes/reviews/class-cr-ajax-reviews.php:477
+#: includes/reviews/class-cr-ajax-reviews.php:559
 #: templates/cr-ajax-product-reviews.php:116
 #: templates/reviews-grid.php:329
 #, php-format
 msgid "Show more reviews (%d)"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:964
+#: includes/blocks/class-cr-all-reviews.php:970
 #: includes/blocks/class-cr-reviews-grid.php:985
 #: includes/reviews/class-cr-reviews.php:553
 #, php-format
@@ -288,40 +288,51 @@ msgid_plural "Based on %s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/class-cr-all-reviews.php:985
+#: includes/blocks/class-cr-all-reviews.php:991
 #: includes/blocks/class-cr-reviews-grid.php:1007
-#: includes/reviews/class-cr-reviews.php:1800
+#: includes/reviews/class-cr-reviews.php:1803
 #: templates/cr-review-form.php:31
 msgid "Add a review"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1159
+#: includes/blocks/class-cr-all-reviews.php:1167
 #: includes/reviews/class-cr-reviews.php:1634
 msgid "Sort reviews"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1161
+#: includes/blocks/class-cr-all-reviews.php:1169
 #: includes/reviews/class-cr-reviews.php:1636
 msgid "Most Recent"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1164
+#: includes/blocks/class-cr-all-reviews.php:1173
 #: includes/reviews/class-cr-reviews.php:1640
 msgid "Most Helpful"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1167
+#: includes/blocks/class-cr-all-reviews.php:1177
+#: includes/reviews/class-cr-reviews.php:1650
 msgid "Most Media"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1182
+#: includes/blocks/class-cr-all-reviews.php:1180
+#: includes/reviews/class-cr-reviews.php:1644
+msgid "Highest Rating"
+msgstr ""
+
+#: includes/blocks/class-cr-all-reviews.php:1183
+#: includes/reviews/class-cr-reviews.php:1647
+msgid "Lowest Rating"
+msgstr ""
+
+#: includes/blocks/class-cr-all-reviews.php:1198
 #, php-format
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/class-cr-all-reviews.php:1188
+#: includes/blocks/class-cr-all-reviews.php:1204
 #: includes/blocks/class-cr-reviews-grid.php:1016
 #: includes/reviews/class-cr-reviews.php:578
 #, php-format
@@ -330,116 +341,116 @@ msgid_plural "See all %d reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/class-cr-all-reviews.php:1206
+#: includes/blocks/class-cr-all-reviews.php:1222
 #, php-format
 msgid "%d-%d of %d review (%s). %s"
 msgid_plural "%d-%d of %d reviews (%s). %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/class-cr-all-reviews.php:1215
+#: includes/blocks/class-cr-all-reviews.php:1231
 #, php-format
 msgid "%d-%d of %d review"
 msgid_plural "%d-%d of %d reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks/class-cr-all-reviews.php:1224
+#: includes/blocks/class-cr-all-reviews.php:1240
 #, php-format
 msgid "0 of 0 reviews (%s). %s"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1229
+#: includes/blocks/class-cr-all-reviews.php:1245
 msgid "0 of 0 reviews"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1240
+#: includes/blocks/class-cr-all-reviews.php:1256
 #: includes/reminders/class-cr-local-forms.php:222
 #: templates/cr-ajax-product-reviews.php:151
 msgid "Add photos or video to your review"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1307
+#: includes/blocks/class-cr-all-reviews.php:1323
 msgid "Data validation error"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1308
+#: includes/blocks/class-cr-all-reviews.php:1324
 #: includes/qna/class-cr-admin-menu-qna.php:222
-#: includes/qna/class-cr-qna.php:186
+#: includes/qna/class-cr-qna.php:226
 #: includes/reminders/class-cr-manual.php:633
 #: includes/reviews/class-cr-admin-menu-reviews.php:251
 #: includes/reviews/class-cr-reviews.php:466
 msgid "OK"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1315
+#: includes/blocks/class-cr-all-reviews.php:1331
 #: templates/cr-review-form.php:78
 msgid "Currently, we are not accepting new reviews"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1339
+#: includes/blocks/class-cr-all-reviews.php:1355
 #: templates/cr-review-form.php:61
 msgid "You must be logged in to post a review"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1375
+#: includes/blocks/class-cr-all-reviews.php:1393
 msgid "Only customers who have placed an order may leave a review. Please use the same email address as in your order."
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1376
+#: includes/blocks/class-cr-all-reviews.php:1394
 msgid "Only customers who have purchased this product may leave a review. Please use the same email address as in your order for this product."
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1397
+#: includes/blocks/class-cr-all-reviews.php:1415
 msgid "Your review could not be added"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1398
+#: includes/blocks/class-cr-all-reviews.php:1416
 #: includes/qna/class-cr-admin-menu-qna.php:221
-#: includes/qna/class-cr-qna.php:188
+#: includes/qna/class-cr-qna.php:228
 #: includes/reviews/class-cr-admin-menu-reviews.php:250
 #: templates/qna-tab.php:22
 msgid "Try again"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1399
+#: includes/blocks/class-cr-all-reviews.php:1417
 msgid "Your review has been successfully added"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1400
-#: includes/qna/class-cr-qna.php:189
+#: includes/blocks/class-cr-all-reviews.php:1418
+#: includes/qna/class-cr-qna.php:229
 #: templates/cr-review-form.php:209
 #: templates/qna-list.php:207
 #: templates/qna-tab.php:121
 msgid "Continue"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1427
+#: includes/blocks/class-cr-all-reviews.php:1445
 msgid "Error: no shop page configured in WooCommerce settings (WooCommerce > Settings > Products > Shop page)"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1429
+#: includes/blocks/class-cr-all-reviews.php:1447
 #, php-format
 msgid "Error: no product with ID %d found"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1465
+#: includes/blocks/class-cr-all-reviews.php:1483
 msgid "Error: attachment of media files is disabled in the settings"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1472
+#: includes/blocks/class-cr-all-reviews.php:1490
 msgid "Error: nonce validation failed. Please refresh the page and try again."
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1481
+#: includes/blocks/class-cr-all-reviews.php:1499
 msgid "Currently, we are not accepting new reviews or media files"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1500
+#: includes/blocks/class-cr-all-reviews.php:1518
 msgid "You must be logged in to upload media files"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1510
+#: includes/blocks/class-cr-all-reviews.php:1528
 #: includes/reminders/class-cr-local-forms-ajax.php:141
 #: includes/reminders/class-cr-local-forms.php:163
 #: includes/reviews/class-cr-reviews.php:435
@@ -447,7 +458,7 @@ msgstr ""
 msgid "The file cannot be uploaded because its size exceeds the limit of %d MB"
 msgstr ""
 
-#: includes/blocks/class-cr-all-reviews.php:1519
+#: includes/blocks/class-cr-all-reviews.php:1537
 #: includes/reminders/class-cr-local-forms-ajax.php:150
 #: includes/reminders/class-cr-local-forms.php:164
 #: includes/reviews/class-cr-reviews.php:433
@@ -1629,7 +1640,7 @@ msgstr ""
 
 #: includes/import-export/class-cr-admin-menu-import.php:253
 #: includes/import-export/class-cr-import-qna.php:108
-#: includes/import-export/class-cr-import-reviews.php:115
+#: includes/import-export/class-cr-import-reviews.php:124
 msgid "No file selected"
 msgstr ""
 
@@ -1645,7 +1656,7 @@ msgstr ""
 #: includes/import-export/class-cr-export-reviews.php:70
 #: includes/import-export/class-cr-export-reviews.php:145
 #: includes/import-export/class-cr-import-qna.php:140
-#: includes/import-export/class-cr-import-reviews.php:147
+#: includes/import-export/class-cr-import-reviews.php:156
 #: includes/qna/class-cr-admin-menu-qna.php:219
 #: includes/reminders/class-cr-manual.php:627
 #: includes/reminders/class-cr-reminders-list-table.php:194
@@ -1751,7 +1762,7 @@ msgstr ""
 #: includes/import-export/class-cr-export-reviews.php:60
 #: includes/import-export/class-cr-export-reviews.php:80
 #: includes/import-export/class-cr-import-qna.php:96
-#: includes/import-export/class-cr-import-reviews.php:103
+#: includes/import-export/class-cr-import-reviews.php:112
 #: includes/reviews/class-cr-reviews-media-download.php:31
 #: includes/settings/class-cr-settings-license.php:143
 msgid "Download"
@@ -1816,11 +1827,12 @@ msgstr ""
 
 #: includes/import-export/class-cr-export-qna.php:183
 #: includes/import-export/class-cr-export-reviews.php:177
-#: includes/import-export/class-cr-import-qna.php:180
-#: includes/import-export/class-cr-import-qna.php:353
-#: includes/import-export/class-cr-import-reviews.php:183
-#: includes/import-export/class-cr-import-reviews.php:378
+#: includes/import-export/class-cr-import-qna.php:179
+#: includes/import-export/class-cr-import-qna.php:352
+#: includes/import-export/class-cr-import-reviews.php:191
+#: includes/import-export/class-cr-import-reviews.php:386
 #: includes/misc/class-cr-error-notice.php:148
+#: includes/reviews/class-cr-ajax-reviews.php:56
 #: includes/settings/class-cr-admin-menu-settings.php:732
 #: includes/settings/class-cr-settings-review-reminder.php:962
 msgid "Permission denied"
@@ -1828,10 +1840,10 @@ msgstr ""
 
 #: includes/import-export/class-cr-export-qna.php:194
 #: includes/import-export/class-cr-export-reviews.php:188
-#: includes/import-export/class-cr-import-qna.php:192
-#: includes/import-export/class-cr-import-qna.php:364
-#: includes/import-export/class-cr-import-reviews.php:195
-#: includes/import-export/class-cr-import-reviews.php:389
+#: includes/import-export/class-cr-import-qna.php:191
+#: includes/import-export/class-cr-import-qna.php:363
+#: includes/import-export/class-cr-import-reviews.php:203
+#: includes/import-export/class-cr-import-reviews.php:397
 #: includes/reminders/class-cr-local-forms-ajax.php:128
 #: includes/settings/class-cr-admin-menu-settings.php:526
 #: includes/settings/class-cr-admin-menu-settings.php:586
@@ -1914,7 +1926,7 @@ msgid "Add your questions and answers to the template and save the file (if usin
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:78
-#: includes/import-export/class-cr-import-reviews.php:82
+#: includes/import-export/class-cr-import-reviews.php:91
 msgid "Make sure to enter valid product IDs that exist on your WooCommerce site"
 msgstr ""
 
@@ -1923,158 +1935,158 @@ msgid "Alternatively, you can use page or post IDs if you want to import questio
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:86
-#: includes/import-export/class-cr-import-reviews.php:93
+#: includes/import-export/class-cr-import-reviews.php:102
 msgid "Upload and import"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:88
-#: includes/import-export/class-cr-import-reviews.php:95
+#: includes/import-export/class-cr-import-reviews.php:104
 msgid "Upload the completed template and run the import process"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:94
-#: includes/import-export/class-cr-import-reviews.php:101
+#: includes/import-export/class-cr-import-reviews.php:110
 msgid "Step 1: Download the template"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:101
-#: includes/import-export/class-cr-import-reviews.php:108
+#: includes/import-export/class-cr-import-reviews.php:117
 msgid "Step 2: Fill in the template"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:105
-#: includes/import-export/class-cr-import-reviews.php:112
+#: includes/import-export/class-cr-import-reviews.php:121
 msgid "Step 3: Upload and import"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:115
-#: includes/import-export/class-cr-import-reviews.php:122
+#: includes/import-export/class-cr-import-reviews.php:131
 msgid "Choose File"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:120
-#: includes/import-export/class-cr-import-reviews.php:127
+#: includes/import-export/class-cr-import-reviews.php:136
 #, php-format
 msgid "Maximum size: %s"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:128
-#: includes/import-export/class-cr-import-reviews.php:135
+#: includes/import-export/class-cr-import-reviews.php:144
 #: includes/reviews/class-cr-reviews-media-meta-box.php:159
 msgid "Upload"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:137
-#: includes/import-export/class-cr-import-reviews.php:144
+#: includes/import-export/class-cr-import-reviews.php:153
 msgid "Import is in progress"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:144
-#: includes/import-export/class-cr-import-reviews.php:151
+#: includes/import-export/class-cr-import-reviews.php:160
 msgid "Upload Completed"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:153
-#: includes/import-export/class-cr-import-reviews.php:160
+#: includes/import-export/class-cr-import-reviews.php:169
 msgid "Error details:"
 msgstr ""
 
 #: includes/import-export/class-cr-import-qna.php:156
-#: includes/import-export/class-cr-import-reviews.php:163
+#: includes/import-export/class-cr-import-reviews.php:172
 msgid "New Upload"
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:204
-#: includes/import-export/class-cr-import-reviews.php:207
+#: includes/import-export/class-cr-import-qna.php:203
+#: includes/import-export/class-cr-import-reviews.php:215
 msgid "No file was uploaded"
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:220
-#: includes/import-export/class-cr-import-reviews.php:223
+#: includes/import-export/class-cr-import-qna.php:219
+#: includes/import-export/class-cr-import-reviews.php:231
 msgid "The uploaded file is not a valid CSV file"
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:287
-#: includes/import-export/class-cr-import-reviews.php:290
+#: includes/import-export/class-cr-import-qna.php:286
+#: includes/import-export/class-cr-import-reviews.php:298
 msgid "Cannot read CSV file"
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:318
+#: includes/import-export/class-cr-import-qna.php:317
 msgid "Invalid or missing column headers detected in the CSV file. Refer to the Step 1 template for the correct format."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:337
-#: includes/import-export/class-cr-import-reviews.php:337
+#: includes/import-export/class-cr-import-qna.php:336
+#: includes/import-export/class-cr-import-reviews.php:345
 msgid "The CSV file contains no reviews"
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:439
-#: includes/import-export/class-cr-import-reviews.php:464
+#: includes/import-export/class-cr-import-qna.php:438
+#: includes/import-export/class-cr-import-reviews.php:472
 msgid "Error: could not open the import file"
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:480
+#: includes/import-export/class-cr-import-qna.php:479
 #, php-format
 msgid "Line %1$d >> Error: no data for this Q & A."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:488
-#: includes/import-export/class-cr-import-reviews.php:518
+#: includes/import-export/class-cr-import-qna.php:487
+#: includes/import-export/class-cr-import-reviews.php:564
 #, php-format
 msgid "Line %1$d >> Error: incorrect file format. Only %2$d column(s) found. Please open the input file in a text editor (e.g., in Notepad on Windows) and verify that columns are correctly separated by commas."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:497
-#: includes/import-export/class-cr-import-reviews.php:527
+#: includes/import-export/class-cr-import-qna.php:496
+#: includes/import-export/class-cr-import-reviews.php:573
 #, php-format
 msgid "Line %1$d >> Error: either product_id or product_sku must be provided."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:508
-#: includes/import-export/class-cr-import-reviews.php:538
+#: includes/import-export/class-cr-import-qna.php:507
+#: includes/import-export/class-cr-import-reviews.php:584
 #, php-format
 msgid "Line %1$d >> Error: could not find a product with SKU = %2$s."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:519
+#: includes/import-export/class-cr-import-qna.php:518
 #, php-format
 msgid "Line %1$d >> Error: product_id must be a positive number or '-1' for general Q & A about a shop."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:544
+#: includes/import-export/class-cr-import-qna.php:543
 #, php-format
 msgid "Line %1$d >> Error: products, posts or pages with ID = %2$d and products with SKU = %3$s don't exist on this WordPress site."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:555
+#: includes/import-export/class-cr-import-qna.php:554
 #, php-format
 msgid "Line %1$d >> Error: products, posts or pages with ID = %2$d don't exist on this WordPress site."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:571
-#: includes/import-export/class-cr-import-reviews.php:618
+#: includes/import-export/class-cr-import-qna.php:570
+#: includes/import-export/class-cr-import-reviews.php:664
 #, php-format
 msgid "Line %1$d >> Error: display name cannot be empty."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:585
-#: includes/import-export/class-cr-import-reviews.php:632
+#: includes/import-export/class-cr-import-qna.php:584
+#: includes/import-export/class-cr-import-reviews.php:678
 #, php-format
 msgid "Line %1$d >> Error: email address includes invalid characters."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:590
-#: includes/import-export/class-cr-import-reviews.php:637
+#: includes/import-export/class-cr-import-qna.php:589
+#: includes/import-export/class-cr-import-reviews.php:683
 #, php-format
 msgid "Line %1$d >> Error: %2$s is not a valid email address."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:669
+#: includes/import-export/class-cr-import-qna.php:668
 #, php-format
 msgid "Line %1$d >> Error: Duplicate question or answer."
 msgstr ""
 
-#: includes/import-export/class-cr-import-qna.php:711
+#: includes/import-export/class-cr-import-qna.php:710
 #, php-format
 msgid "Line %1$d >> Error: A matching question with ID %2$d could not be found."
 msgstr ""
@@ -2099,85 +2111,103 @@ msgstr ""
 msgid "Add your reviews and replies to reviews to the template and save the file (if using MS Excel, choose CSV UTF-8 format)"
 msgstr ""
 
+#: includes/import-export/class-cr-import-reviews.php:82
+msgid "In the date column, use YYYY-MM-DD HH:MM:SS (for example, 2025-12-31 14:30:00) in your site time zone"
+msgstr ""
+
 #: includes/import-export/class-cr-import-reviews.php:85
-msgid "Use -1 as a product ID to import general shop reviews that are not related to any particular product"
+msgid "Use YYYY-MM-DD for midnight, or leave the date cell blank to use the import time"
 msgstr ""
 
 #: includes/import-export/class-cr-import-reviews.php:88
+msgid "In a spreadsheet, format the date column as text before entering dates to prevent automatic reformatting"
+msgstr ""
+
+#: includes/import-export/class-cr-import-reviews.php:94
+msgid "Use -1 as a product ID to import general shop reviews that are not related to any particular product"
+msgstr ""
+
+#: includes/import-export/class-cr-import-reviews.php:97
 msgid "Keep the column 'order_id' blank unless you are importing a file created with the export utility of this plugin"
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:321
+#: includes/import-export/class-cr-import-reviews.php:329
 msgid "The CSV file contains invalid or missing column headings, please refer to the template in step 1"
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:510
+#: includes/import-export/class-cr-import-reviews.php:556
 #, php-format
 msgid "Line %1$d >> Error: no data for this review."
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:549
+#: includes/import-export/class-cr-import-reviews.php:595
 #, php-format
 msgid "Line %1$d >> Error: product_id must be a positive number or '-1' for shop reviews."
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:563
+#: includes/import-export/class-cr-import-reviews.php:609
 #, php-format
 msgid "Line %1$d >> Error: product ID %2$d refers to a product variation. Use the parent product ID instead."
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:578
+#: includes/import-export/class-cr-import-reviews.php:624
 #, php-format
 msgid "Line %1$d >> Error: product SKU %2$d refers to a product variation. Use the parent product SKU instead."
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:591
+#: includes/import-export/class-cr-import-reviews.php:637
 #, php-format
 msgid "Line %1$d >> Error: product with ID = %2$d or SKU = %3$s doesn't exist in this WooCommerce store."
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:602
+#: includes/import-export/class-cr-import-reviews.php:648
 #, php-format
 msgid "Line %1$d >> Error: product with ID = %2$d doesn't exist in this WooCommerce store."
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:649
+#: includes/import-export/class-cr-import-reviews.php:695
 #, php-format
 msgid "Line %1$d >> Error: order_id must be a positive number or empty."
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:725
+#. translators: %d: CSV line number.
+#: includes/import-export/class-cr-import-reviews.php:743
+#, php-format
+msgid "Line %d >> Error: Invalid review date. Use YYYY-MM-DD HH:MM:SS (for example, 2025-12-31 14:30:00), YYYY-MM-DD for midnight, or leave it blank to use the import time."
+msgstr ""
+
+#: includes/import-export/class-cr-import-reviews.php:764
 #, php-format
 msgid "Line %1$d >> Error: Duplicate review or reply to review."
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:767
+#: includes/import-export/class-cr-import-reviews.php:806
 #, php-format
 msgid "Line %1$d >> Error: A matching review with ID %2$d could not be found."
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:878
+#: includes/import-export/class-cr-import-reviews.php:917
 #, php-format
 msgid "Line %1$d >> An error occurred while downloading a media file. Error code: %2$s. File name: %3$s"
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:887
+#: includes/import-export/class-cr-import-reviews.php:926
 #, php-format
 msgid "Review of %s by %s"
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:889
+#: includes/import-export/class-cr-import-reviews.php:928
 #: includes/reviews/class-cr-reviews-media-download.php:169
 #, php-format
 msgid "Review ID: %s"
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:893
+#: includes/import-export/class-cr-import-reviews.php:932
 #, php-format
 msgid "Line %1$d >> An error occurred while downloading a media file."
 msgstr ""
 
-#: includes/import-export/class-cr-import-reviews.php:904
+#: includes/import-export/class-cr-import-reviews.php:943
 #, php-format
 msgid "Line %1$d >> A media file could not be imported due to its type."
 msgstr ""
@@ -2590,48 +2620,54 @@ msgstr ""
 msgid "Q & A (%d)"
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:185
+#: includes/qna/class-cr-qna.php:225
+#: includes/qna/class-cr-qna.php:826
+#: includes/qna/class-cr-qna.php:835
 msgid "Data validation error."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:215
+#: includes/qna/class-cr-qna.php:255
 msgid "The answer could not be added because the question is invalid or unavailable."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:227
+#: includes/qna/class-cr-qna.php:267
 msgid "Captcha verification failed. Please try again."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:263
+#: includes/qna/class-cr-qna.php:303
 msgid "An error when adding the answer."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:264
+#: includes/qna/class-cr-qna.php:304
 msgid "The answer was successfully added."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:266
+#: includes/qna/class-cr-qna.php:306
 msgid "An error when adding the question."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:267
+#: includes/qna/class-cr-qna.php:307
 msgid "The question was successfully added."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:290
+#: includes/qna/class-cr-qna.php:330
 msgid "Nonce validation error"
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:294
+#: includes/qna/class-cr-qna.php:334
 msgid "No authorization to ask or answer questions"
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:869
+#: includes/qna/class-cr-qna.php:929
 msgid "A similar answer has already been provided. Please rephrase your answer."
 msgstr ""
 
-#: includes/qna/class-cr-qna.php:871
+#: includes/qna/class-cr-qna.php:931
 msgid "A similar question has already been asked. Please rephrase your question."
+msgstr ""
+
+#: includes/qna/class-cr-qna.php:961
+msgid "The Q & A users parameter must be blank, \"current\", or a comma-separated list of WordPress user IDs."
 msgstr ""
 
 #: includes/qna/class-cr-settings-qna.php:48
@@ -2852,7 +2888,7 @@ msgstr ""
 
 #: includes/reminders/class-cr-local-forms.php:192
 #: includes/reviews/class-cr-custom-questions.php:624
-#: includes/reviews/class-cr-reviews.php:1796
+#: includes/reviews/class-cr-reviews.php:1799
 #: includes/settings/class-cr-settings-forms-rating.php:64
 #: includes/settings/class-cr-settings-forms-rating.php:161
 #: blocks/build/reviews-grid/index.js:12
@@ -4444,19 +4480,19 @@ msgstr ""
 msgid "Zimbabwe"
 msgstr ""
 
-#: includes/reviews/class-cr-ajax-reviews.php:807
+#: includes/reviews/class-cr-ajax-reviews.php:865
 msgid "Search"
 msgstr ""
 
-#: includes/reviews/class-cr-ajax-reviews.php:816
+#: includes/reviews/class-cr-ajax-reviews.php:874
 msgid "Search customer reviews"
 msgstr ""
 
-#: includes/reviews/class-cr-ajax-reviews.php:862
+#: includes/reviews/class-cr-ajax-reviews.php:920
 msgid "Filter to show only reviews with photos or videos"
 msgstr ""
 
-#: includes/reviews/class-cr-ajax-reviews.php:864
+#: includes/reviews/class-cr-ajax-reviews.php:922
 msgid "With media"
 msgstr ""
 
@@ -4503,17 +4539,17 @@ msgstr ""
 msgid "This reply was originally posted on CR portal"
 msgstr ""
 
-#: includes/reviews/class-cr-endpoint.php:586
+#: includes/reviews/class-cr-endpoint.php:583
 #, php-format
 msgid "CR: a discount coupon could not be created. Error: %s"
 msgstr ""
 
-#: includes/reviews/class-cr-endpoint.php:643
+#: includes/reviews/class-cr-endpoint.php:640
 #, php-format
 msgid "CR: the configured discount coupon could not be used because it does not exist or is not a published coupon. Coupon ID: %d."
 msgstr ""
 
-#: includes/reviews/class-cr-endpoint.php:649
+#: includes/reviews/class-cr-endpoint.php:646
 msgid "CR: a discount coupon could not be created or is not a published coupon."
 msgstr ""
 
@@ -4807,14 +4843,6 @@ msgstr ""
 
 #: includes/reviews/class-cr-reviews.php:1490
 msgid "Error: the file(s) is too large"
-msgstr ""
-
-#: includes/reviews/class-cr-reviews.php:1644
-msgid "Highest Rating"
-msgstr ""
-
-#: includes/reviews/class-cr-reviews.php:1647
-msgid "Lowest Rating"
 msgstr ""
 
 #: includes/settings/class-cr-admin-menu-settings.php:139
@@ -6281,83 +6309,88 @@ msgstr ""
 msgid "Reviews with the lowest rating first"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:152
+#: includes/settings/class-cr-settings-review-extensions.php:149
+msgid "Reviews with the most media files first"
+msgstr ""
+
+#: includes/settings/class-cr-settings-review-extensions.php:153
 msgid "Most helpful reviews first"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:155
+#: includes/settings/class-cr-settings-review-extensions.php:156
 msgid "Default Sorting Order"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:158
+#: includes/settings/class-cr-settings-review-extensions.php:159
 msgid "This option is not available when Visual Style is set to 'Theme'. Select 'WooCommerce' or 'CusRev' under Visual Style to configure the default review order."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:159
+#: includes/settings/class-cr-settings-review-extensions.php:160
 msgid "Define how reviews are sorted by default. The option to vote for reviews must be enabled to show the most helpful reviews first."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:174
+#: includes/settings/class-cr-settings-review-extensions.php:175
 msgid "Extensions for Customer Reviews"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:176
+#: includes/settings/class-cr-settings-review-extensions.php:177
 msgid "The plugin is based on the standard WooCommerce reviews functionality. Here, you can configure various extensions for standard WooCommerce reviews."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:180
+#: includes/settings/class-cr-settings-review-extensions.php:181
 msgid "Disable Lightbox"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:181
+#: includes/settings/class-cr-settings-review-extensions.php:182
 msgid "Disable lightboxes for images attached to reviews (not recommended). Use this option only if your theme generates lightboxes for any picture on the website and this leads to two lightboxes shown after clicking on an image attached to a review."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:187
+#: includes/settings/class-cr-settings-review-extensions.php:188
 msgid "Reviews Summary Bar"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:189
+#: includes/settings/class-cr-settings-review-extensions.php:190
 msgid "This option is not available when Visual Style is set to 'Theme'. Select 'WooCommerce' or 'CusRev' under Visual Style to display the Reviews Summary Bar."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:190
+#: includes/settings/class-cr-settings-review-extensions.php:191
 msgid "Enable display of a histogram table with a summary of reviews on a product page."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:197
+#: includes/settings/class-cr-settings-review-extensions.php:198
+#: includes/settings/class-cr-settings-shortcodes.php:78
 msgid "Vote for Reviews"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:198
+#: includes/settings/class-cr-settings-review-extensions.php:199
 msgid "Enable people to upvote or downvote reviews. The plugin allows one vote per review per person. If the person is a guest, the plugin uses cookies and IP addresses to identify this visitor."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:204
+#: includes/settings/class-cr-settings-review-extensions.php:205
 msgid "Review Schema Markup"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:205
+#: includes/settings/class-cr-settings-review-extensions.php:206
 msgid "Add JSON-LD structured data for product reviews on WooCommerce product pages to help search engines better understand and display your review content. Enable this only if your theme, WooCommerce, or SEO plugins are not already generating review schema, to avoid duplicate markup."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:213
+#: includes/settings/class-cr-settings-review-extensions.php:214
 msgid "Remove Plugin's Branding"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:214
+#: includes/settings/class-cr-settings-review-extensions.php:215
 msgid "Hide the \"Powered by CusRev\" credit in the reviews summary bar and the \"Created with CusRev\" attribution below QR codes. If you enjoy the plugin, please consider leaving this option disabled to support us."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:220
+#: includes/settings/class-cr-settings-review-extensions.php:221
 msgid "Verified Owner"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:222
+#: includes/settings/class-cr-settings-review-extensions.php:223
 msgid "Replace the standard ‘verified owner’ label that WooCommerce adds to customer reviews with a custom one. If this field is blank, the standard WooCommerce label will be used."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:228
+#: includes/settings/class-cr-settings-review-extensions.php:229
 #: blocks/build/reviews-grid/index.js:12
 #: blocks/build/reviews-slider/index.js:12
 #: blocks/src/reviews-grid/edit.js:162
@@ -6365,7 +6398,7 @@ msgstr ""
 msgid "Standard"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:229
+#: includes/settings/class-cr-settings-review-extensions.php:230
 #: blocks/build/reviews-grid/index.js:12
 #: blocks/build/reviews-slider/index.js:12
 #: blocks/src/reviews-grid/edit.js:161
@@ -6373,19 +6406,19 @@ msgstr ""
 msgid "Initials"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:232
+#: includes/settings/class-cr-settings-review-extensions.php:233
 msgid "Hidden"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:235
+#: includes/settings/class-cr-settings-review-extensions.php:236
 msgid "Customer Avatars"
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:238
+#: includes/settings/class-cr-settings-review-extensions.php:239
 msgid "This option is not available when Visual Style is set to 'Theme'. Select 'WooCommerce' or 'CusRev' under Visual Style to customize review avatars."
 msgstr ""
 
-#: includes/settings/class-cr-settings-review-extensions.php:239
+#: includes/settings/class-cr-settings-review-extensions.php:240
 msgid "Choose how customer avatars are displayed on WooCommerce single product pages. You can use either the standard WordPress avatars or avatars created based on initial letters of customer names."
 msgstr ""
 
@@ -6934,334 +6967,344 @@ msgstr ""
 msgid "The plugin provides several shortcodes and Gutenberg blocks that you can use to display reviews in various places on your website. You can find the list of available shortcodes and their parameters below."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:79
+#: includes/settings/class-cr-settings-shortcodes.php:80
 msgid "Use this shortcode to display a list of all reviews on any page or post. Here are the default parameters of the shortcode:"
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:82
-#: includes/settings/class-cr-settings-shortcodes.php:122
-#: includes/settings/class-cr-settings-shortcodes.php:165
-#: includes/settings/class-cr-settings-shortcodes.php:208
-#: includes/settings/class-cr-settings-shortcodes.php:218
-#: includes/settings/class-cr-settings-shortcodes.php:228
+#: includes/settings/class-cr-settings-shortcodes.php:83
+#: includes/settings/class-cr-settings-shortcodes.php:123
+#: includes/settings/class-cr-settings-shortcodes.php:166
+#: includes/settings/class-cr-settings-shortcodes.php:209
+#: includes/settings/class-cr-settings-shortcodes.php:219
+#: includes/settings/class-cr-settings-shortcodes.php:231
 msgid "Parameters:"
-msgstr ""
-
-#: includes/settings/class-cr-settings-shortcodes.php:84
-#, php-format
-msgid "%1$s argument defines how reviews are sorted. Possible values are %2$s and %3$s."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:85
 #, php-format
-msgid "%1$s argument accepts %2$s to sort reviews by date, %3$s to sort reviews by upvotes, and %4$s to sort reviews by the number of attached media files."
+msgid "%1$s argument defines how reviews are sorted. Possible values are %2$s and %3$s."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:86
 #, php-format
-msgid "%1$s argument defines how many reviews will be shown at once. This argument is ignored when %2$s argument is greater than %3$s."
+msgid "%1$s argument accepts %2$s to sort reviews by date, %3$s to sort reviews by rating, %4$s to sort reviews by helpfulness (or by date if %5$s is disabled), and %6$s to sort reviews by the number of attached media files."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:87
-#: includes/settings/class-cr-settings-shortcodes.php:146
+#, php-format
+msgid "%1$s argument defines how many reviews will be shown at once. This argument is ignored when %2$s argument is greater than %3$s."
+msgstr ""
+
+#: includes/settings/class-cr-settings-shortcodes.php:88
+#: includes/settings/class-cr-settings-shortcodes.php:147
 #, php-format
 msgid "%1$s argument accepts %2$s or %3$s and specifies if a summary bar should be shown on top of the reviews."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:88
+#: includes/settings/class-cr-settings-shortcodes.php:89
 #, php-format
 msgid "%1$s parameter accepts %2$s or %3$s and specifies if media files uploaded by customers should be shown in an area above the reviews."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:89
+#: includes/settings/class-cr-settings-shortcodes.php:90
 #, php-format
 msgid "%1$s argument accepts %2$s or %3$s and specifies if product names along with product thumbnails should be shown for each review."
-msgstr ""
-
-#: includes/settings/class-cr-settings-shortcodes.php:90
-#: includes/settings/class-cr-settings-shortcodes.php:129
-#: includes/settings/class-cr-settings-shortcodes.php:173
-#, php-format
-msgid "%1$s argument accepts a comma-separated list of <a href=\"%2$s\">product categories IDs</a> to show only reviews corresponding to specified categories of products."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:91
 #: includes/settings/class-cr-settings-shortcodes.php:130
 #: includes/settings/class-cr-settings-shortcodes.php:174
 #, php-format
-msgid "%1$s argument accepts a comma-separated list of <a href=\"%2$s\">product tags</a>. Use this argument to show reviews from products associated with specific tags only."
+msgid "%1$s argument accepts a comma-separated list of <a href=\"%2$s\">product categories IDs</a> to show only reviews corresponding to specified categories of products."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:92
 #: includes/settings/class-cr-settings-shortcodes.php:131
 #: includes/settings/class-cr-settings-shortcodes.php:175
 #, php-format
-msgid "%1$s argument accepts a comma-separated list of <a href=\"%2$s\">review tags</a>. Use this argument to show reviews associated with specific tags only."
+msgid "%1$s argument accepts a comma-separated list of <a href=\"%2$s\">product tags</a>. Use this argument to show reviews from products associated with specific tags only."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:93
 #: includes/settings/class-cr-settings-shortcodes.php:132
 #: includes/settings/class-cr-settings-shortcodes.php:176
 #, php-format
-msgid "%1$s parameter accepts %2$s or a comma-separated list of <a href=\"%3$s\">product IDs</a>. Use this parameter to show reviews of the current product only or reviews corresponding to product IDs from the comma-separated list. If you provide an empty list of product IDs like %4$s, the shortcode will display reviews of all products."
+msgid "%1$s argument accepts a comma-separated list of <a href=\"%2$s\">review tags</a>. Use this argument to show reviews associated with specific tags only."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:94
+#: includes/settings/class-cr-settings-shortcodes.php:133
+#: includes/settings/class-cr-settings-shortcodes.php:177
+#, php-format
+msgid "%1$s parameter accepts %2$s or a comma-separated list of <a href=\"%3$s\">product IDs</a>. Use this parameter to show reviews of the current product only or reviews corresponding to product IDs from the comma-separated list. If you provide an empty list of product IDs like %4$s, the shortcode will display reviews of all products."
+msgstr ""
+
+#: includes/settings/class-cr-settings-shortcodes.php:95
 #, php-format
 msgid "%1$s argument accepts %2$s or %3$s and specifies if product reviews will be shown."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:95
-#: includes/settings/class-cr-settings-shortcodes.php:139
-#: includes/settings/class-cr-settings-shortcodes.php:183
+#: includes/settings/class-cr-settings-shortcodes.php:96
+#: includes/settings/class-cr-settings-shortcodes.php:140
+#: includes/settings/class-cr-settings-shortcodes.php:184
 #, php-format
 msgid "%1$s argument accepts %2$s or %3$s and specifies if general shop reviews will be shown."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:96
-#: includes/settings/class-cr-settings-shortcodes.php:141
-#: includes/settings/class-cr-settings-shortcodes.php:185
+#: includes/settings/class-cr-settings-shortcodes.php:97
+#: includes/settings/class-cr-settings-shortcodes.php:142
+#: includes/settings/class-cr-settings-shortcodes.php:186
 #, php-format
 msgid "%1$s argument accepts %2$s or %3$s and specifies if reviews corresponding to unpublished products will be shown."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:97
+#: includes/settings/class-cr-settings-shortcodes.php:98
 #, php-format
 msgid "%1$s argument accepts %2$s or %3$s and specifies if replies to reviews will be shown."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:98
+#: includes/settings/class-cr-settings-shortcodes.php:99
 #, php-format
 msgid "%1$s argument defines the number of additional reviews to display after a user presses the 'Show more' button. If this argument is %2$s, then 'Show more' button will be hidden and the standard WordPress pagination will be used."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:99
-#: includes/settings/class-cr-settings-shortcodes.php:145
-#: includes/settings/class-cr-settings-shortcodes.php:189
+#: includes/settings/class-cr-settings-shortcodes.php:100
+#: includes/settings/class-cr-settings-shortcodes.php:146
+#: includes/settings/class-cr-settings-shortcodes.php:190
 #, php-format
 msgid "%1$s argument defines the minimum number of characters that a review must have to be displayed. If this argument is %2$s, then all reviews (including rating-only reviews) will be displayed."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:100
-#: includes/settings/class-cr-settings-shortcodes.php:142
-#: includes/settings/class-cr-settings-shortcodes.php:187
+#: includes/settings/class-cr-settings-shortcodes.php:101
+#: includes/settings/class-cr-settings-shortcodes.php:143
+#: includes/settings/class-cr-settings-shortcodes.php:188
 #, php-format
 msgid "%1$s argument accepts %2$s, %3$s or %4$s and defines how avatars of customers will be displayed on reviews."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:101
+#: includes/settings/class-cr-settings-shortcodes.php:102
 #, php-format
 msgid "%1$s parameter accepts %2$s or %3$s. Use it to display reviews written by anyone or only the current WordPress user."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:102
-#: includes/settings/class-cr-settings-shortcodes.php:147
+#: includes/settings/class-cr-settings-shortcodes.php:103
+#: includes/settings/class-cr-settings-shortcodes.php:148
 #, php-format
 msgid "%1$s parameter accepts %2$s, %3$s or a product ID. Use it to display a form to write a new review. If the shortcode is placed on a page of a product and the parameter is set to %2$s, the review form will correspond to that product. If the shortocode is placed on a non-product page and the parameter is set to %2$s, the review form will collect shop reviews. If the parameter is set to a product ID, the review form will correspond to a product with that ID."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:104
+#: includes/settings/class-cr-settings-shortcodes.php:105
 #, php-format
 msgid "%1$s parameter accepts %2$s or %3$s and controls if %4$s structured data should be created for search engines. To comply with schema markup guidelines, this parameter takes effect only when the shortcode displays reviews for a single product, that is, when parameter %5$s is %2$s, parameter %6$s is %3$s, and parameter %7$s is set to either %8$s or a single product ID."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:114
-#: includes/settings/class-cr-settings-shortcodes.php:191
+#: includes/settings/class-cr-settings-shortcodes.php:115
+#: includes/settings/class-cr-settings-shortcodes.php:192
 #, php-format
 msgid "%1$s argument accepts %2$s or %3$s and specifies if custom questions and ratings will be shown for each review when available."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:118
+#: includes/settings/class-cr-settings-shortcodes.php:119
 msgid "Use this shortcode to display a grid of reviews on any page or post. Here are the default parameters of the shortcode:"
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:124
+#: includes/settings/class-cr-settings-shortcodes.php:125
 #, php-format
 msgid "%1$s argument defines the number of product reviews to show. It is recommended to keep it between %2$s and %3$s."
-msgstr ""
-
-#: includes/settings/class-cr-settings-shortcodes.php:125
-#: includes/settings/class-cr-settings-shortcodes.php:169
-#, php-format
-msgid "%1$s argument accepts %2$s or %3$s and defines if pictures and names of products corresponding to the review will be shown below the review."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:126
 #: includes/settings/class-cr-settings-shortcodes.php:170
 #, php-format
-msgid "%1$s argument accepts %2$s or %3$s and defines if product names will include links to product pages."
+msgid "%1$s argument accepts %2$s or %3$s and defines if pictures and names of products corresponding to the review will be shown below the review."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:127
+#: includes/settings/class-cr-settings-shortcodes.php:171
+#, php-format
+msgid "%1$s argument accepts %2$s or %3$s and defines if product names will include links to product pages."
+msgstr ""
+
+#: includes/settings/class-cr-settings-shortcodes.php:128
 #, php-format
 msgid "%1$s argument accepts %2$s to sort reviews by date, %3$s to sort reviews by rating, and %4$s to sort reviews by the number of attached images."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:128
-#: includes/settings/class-cr-settings-shortcodes.php:172
+#: includes/settings/class-cr-settings-shortcodes.php:129
+#: includes/settings/class-cr-settings-shortcodes.php:173
 #, php-format
 msgid "%1$s argument defines how reviews are sorted. Possible values are %2$s, %3$s and %4$s."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:133
+#: includes/settings/class-cr-settings-shortcodes.php:134
 #, php-format
 msgid "%1$s argument is a hex color code of the external border around the grid of reviews."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:134
-#: includes/settings/class-cr-settings-shortcodes.php:178
+#: includes/settings/class-cr-settings-shortcodes.php:135
+#: includes/settings/class-cr-settings-shortcodes.php:179
 #, php-format
 msgid "%1$s argument is a hex color code of the border around review cards."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:135
+#: includes/settings/class-cr-settings-shortcodes.php:136
 #, php-format
 msgid "%1$s argument is a hex color code of the external background of the grid."
-msgstr ""
-
-#: includes/settings/class-cr-settings-shortcodes.php:136
-#: includes/settings/class-cr-settings-shortcodes.php:180
-#, php-format
-msgid "%1$s argument is a hex color code of the background of review cards."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:137
 #: includes/settings/class-cr-settings-shortcodes.php:181
 #, php-format
-msgid "%1$s argument is a hex color code of the background color of product areas on review cards."
+msgid "%1$s argument is a hex color code of the background of review cards."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:138
 #: includes/settings/class-cr-settings-shortcodes.php:182
 #, php-format
+msgid "%1$s argument is a hex color code of the background color of product areas on review cards."
+msgstr ""
+
+#: includes/settings/class-cr-settings-shortcodes.php:139
+#: includes/settings/class-cr-settings-shortcodes.php:183
+#, php-format
 msgid "%1$s argument is a hex color code of rating stars on review cards."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:140
-#: includes/settings/class-cr-settings-shortcodes.php:184
+#: includes/settings/class-cr-settings-shortcodes.php:141
+#: includes/settings/class-cr-settings-shortcodes.php:185
 #, php-format
 msgid "%1$s argument defines the total number of shop reviews to show. It is recommended to keep it between %2$s and %3$s."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:143
+#: includes/settings/class-cr-settings-shortcodes.php:144
 #, php-format
 msgid "%1$s argument defines the number of additional reviews to display after a user presses the 'Show more' button. If this argument is %2$s, then 'Show more' button will be hidden."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:144
-#: includes/settings/class-cr-settings-shortcodes.php:188
+#: includes/settings/class-cr-settings-shortcodes.php:145
+#: includes/settings/class-cr-settings-shortcodes.php:189
 #, php-format
 msgid "%1$s argument limits the number of characters that are displayed by default for each review. A 'Show More' button will be added to display the remaining content for reviews that exceed this limit. If you do not want to limit the number of characters to display, set this argument to %2$s."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:149
-#: includes/settings/class-cr-settings-shortcodes.php:193
+#: includes/settings/class-cr-settings-shortcodes.php:150
+#: includes/settings/class-cr-settings-shortcodes.php:194
 #, php-format
 msgid "%1$s parameter accepts %2$s or %3$s and controls if %4$s structured data should be created for search engines. To comply with schema markup guidelines, this parameter takes effect only when the shortcode displays reviews for a single product, that is, when parameter %5$s is %3$s and parameter %6$s is set to either %7$s or a single product ID."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:159
+#: includes/settings/class-cr-settings-shortcodes.php:160
 #, php-format
 msgid "%1$s shortcode is also available as <strong>Reviews Grid</strong> block in the new WordPress Gutenberg page editor (blocks require WordPress 5.0 or newer)."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:162
+#: includes/settings/class-cr-settings-shortcodes.php:163
 msgid "Use this shortcode to display a slider with reviews on any page or post. Here are the default parameters of the shortcode:"
-msgstr ""
-
-#: includes/settings/class-cr-settings-shortcodes.php:167
-#, php-format
-msgid "%1$s argument defines the number of product reviews to show. It is recommended to keep it between %2$s and %3$s. If you do not want to show product reviews, set it to %4$s and enable shop reviews (see the parameters below)."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:168
 #, php-format
+msgid "%1$s argument defines the number of product reviews to show. It is recommended to keep it between %2$s and %3$s. If you do not want to show product reviews, set it to %4$s and enable shop reviews (see the parameters below)."
+msgstr ""
+
+#: includes/settings/class-cr-settings-shortcodes.php:169
+#, php-format
 msgid "%1$s argument defines the number of slides to show. It is recommended to keep it between %2$s and %3$s."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:171
+#: includes/settings/class-cr-settings-shortcodes.php:172
 #, php-format
 msgid "%1$s argument accepts %2$s to sort reviews by date, %3$s to sort reviews by rating, and %4$s to sort reviews by the number of attached media files."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:177
+#: includes/settings/class-cr-settings-shortcodes.php:178
 #, php-format
 msgid "%1$s argument is a hex color code of the external border around the slider."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:179
+#: includes/settings/class-cr-settings-shortcodes.php:180
 #, php-format
 msgid "%1$s argument is a hex color code of the external background of the slider."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:186
+#: includes/settings/class-cr-settings-shortcodes.php:187
 #, php-format
 msgid "%1$s argument accepts %2$s or %3$s and defines if the slider will slide automatically."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:190
+#: includes/settings/class-cr-settings-shortcodes.php:191
 #, php-format
 msgid "%1$s argument accepts %2$s or %3$s and specifies if dot indicators will be shown."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:203
+#: includes/settings/class-cr-settings-shortcodes.php:204
 #, php-format
 msgid "%1$s shortcode is also available as <strong>Reviews Slider</strong> block in the new WordPress Gutenberg page editor (blocks require WordPress 5.0 or newer)."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:206
+#: includes/settings/class-cr-settings-shortcodes.php:207
 msgid "Use this shortcode to display a widget with rating stars on any single WooCommerce product page. Here are the default parameters of the shortcode:"
-msgstr ""
-
-#: includes/settings/class-cr-settings-shortcodes.php:210
-#, php-format
-msgid "%1$s parameter is a hex color code of rating stars."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:211
 #, php-format
-msgid "%1$s parameter accepts a product ID. Use this parameter to show rating stars of a specific product. If you provide an empty parameter like %2$s and place the shortcode on a WooCommerce product page, it will display a rating of that product."
+msgid "%1$s parameter is a hex color code of rating stars."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:212
 #, php-format
+msgid "%1$s parameter accepts a product ID. Use this parameter to show rating stars of a specific product. If you provide an empty parameter like %2$s and place the shortcode on a WooCommerce product page, it will display a rating of that product."
+msgstr ""
+
+#: includes/settings/class-cr-settings-shortcodes.php:213
+#, php-format
 msgid "%1$s parameter accepts %2$s or %3$s and controls how rating stars are displayed for grouped products. When set to %2$s, the shortcode will show an aggregated rating based on all child products of a grouped product. When set to %3$s, the shortcode will display only the rating of the current product, even if it is a grouped product."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:216
+#: includes/settings/class-cr-settings-shortcodes.php:217
 msgid "Use this shortcode to display a block with Questions and Answers on any page or post. Here are the default parameters of the shortcode:"
-msgstr ""
-
-#: includes/settings/class-cr-settings-shortcodes.php:220
-#, php-format
-msgid "%1$s parameter accepts a comma-separated list of product IDs or %2$s. If product IDs are provided, the block will display Q & A linked to the corresponding products. If the parameter is equal to %3$s, the block will display Q & A for all products in the store."
 msgstr ""
 
 #: includes/settings/class-cr-settings-shortcodes.php:221
 #, php-format
+msgid "%1$s parameter accepts a comma-separated list of product IDs or %2$s. If product IDs are provided, the block will display Q & A linked to the corresponding products. If the parameter is equal to %3$s, the block will display Q & A for all products in the store."
+msgstr ""
+
+#: includes/settings/class-cr-settings-shortcodes.php:222
+#, php-format
 msgid "%1$s parameter accepts a comma-separated list of non-product pages (e.g., regular WordPress pages or posts) or %2$s. If non-product page IDs are provided, the block will display Q & A linked to the corresponding non-product pages. If the parameter is equal to %3$s, the block will display Q & A for all non-product pages in the store."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:226
+#: includes/settings/class-cr-settings-shortcodes.php:223
+#, php-format
+msgid "%1$s parameter sets how many questions are shown initially and loaded each time someone clicks \"Show more\" button. It accepts a whole number from 1 to 1000. Leave it empty to use the default of %2$d questions."
+msgstr ""
+
+#: includes/settings/class-cr-settings-shortcodes.php:224
+#, php-format
+msgid "%1$s parameter accepts a comma-separated list of WordPress user IDs or %2$s. If user IDs are provided, the block will display only questions asked by the corresponding users. If the parameter is equal to %2$s, the block will display only questions asked by the current user. Answers are not filtered by author."
+msgstr ""
+
+#: includes/settings/class-cr-settings-shortcodes.php:229
 msgid "Use this shortcode to display a button linking to an aggregated review form in the customer-facing WooCommerce email notifications \"Processing order\" and \"Completed order\". You can add the shortcode in the “Additional content” field of these email notifications. Below are the default parameters of the shortcode:"
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:230
+#: includes/settings/class-cr-settings-shortcodes.php:233
 #, php-format
 msgid "%1$s parameter accepts a string that will be used as the button text."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:231
+#: includes/settings/class-cr-settings-shortcodes.php:234
 #, php-format
 msgid "%1$s parameter accepts a hex color code that defines the button's background color."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:232
+#: includes/settings/class-cr-settings-shortcodes.php:235
 #, php-format
 msgid "%1$s parameter accepts a hex color code that defines the text color of the button."
 msgstr ""
 
-#: includes/settings/class-cr-settings-shortcodes.php:233
+#: includes/settings/class-cr-settings-shortcodes.php:236
 #, php-format
 msgid "%1$s parameter accepts a value that defines the border radius of the button's corners."
 msgstr ""
@@ -7825,10 +7868,14 @@ msgid "Show more"
 msgstr ""
 
 #: templates/qna-tab.php:165
+msgid "Unable to load questions. Please try again."
+msgstr ""
+
+#: templates/qna-tab.php:166
 msgid "Sorry, no questions were found"
 msgstr ""
 
-#: templates/qna-tab.php:169
+#: templates/qna-tab.php:170
 msgid "There are no questions yet"
 msgstr ""
 

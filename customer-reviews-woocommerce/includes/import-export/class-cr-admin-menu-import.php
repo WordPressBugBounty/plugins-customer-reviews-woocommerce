@@ -68,7 +68,7 @@ class CR_Import_Admin_Menu {
 
 		do_action( 'cr_import_export_display_' . $this->current_tab );
 
-		echo "<div>";
+		echo '</div>';
 
 		return;
 	}

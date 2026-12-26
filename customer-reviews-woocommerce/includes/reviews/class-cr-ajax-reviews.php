@@ -35,6 +35,29 @@ if (! class_exists('CR_Ajax_Reviews')) :
 			}
 		}
 
+		private static function can_read_product_reviews( $product_id ) {
+			$product_id = (int) $product_id;
+			$product = 0 < $product_id ? get_post( $product_id ) : null;
+			if ( ! $product || 'product' !== $product->post_type || post_password_required( $product ) ) {
+				return false;
+			}
+
+			$status = get_post_status_object( get_post_status( $product ) );
+			return $status && ( $status->public || ( $status->private && current_user_can( 'read_post', $product_id ) ) );
+		}
+
+		private static function get_ajax_product_id() {
+			$product_id = filter_var(
+				$_POST['productID'] ?? null,
+				FILTER_VALIDATE_INT,
+				array( 'options' => array( 'min_range' => 1 ) )
+			);
+			if ( ! self::can_read_product_reviews( $product_id ) ) {
+				wp_send_json_error( array( 'message' => __( 'Permission denied', 'customer-reviews-woocommerce' ) ), 403 );
+			}
+			return $product_id;
+		}
+
 		public static function get_reviews( $product_id ) {
 			$post_in = array();
 			if( function_exists( 'pll_current_language' ) && function_exists( 'PLL' )  && apply_filters( 'cr_reviews_polylang_merge', true ) ) {
@@ -81,6 +104,13 @@ if (! class_exists('CR_Ajax_Reviews')) :
 			}
 			if( 1 > count( $post_in ) ) {
 				$post_in[] = $product_id;
+			}
+			$post_in = array_filter( $post_in, array( __CLASS__, 'can_read_product_reviews' ) );
+			if ( ! $post_in ) {
+				return array(
+					'reviews' => array( array(), array() ),
+					'reviews_count' => 0
+				);
 			}
 			// different queries depending on sorting
 			if ( 'helpful' === self::$sort ) {
@@ -129,6 +159,19 @@ if (! class_exists('CR_Ajax_Reviews')) :
 						'comment_date_gmt'
 					),
 					'order' => 'ratinglow' === self::$sort ? 'ASC' : 'DESC'
+				);
+			} elseif ( 'media' === self::$sort ) {
+				$args = array(
+					'post__in' => $post_in,
+					'status' => 'approve',
+					'meta_query' => array(
+						'cr_media_sort' => self::get_media_sort_meta_query()
+					),
+					'orderby' => array(
+						'cr_order_by_media_ne',
+						'comment_date_gmt'
+					),
+					'order' => 'DESC'
 				);
 			} else {
 				// most recent reviews first
@@ -260,20 +303,13 @@ if (! class_exists('CR_Ajax_Reviews')) :
 			$show_more_label = '';
 			$count_row = '';
 			$all = 0;
-			if( isset( $_POST['productID'] ) ) {
+			$product_id = self::get_ajax_product_id();
+			if( $product_id ) {
 				if( apply_filters( 'cr_reviews_check_nonce', false ) ) {
-					check_ajax_referer( 'cr_product_reviews_' . $_POST['productID'], 'security' );
+					check_ajax_referer( 'cr_product_reviews_' . $product_id, 'security' );
 				}
 				if( isset( $_POST['page'] ) ) {
-					if (
-						isset( $_POST['sort'] ) &&
-						(
-							'recent' === $_POST['sort'] ||
-							'helpful' === $_POST['sort'] ||
-							'ratinghigh' === $_POST['sort'] ||
-							'ratinglow' === $_POST['sort']
-						)
-					) {
+					if ( self::is_valid_sort( $_POST['sort'] ?? null ) ) {
 						self::$sort = $_POST['sort'];
 					}
 					if( isset( $_POST['rating'] ) && ( 0 <= $_POST['rating'] && 6 > $_POST['rating'] ) ) {
@@ -292,10 +328,10 @@ if (! class_exists('CR_Ajax_Reviews')) :
 						self::$media = ! empty( $_POST['media'] ) ? 1 : 0;
 					}
 					if( isset( $_POST['rating'] ) && ( 0 <= $_POST['rating'] && 6 > $_POST['rating'] ) ) {
-						$all = self::count_ratings( $_POST['productID'], 0 );
+						$all = self::count_ratings( $product_id, 0 );
 					}
 					$page = intval( $_POST['page'] ) + 1;
-					$get_reviews = self::get_reviews( $_POST['productID'] );
+					$get_reviews = self::get_reviews( $product_id );
 					$initials_setting = get_option( 'ivole_avatars', 'standard' );
 					if( 'initials' === $initials_setting ) {
 						add_filter( 'get_avatar', array( 'CR_Reviews_Grid', 'cr_get_avatar' ), 10, 5 );
@@ -362,6 +398,26 @@ if (! class_exists('CR_Ajax_Reviews')) :
 			);
 		}
 
+		public static function get_media_sort_meta_query() {
+			return array(
+				'relation' => 'OR',
+				'cr_order_by_media_ne' => array(
+					'key' => 'ivole_media_count',
+					'type' => 'NUMERIC',
+					'compare' => 'NOT EXISTS'
+				),
+				'cr_order_by_media_e' => array(
+					'key' => 'ivole_media_count',
+					'type' => 'NUMERIC',
+					'compare' => 'EXISTS'
+				)
+			);
+		}
+
+		private static function is_valid_sort( $sort ) {
+			return in_array( $sort, array( 'recent', 'helpful', 'ratinghigh', 'ratinglow', 'media' ), true );
+		}
+
 		public static function get_sort() {
 			return self::$sort;
 		}
@@ -373,14 +429,10 @@ if (! class_exists('CR_Ajax_Reviews')) :
 			$show_more_label = '';
 			$count_row = '';
 			$all = 0;
-			if( isset( $_POST['productID'] ) ) {
+			$product_id = self::get_ajax_product_id();
+			if( $product_id ) {
 				if( isset( $_POST['sort'] ) ) {
-					if (
-						'recent' === $_POST['sort'] ||
-						'helpful' === $_POST['sort'] ||
-						'ratinghigh' === $_POST['sort'] ||
-						'ratinglow' === $_POST['sort']
-					) {
+					if ( self::is_valid_sort( $_POST['sort'] ) ) {
 						self::$sort = $_POST['sort'];
 						//tags
 						if( isset( $_POST['tags'] ) && is_array( $_POST['tags'] ) && count( $_POST['tags'] ) > 0 ) {
@@ -392,9 +444,9 @@ if (! class_exists('CR_Ajax_Reviews')) :
 						}
 						if( isset( $_POST['rating'] ) && ( 0 <= $_POST['rating'] && 6 > $_POST['rating'] ) ) {
 							self::$rating = $_POST['rating'];
-							$all = self::count_ratings( $_POST['productID'], 0 );
+							$all = self::count_ratings( $product_id, 0 );
 						}
-						$get_reviews = self::get_reviews( $_POST['productID'] );
+						$get_reviews = self::get_reviews( $product_id );
 						$initials_setting = get_option( 'ivole_avatars', 'standard' );
 						if( 'initials' === $initials_setting ) {
 							add_filter( 'get_avatar', array( 'CR_Reviews_Grid', 'cr_get_avatar' ), 10, 5 );
@@ -454,14 +506,15 @@ if (! class_exists('CR_Ajax_Reviews')) :
 			$show_more_label = '';
 			$count_row = '';
 			$all = 0;
-			if( isset( $_POST['productID'] ) ) {
+			$product_id = self::get_ajax_product_id();
+			if( $product_id ) {
 				if( apply_filters( 'cr_reviews_check_nonce', false ) ) {
-					check_ajax_referer( 'cr_product_reviews_filter_' . $_POST['productID'], 'security' );
+					check_ajax_referer( 'cr_product_reviews_filter_' . $product_id, 'security' );
 				}
 				if( isset( $_POST['rating'] ) ) {
 					if( 0 <= $_POST['rating'] && 6 > $_POST['rating'] ) {
 						self::$rating = $_POST['rating'];
-						if( isset( $_POST['sort'] ) && ( 'recent' === $_POST['sort'] || 'helpful' === $_POST['sort'] ) ) {
+						if ( self::is_valid_sort( $_POST['sort'] ?? null ) ) {
 							self::$sort = $_POST['sort'];
 						}
 						//tags
@@ -472,7 +525,7 @@ if (! class_exists('CR_Ajax_Reviews')) :
 						if( isset( $_POST['media'] ) ) {
 							self::$media = ! empty( $_POST['media'] ) ? 1 : 0;
 						}
-						$get_reviews = self::get_reviews( $_POST['productID'] );
+						$get_reviews = self::get_reviews( $product_id );
 						$initials_setting = get_option( 'ivole_avatars', 'standard' );
 						if( 'initials' === $initials_setting ) {
 							add_filter( 'get_avatar', array( 'CR_Reviews_Grid', 'cr_get_avatar' ), 10, 5 );
@@ -500,7 +553,7 @@ if (! class_exists('CR_Ajax_Reviews')) :
 							$last_page = true;
 						}
 						if( 0 < self::$rating ) {
-							$all = self::count_ratings( $_POST['productID'], 0 );
+							$all = self::count_ratings( $product_id, 0 );
 						}
 						$show_more_label = sprintf(
 							__( 'Show more reviews (%d)', 'customer-reviews-woocommerce' ),
@@ -571,8 +624,13 @@ if (! class_exists('CR_Ajax_Reviews')) :
 						}
 					}
 				}
-			} else {
-				$post_in = array( $product_id );
+			}
+			if ( ! $post_in ) {
+				$post_in[] = $product_id;
+			}
+			$post_in = array_filter( $post_in, array( __CLASS__, 'can_read_product_reviews' ) );
+			if ( ! $post_in ) {
+				return 0;
 			}
 			$args = array(
 				'post__in' => $post_in,

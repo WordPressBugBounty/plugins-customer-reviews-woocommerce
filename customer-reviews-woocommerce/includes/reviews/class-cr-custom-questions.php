@@ -564,7 +564,7 @@ if ( ! class_exists( 'CR_Custom_Questions' ) ) :
 								isset( $type_label['type'] ) &&
 								'ovrl' === $type_label['type']
 							) {
-								update_comment_meta( $comment_id, 'rating', intval( $response ) );
+								update_comment_meta( $comment_id, 'rating', CR_Utils::clamp_rating( $response ) );
 							}
 						}
 					}

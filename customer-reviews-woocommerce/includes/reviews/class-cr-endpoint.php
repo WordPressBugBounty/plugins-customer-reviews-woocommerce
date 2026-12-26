@@ -131,6 +131,7 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 					$previous_comments_exist = false;
 					$comment_date = current_time( 'mysql' );
 					$media_count_total = 0;
+					$order_is_paid = $order->has_status( wc_get_is_paid_statuses() );
 
 					// a shop review
 					if ( isset( $body2->order->shop_rating ) && isset( $body2->order->shop_comment ) ) {
@@ -142,9 +143,9 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 								$shop_comment_text = CR_Utils::sanitize_review_content( strval( $body2->order->shop_comment ) );
 							}
 							if ( is_object( $body2->order->shop_rating ) ) {
-								$shop_rating = intval( $body2->order->shop_rating->value );
+								$shop_rating = CR_Utils::clamp_rating( $body2->order->shop_rating->value );
 							} else {
-								$shop_rating = intval( $body2->order->shop_rating );
+								$shop_rating = CR_Utils::clamp_rating( $body2->order->shop_rating );
 							}
 
 							// check that a rating was provided for a shop review
@@ -225,7 +226,10 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 										'comment_post_ID' =>  $shop_page_id,
 										'comment_type' => 'review',
 										'comment_approved' => $comment_approved,
-										'comment_meta' => array( 'rating' => $shop_rating ) );
+										'comment_meta' => array(
+											'rating'   => $shop_rating,
+											'verified' => (int) $order_is_paid,
+										) );
 									$review_id = wp_insert_comment( $commentdata );
 									if( !$review_id ) {
 										//adding a new review may fail, if review fields include characters that are not supported by DB
@@ -299,6 +303,7 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 						$num_items = count( $body2->order->items );
 						for( $i = 0; $i < $num_items; $i++ ) {
 							if( isset( $body2->order->items[$i]->rating ) && isset( $body2->order->items[$i]->id ) ) {
+								$item_rating = CR_Utils::clamp_rating( $body2->order->items[$i]->rating );
 								// check if replies to custom questions were provided
 								$product_custom_questions = new CR_Custom_Questions();
 								$product_custom_questions->parse_product_questions( $body2->order->items[$i] );
@@ -401,7 +406,7 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 										'comment_date' => $comment_date,
 										'comment_date_gmt' => get_gmt_from_date( $comment_date ) );
 									wp_update_comment( $commentdata );
-									update_comment_meta( $review_id, 'rating', intval( $body2->order->items[$i]->rating ) );
+									update_comment_meta( $review_id, 'rating', $item_rating );
 									if ( isset( $body2->order->items[$i]->title ) ) {
 										update_comment_meta( $review_id, 'cr_rev_title', sanitize_text_field( $body2->order->items[$i]->title ) );
 									} else {
@@ -447,7 +452,10 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 										'comment_post_ID' =>  $order_item_product_id,
 										'comment_type' => 'review',
 										'comment_approved' => $comment_approved,
-										'comment_meta' => array( 'rating' => intval( $body2->order->items[$i]->rating ) ) );
+										'comment_meta' => array(
+											'rating'   => $item_rating,
+											'verified' => (int) $order_is_paid,
+										) );
 									if ( isset( $body2->order->items[$i]->title ) ) {
 										$commentdata['comment_meta']['cr_rev_title'] = sanitize_text_field( $body2->order->items[$i]->title );
 									}
@@ -512,7 +520,7 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 										if ( $local ) {
 											$local_reviews_notif[] = array(
 												'item' => $commentdata['comment_post_ID'],
-												'rating' => intval( $body2->order->items[$i]->rating ),
+												'rating' => $item_rating,
 												'comment' => $commentdata['comment_content']
 											);
 										}
@@ -556,18 +564,7 @@ if ( ! class_exists( 'CR_Endpoint' ) ) :
 							$q_config['language'] = $lang;
 						}
 
-						$roles_are_ok = true;
-						if( 'roles' === $coupon['cr_coupon_enable_for_role'] && $customer_user ) {
-							$roles = $customer_user->roles;
-							$enabled_roles = is_array( $coupon['cr_coupon_enabled_roles'] ) ? $coupon['cr_coupon_enabled_roles'] : array();
-							$intersection = array_intersect( $enabled_roles, $roles );
-							if( count( $intersection ) < 1 ) {
-								//the customer does not have roles for which discount coupons are enabled
-								$roles_are_ok = false;
-							}
-						}
-
-						if( $roles_are_ok ) {
+						if ( CR_Discount_Tiers::customer_has_coupon_role( $coupon, $order->get_user() ) ) {
 							$ec = new CR_Email_Coupon( $order_id );
 							$coupon_type = $coupon['cr_coupon_type'];
 							if( $coupon_type === 'static' ) {

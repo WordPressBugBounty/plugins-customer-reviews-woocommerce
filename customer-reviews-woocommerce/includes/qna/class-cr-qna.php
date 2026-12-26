@@ -8,12 +8,12 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 
 	class CR_Qna {
 
-		private $per_page = 5;
+		public const DEFAULT_PER_PAGE = 5;
+
 		private $search = '';
 		private $duplicate_answer;
 
 		public function __construct() {
-			$this->per_page = apply_filters( 'cr_qna_per_page', $this->per_page );
 			if( 'yes' === get_option( 'ivole_questions_answers', 'no' ) ) {
 				add_action( 'wp_enqueue_scripts', array( $this, 'recaptcha_script' ) );
 				add_filter( 'woocommerce_product_tabs', array( $this, 'create_qna_tab' ) );
@@ -53,7 +53,21 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 		}
 
 		public function display_qna_tab( $attributes = null ) {
+			$per_page = self::DEFAULT_PER_PAGE;
+			if ( isset( $attributes['show_more'] ) && '' !== $attributes['show_more'] ) {
+				$per_page = $this->validate_per_page( $attributes['show_more'] );
+				if ( false === $per_page ) {
+					$per_page = self::DEFAULT_PER_PAGE;
+				}
+			}
+			if ( isset( $attributes['show_more'] ) ) {
+				$attributes['show_more'] = $per_page;
+			}
 			$args = $this->get_args( $attributes );
+			if ( is_wp_error( $args ) ) {
+				wc_print_notice( $args->get_error_message(), 'error' );
+				return;
+			}
 			if( $args ) {
 				$cr_post_id = get_the_ID();
 				$cr_product = wc_get_product( $cr_post_id );
@@ -67,7 +81,7 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 					$cr_item_name = $cr_product->get_name();
 					$cr_item_pic = wp_get_attachment_image_url( $cr_product->get_image_id(), 'thumbnail', false );
 				}
-				$qna = $this->get_qna( $args, 0 );
+				$qna = $this->get_qna( $args, 0, $this->get_per_page( $per_page ) );
 				$total_qna = $this->get_qna_count( $args );
 				$cr_qna_settings = CR_Qna_Settings::get_qna_settings();
 				if ( $cr_qna_settings && is_array( $cr_qna_settings ) ) {
@@ -100,34 +114,67 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 			}
 		}
 
-		public function get_qna( $args, $page ) {
-			$return_qna = array();
+		private function validate_per_page( $per_page ) {
+			return filter_var(
+				$per_page,
+				FILTER_VALIDATE_INT,
+				array( 'options' => array( 'min_range' => 1, 'max_range' => 1000 ) )
+			);
+		}
 
-			//highlight search results and sanitize
+		private function get_per_page( $per_page = self::DEFAULT_PER_PAGE ) {
+			return apply_filters( 'cr_qna_per_page', $per_page );
+		}
+
+		public function get_qna( $args, $page, $per_page = null ) {
+			$per_page = $per_page ?? $this->get_per_page();
+
 			if( 0 < strlen( $this->search ) ) {
-				$qna = get_comments( $args );
-				$qna = array_map( function( $item ) {
-					$item->comment_content = $this->highlight_search_text( $item->comment_content );
-					return $item;
-				}, $qna);
-			} else {
-				$args['number'] = $this->per_page;
-				$args['offset'] = $page * $this->per_page;
-				$args['parent'] = 0;
-				$qna = get_comments( $args );
-				$qna = array_map( function( $item ) {
-					$item->comment_content = sanitize_textarea_field( $item->comment_content );
-					$item->comment_content = esc_html( $item->comment_content );
-					return $item;
-				}, $qna);
+				return $this->get_search_qna( $args, $page, $per_page );
 			}
-			// fetch answers
-			foreach ( $qna as $q ) {
 
-				if( $q->comment_parent != 0 ) {
-					$q = get_comment( $q->comment_parent );
+			$args['number'] = $per_page;
+			$args['offset'] = $page * $per_page;
+			$args['parent'] = 0;
+			return $this->format_qna( get_comments( $args ) );
+		}
+
+		private function get_search_qna( $args, $page, $per_page, &$total_qna = null ) {
+			// An answer can match the search even if its author did not ask the question.
+			$authors = array_fill_keys( $args['author__in'] ?? array(), true );
+			unset( $args['author__in'] );
+			$questions = array();
+
+			foreach ( get_comments( $args ) as $question ) {
+				if ( 0 !== (int) $question->comment_parent ) {
+					$parent = get_comment( $question->comment_parent );
+					if (
+						! $parent ||
+						'1' !== (string) $parent->comment_approved ||
+						0 !== (int) $parent->comment_parent ||
+						'cr_qna' !== $parent->comment_type ||
+						(int) $question->comment_post_ID !== (int) $parent->comment_post_ID
+					) {
+						continue;
+					}
+					$question = $parent;
 				}
+				if ( ! $authors || isset( $authors[$question->user_id] ) ) {
+					$questions[$question->comment_ID] = $question;
+				}
+			}
+			$total_qna = count( $questions );
+			return array_values( $this->format_qna( array_slice( $questions, $page * $per_page, $per_page ) ) );
+		}
 
+		private function format_qna( $qna ) {
+			$return_qna = array();
+			$is_search = 0 < strlen( $this->search );
+
+			foreach ( $qna as $q ) {
+				$question_content = $is_search
+					? $this->highlight_search_text( $q->comment_content )
+					: esc_html( sanitize_textarea_field( $q->comment_content ) );
 				$ans = $q->get_children( array(
 					'type' => 'cr_qna',
 					'format' => 'tree',
@@ -148,33 +195,26 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 						}
 					}
 
-					$answer_content = wpautop( wp_kses( $a->comment_content, wp_kses_allowed_html( 'post' ) ) );
-
-					//highlight
-					if( 0 < strlen( $this->search ) ) {
-						$answer_content = $this->highlight_search_text( $a->comment_content );
-					}
-
+					$answer_content = $is_search
+						? $this->highlight_search_text( $a->comment_content )
+						: wpautop( wp_kses( $a->comment_content, wp_kses_allowed_html( 'post' ) ) );
 					$return_ans[] = array(
 						'id' => $a->comment_ID,
 						'answer' => $answer_content,
-						'author' => sanitize_text_field( $a->comment_author ),
+						'author' => sanitize_text_field( get_comment_author( $a ) ),
 						'date' => $a->comment_date,
 						'author_type' => $author_type
 					);
 				}
 				$return_qna[$q->comment_ID] = array(
 					'id' => $q->comment_ID,
-					'question' => $q->comment_content, // sanitized above
-					'author' => sanitize_text_field( $q->comment_author ),
+					'question' => $question_content,
+					'author' => sanitize_text_field( get_comment_author( $q ) ),
 					'date' => $q->comment_date,
 					'answers' => $return_ans,
 					'votes' => $this->get_q_votes( $q->comment_ID ),
 					'post' => $q->comment_post_ID
 				);
-			}
-			if( 0 < strlen( $this->search ) ) {
-				$return_qna = array_slice( $return_qna, $page * $this->per_page, $this->per_page );
 			}
 			return $return_qna;
 		}
@@ -778,8 +818,28 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 						$permalink = $_POST['permalink'];
 					}
 					$page = intval( $_POST['page'] ) + 1;
-					$args = $this->get_args();
-					$qna = $this->get_qna( $args, $page );
+					$attributes = $_POST['cr_attributes'] ?? null;
+					$per_page = self::DEFAULT_PER_PAGE;
+					if ( isset( $attributes['show_more'] ) && '' !== $attributes['show_more'] ) {
+						$per_page = $this->validate_per_page( $attributes['show_more'] );
+						if ( false === $per_page ) {
+							wp_send_json_error( __( 'Data validation error.', 'customer-reviews-woocommerce' ), 400 );
+						}
+					}
+					$per_page = $this->get_per_page( $per_page );
+					$args = $this->get_args( $attributes );
+					if ( is_wp_error( $args ) ) {
+						wp_send_json_error( $args->get_error_message(), 400 );
+					}
+					if ( ! $args ) {
+						wp_send_json_error( __( 'Data validation error.', 'customer-reviews-woocommerce' ), 400 );
+					}
+					if ( 0 < strlen( $this->search ) ) {
+						$qna = $this->get_search_qna( $args, $page, $per_page, $total_qna );
+					} else {
+						$qna = $this->get_qna( $args, $page, $per_page );
+						$total_qna = $this->get_qna_count( $args );
+					}
 					$qna_count = count( $qna );
 					if( 0 < $qna_count ) {
 						$html = CR_Qna::display_qna_list(
@@ -787,7 +847,7 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 							array( 'post_id' => $_POST['productID'], 'permalink' => $permalink )
 						);
 					}
-					if( $this->get_qna_count( $args ) <= $this->per_page * $page + $qna_count ) {
+					if( $total_qna <= $per_page * $page + $qna_count ) {
 						$last_page = true;
 					}
 				}
@@ -883,10 +943,26 @@ if ( ! class_exists( 'CR_Qna' ) ) :
 			// search (restricted to public fields to prevent disclosure of emails and IP addresses)
 			$args = CR_Utils::add_comment_search( $args, $this->search );
 
-			if( !$attributes && isset( $_POST['cr_attributes'] ) ) {
-				$attributes = $_POST['cr_attributes'];
-			}
-			if( $attributes ) {
+			if ( is_array( $attributes ) ) {
+				if ( array_key_exists( 'users', $attributes ) ) {
+					$users = is_string( $attributes['users'] ) ? trim( $attributes['users'] ) : null;
+					if ( 'current' === $users ) {
+						$user_id = get_current_user_id();
+						if ( $user_id ) {
+							$args['author__in'] = array( $user_id );
+						}
+					} elseif ( '' !== $users ) {
+						$author_ids = filter_var(
+							null === $users ? null : explode( ',', $users ),
+							FILTER_VALIDATE_INT,
+							array( 'flags' => FILTER_REQUIRE_ARRAY, 'options' => array( 'min_range' => 1 ) )
+						);
+						if ( false === $author_ids || in_array( false, $author_ids, true ) ) {
+							return new WP_Error( 'cr_qna_invalid_users', __( 'The Q & A users parameter must be blank, "current", or a comma-separated list of WordPress user IDs.', 'customer-reviews-woocommerce' ) );
+						}
+						$args['author__in'] = array_values( array_unique( $author_ids ) );
+					}
+				}
 				if( isset( $attributes['products'] ) ) {
 					if( 'all' === $attributes['products'] ) {
 						$args['post_type'][] = 'product';

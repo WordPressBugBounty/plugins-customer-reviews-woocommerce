@@ -10,6 +10,7 @@ if (! class_exists('CR_All_Reviews')) :
 	{
 		private $shortcode_atts;
 		private $shop_page_id;
+		private $reviews_voting = false;
 		private $search = '';
 		private $tags = array();
 		private $media = 0;
@@ -21,6 +22,7 @@ if (! class_exists('CR_All_Reviews')) :
 		public function __construct() {
 			$this->register_shortcode();
 			$this->shop_page_id = wc_get_page_id( 'shop' );
+			$this->reviews_voting = 'yes' === get_option( 'ivole_reviews_voting', 'no' );
 			add_action( 'wp_enqueue_scripts', array( $this, 'cr_style_1' ) );
 			add_action( 'wp_ajax_cr_show_more_all_reviews', array( $this, 'show_more_reviews' ) );
 			add_action( 'wp_ajax_nopriv_cr_show_more_all_reviews', array( $this, 'show_more_reviews' ) );
@@ -118,7 +120,7 @@ if (! class_exists('CR_All_Reviews')) :
 			$this->shortcode_atts['inactive_products'] = $this->shortcode_atts['inactive_products'] === 'true' ? true : false;
 			$this->shortcode_atts['show_replies'] = $this->shortcode_atts['show_replies'] === 'true' ? true : false;
 			$this->shortcode_atts['sort'] = strtolower( $this->shortcode_atts['sort'] );
-			$this->shortcode_atts['sort_by'] = strtolower( $this->shortcode_atts['sort_by'] );
+			$this->shortcode_atts['sort_by'] = $this->normalize_sort_by( strtolower( $this->shortcode_atts['sort_by'] ) );
 			$this->shortcode_atts['show_more'] = absint( $this->shortcode_atts['show_more'] );
 			if( !empty( $this->shortcode_atts['show_more'] ) ) {
 				$this->shortcode_atts['per_page'] = $this->shortcode_atts['show_more'];
@@ -151,6 +153,14 @@ if (! class_exists('CR_All_Reviews')) :
 			}
 			$this->shortcode_atts['schema_markup'] = $this->shortcode_atts['schema_markup'] === 'true' ? true : false;
 			$this->shortcode_atts['custom_ratings'] = $this->shortcode_atts['custom_ratings'] !== 'false';
+		}
+
+		private function normalize_sort_by( $sort_by ) {
+			if ( 'rating' === $sort_by || 'media' === $sort_by || ( $this->reviews_voting && 'helpful' === $sort_by ) ) {
+				return $sort_by;
+			}
+
+			return 'date';
 		}
 
 		public function render_all_reviews_shortcode( $attributes ) {
@@ -233,19 +243,7 @@ if (! class_exists('CR_All_Reviews')) :
 					);
 				} elseif ( 'media' === $this->shortcode_atts['sort_by'] ) {
 					$args['meta_query'] = array(
-						'cr_media_sort' => array(
-							'relation' => 'OR',
-							'cr_order_by_media_ne' => array(
-								'key' => 'ivole_media_count',
-								'type' => 'NUMERIC',
-								'compare' => 'NOT EXISTS'
-							),
-							'cr_order_by_media_e' => array(
-								'key' => 'ivole_media_count',
-								'type' => 'NUMERIC',
-								'compare' => 'EXISTS'
-							)
-						)
+						'cr_media_sort' => CR_Ajax_Reviews::get_media_sort_meta_query()
 					);
 
 					$args['orderby'] = array(
@@ -315,6 +313,14 @@ if (! class_exists('CR_All_Reviews')) :
 						'key' => 'rating',
 						'compare' => 'EXISTS',
 						'type' => 'numeric'
+					);
+				}
+
+				if ( 'rating' === $this->shortcode_atts['sort_by'] ) {
+					$rating_clause = $is_filtered_by_rating ? 'cr_rating_filter' : 'cr_rating_exists';
+					$args['orderby'] = array(
+						$rating_clause => $this->shortcode_atts['sort'],
+						'comment_date_gmt' => $this->shortcode_atts['sort']
 					);
 				}
 
@@ -588,12 +594,12 @@ if (! class_exists('CR_All_Reviews')) :
 
 			// sort
 			if ( isset( $_POST['sort'] ) ) {
-				if( 'helpful' === $_POST['sort'] ) {
-					$this->shortcode_atts['sort_by'] = 'helpful';
-				} elseif ( 'media' === $_POST['sort'] ) {
-					$this->shortcode_atts['sort_by'] = 'media';
+				$sort = $_POST['sort'];
+				if ( 'ratinghigh' === $sort || 'ratinglow' === $sort ) {
+					$this->shortcode_atts['sort_by'] = 'rating';
+					$this->shortcode_atts['sort'] = 'ratinglow' === $sort ? 'asc' : 'desc';
 				} else {
-					$this->shortcode_atts['sort_by'] = 'date';
+					$this->shortcode_atts['sort_by'] = $this->normalize_sort_by( $sort );
 				}
 			}
 
@@ -1150,21 +1156,31 @@ if (! class_exists('CR_All_Reviews')) :
 
 		public function show_count_row( $count, $page, $per_page, $pagination, $rating, $all ) {
 			$count_wording = self::get_count_wording( $count, $page, $per_page, $pagination, $rating, $all );
-			$sort_helpful = 'helpful' === $this->shortcode_atts['sort_by'] ? true : false;
-			$sort_media = 'media' === $this->shortcode_atts['sort_by'];
+			$selected_sort = $this->shortcode_atts['sort_by'];
+			if ( 'rating' === $selected_sort ) {
+				$selected_sort = 'asc' === $this->shortcode_atts['sort'] ? 'ratinglow' : 'ratinghigh';
+			}
 
 			$output = '<div class="cr-count-row">';
 			$output .=  '<div class="cr-count-row-count">' . $count_wording . '</div>';
 			$output .=  '<div class="cr-ajax-reviews-sort-div">';
 			$output .=   '<select name="cr_ajax_reviews_sort" class="cr-ajax-reviews-sort" data-nonce="' . wp_create_nonce( 'cr_product_reviews_sort' ) . '" aria-label="' . esc_attr__( 'Sort reviews', 'customer-reviews-woocommerce' ) . '">';
-			$output .=    '<option value="recent"' . ( $sort_helpful || $sort_media ? '' : ' selected="selected"' ) . '>';
+			$output .=    '<option value="recent"' . selected( $selected_sort, 'date', false ) . '>';
 			$output .=     esc_html__( 'Most Recent', 'customer-reviews-woocommerce' );
 			$output .=    '</option>';
-			$output .=    '<option value="helpful"' . ( $sort_helpful ? ' selected="selected"' : '' ) . '>';
-			$output .=     esc_html__( 'Most Helpful', 'customer-reviews-woocommerce' );
-			$output .=    '</option>';
-			$output .=    '<option value="media"' . ( $sort_media ? ' selected="selected"' : '' ) . '>';
+			if ( $this->reviews_voting ) {
+				$output .=    '<option value="helpful"' . selected( $selected_sort, 'helpful', false ) . '>';
+				$output .=     esc_html__( 'Most Helpful', 'customer-reviews-woocommerce' );
+				$output .=    '</option>';
+			}
+			$output .=    '<option value="media"' . selected( $selected_sort, 'media', false ) . '>';
 			$output .=     esc_html__( 'Most Media', 'customer-reviews-woocommerce' );
+			$output .=    '</option>';
+			$output .=    '<option value="ratinghigh"' . selected( $selected_sort, 'ratinghigh', false ) . '>';
+			$output .=     esc_html__( 'Highest Rating', 'customer-reviews-woocommerce' );
+			$output .=    '</option>';
+			$output .=    '<option value="ratinglow"' . selected( $selected_sort, 'ratinglow', false ) . '>';
+			$output .=     esc_html__( 'Lowest Rating', 'customer-reviews-woocommerce' );
 			$output .=    '</option>';
 			$output .=   '</select>';
 			$output .=  '</div>';
@@ -1355,7 +1371,9 @@ if (! class_exists('CR_All_Reviews')) :
 							$email = sanitize_email( trim( $_POST['email'] ) );
 							//
 							if (
-								$rating &&
+								is_numeric( $_POST['rating'] ) &&
+								1 <= $rating &&
+								5 >= $rating &&
 								$review &&
 								$name &&
 								is_email( $email )
@@ -1384,7 +1402,7 @@ if (! class_exists('CR_All_Reviews')) :
 										'comment_post_ID' => $page_id,
 										'user_id' => get_current_user_id(),
 										'comment_meta' => array(
-											'rating' => intval( $rating )
+											'rating' => $rating
 										)
 									);
 									// compatibility with 'WP Comment Policy Checkbox' plugin that calls wp_die

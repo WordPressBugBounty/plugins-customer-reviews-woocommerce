@@ -162,6 +162,7 @@ if( $attributes ) {
 				<?php echo __( 'Show more', 'customer-reviews-woocommerce' ); ?>
 			</button>
 			<span id="cr-show-more-q-spinner" style="display:none;"></span>
+			<p class="cr-qna-load-error" role="alert" style="display:none"><?php esc_html_e( 'Unable to load questions. Please try again.', 'customer-reviews-woocommerce' ); ?></p>
 			<p class="cr-search-no-qna" style="display:none"><?php esc_html_e( 'Sorry, no questions were found', 'customer-reviews-woocommerce' );?></p>
 		<?php
 		else:

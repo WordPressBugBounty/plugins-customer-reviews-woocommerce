@@ -24,7 +24,7 @@ if ( ! class_exists( 'CR_StructuredData' ) ) :
 				for( $i = 0; $i < $pics_n; $i ++) {
 					$markup['associatedMedia'][]  = array(
 						'@type' => 'ImageObject',
-						'name' => sprintf( __( 'Image #%1$d from ', 'customer-reviews-woocommerce' ), $i + 1 ) . $comment->comment_author,
+						'name' => sprintf( __( 'Image #%1$d from ', 'customer-reviews-woocommerce' ), $i + 1 ) . get_comment_author( $comment ),
 						'contentUrl' => $pics[$i]['url']
 					);
 				}

@@ -808,7 +808,10 @@
 			}, "json");
 		});
 
-		jQuery(".cr-help-tip").tipTip( {
+		jQuery( ".cr-help-tip[data-tip]" ).attr( "data-tip", function( index, text ) {
+			// TipTip inserts the decoded attribute value as HTML.
+			return jQuery( "<span>" ).text( text ).html();
+		} ).tipTip( {
 			attribute: "data-tip",
 			fadeIn: 50,
 			fadeOut: 50,

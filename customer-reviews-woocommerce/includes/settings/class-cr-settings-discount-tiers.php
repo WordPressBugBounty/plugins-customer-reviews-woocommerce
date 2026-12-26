@@ -676,6 +676,17 @@ if ( ! class_exists( 'CR_Discount_Tiers' ) ):
 			return $coupon;
 		}
 
+		public static function customer_has_coupon_role( $coupon, $customer_user ) {
+			if ( 'roles' !== $coupon['cr_coupon_enable_for_role'] ) {
+				return true;
+			}
+
+			$enabled_roles = $coupon['cr_coupon_enabled_roles'];
+			return $customer_user instanceof WP_User &&
+				is_array( $enabled_roles ) &&
+				! empty( array_intersect( $enabled_roles, $customer_user->roles ) );
+		}
+
 	}
 
 endif;

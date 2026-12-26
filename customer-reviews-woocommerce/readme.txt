@@ -4,7 +4,7 @@ Tags: woocommerce, review plugin, review reminder, customer reviews, review for 
 Requires at least: 4.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.133.0
+Stable tag: 5.134.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl.html
 
@@ -246,6 +246,18 @@ QR Code is a registered trademark of DENSO WAVE INCORPORATED.
 
 == Changelog ==
 
+= 5.134.0 =
+* Improvement: sort product reviews by the number of attached photos and videos when using the CusRev visual style
+* Improvement: clarify review CSV date formats, report invalid dates, and honor the site time zone when importing
+* Improvement: use get_comment_author() consistently for review and Q&A author names
+* Improvement: add `show_more` and `users` parameters to the [cusrev_qna] shortcode
+* Bug fix: verify aggregated form reviews against the associated order status
+* Bug fix: keep review ratings within the 1-5 star range across submission and import paths
+* Security: restrict role-specific review discount coupons to eligible user accounts
+* Security: enforce product access permissions when loading, sorting, or filtering product reviews
+* Security: exclude pending questions from public Q&A search results
+* Security: render admin Reviews and Q&A tooltips as plain text
+* Props: Priyanshu Kumar Thakur for helping identify the security issues
 = 5.133.0 =
 * Improvement: display expired license notifications on the Reviews page in WordPress admin
 * Improvement: new variable to include the original question in Q & A reply notification emails

@@ -75,6 +75,7 @@ if ( ! class_exists( 'CR_Shortcodes_Settings' ) ):
 		}
 
 		public function show_shortcodes( $value ) {
+			$vote_for_reviews_link = '<a href="' . esc_url( admin_url( 'admin.php?page=cr-reviews-settings&tab=review_extensions#ivole_reviews_voting' ) ) . '">' . esc_html__( 'Vote for Reviews', 'customer-reviews-woocommerce' ) . '</a>';
 			$shortcodes_desc = '<p class="cr-admin-shortcodes-large"><code>[cusrev_all_reviews]</code></p>' .
 			'<p>' .__( 'Use this shortcode to display a list of all reviews on any page or post. Here are the default parameters of the shortcode:', 'customer-reviews-woocommerce' ) . '</p>' .
 			'<p class="cr-admin-shortcodes"><code>[cusrev_all_reviews sort="DESC" sort_by="date" per_page="10" show_summary_bar="true" show_media="true" ' .
@@ -82,7 +83,7 @@ if ( ! class_exists( 'CR_Shortcodes_Settings' ) ):
 			'<p class="cr-admin-shortcodes"><b>' . __( 'Parameters:', 'customer-reviews-woocommerce' ) . '</b></p>' .
 			'<ul>' .
 			'<li>' . sprintf( __( '%1$s argument defines how reviews are sorted. Possible values are %2$s and %3$s.', 'customer-reviews-woocommerce' ), '<code>sort</code>', '<code>"ASC"</code>', '<code>"DESC"</code>' ) . '</li>' .
-			'<li>' . sprintf( __( '%1$s argument accepts %2$s to sort reviews by date, %3$s to sort reviews by upvotes, and %4$s to sort reviews by the number of attached media files.', 'customer-reviews-woocommerce' ), '<code>sort_by</code>', '<code>"date"</code>', '<code>"helpful"</code>', '<code>"media"</code>' ) . '</li>' .
+			'<li>' . sprintf( __( '%1$s argument accepts %2$s to sort reviews by date, %3$s to sort reviews by rating, %4$s to sort reviews by helpfulness (or by date if %5$s is disabled), and %6$s to sort reviews by the number of attached media files.', 'customer-reviews-woocommerce' ), '<code>sort_by</code>', '<code>"date"</code>', '<code>"rating"</code>', '<code>"helpful"</code>', $vote_for_reviews_link, '<code>"media"</code>' ) . '</li>' .
 			'<li>' . sprintf( __( '%1$s argument defines how many reviews will be shown at once. This argument is ignored when %2$s argument is greater than %3$s.', 'customer-reviews-woocommerce' ), '<code>per_page</code>', '<code>show_more</code>', '<code>0</code>' ) . '</li>' .
 			'<li>' . sprintf( __( '%1$s argument accepts %2$s or %3$s and specifies if a summary bar should be shown on top of the reviews.', 'customer-reviews-woocommerce' ), '<code>show_summary_bar</code>', '<code>"true"</code>', '<code>"false"</code>' ) . '</li>' .
 			'<li>' . sprintf( __( '%1$s parameter accepts %2$s or %3$s and specifies if media files uploaded by customers should be shown in an area above the reviews.', 'customer-reviews-woocommerce' ), '<code>show_media</code>', '<code>"true"</code>', '<code>"false"</code>' ) . '</li>' .
@@ -214,11 +215,13 @@ if ( ! class_exists( 'CR_Shortcodes_Settings' ) ):
 
 			'<p class="cr-admin-shortcodes-large"><code>[cusrev_qna]</code></p>' .
 			'<p>' . __( 'Use this shortcode to display a block with Questions and Answers on any page or post. Here are the default parameters of the shortcode:', 'customer-reviews-woocommerce' ) . '</p>' .
-			'<p class="cr-admin-shortcodes"><code>[cusrev_qna products="" shop=""]</code></p>' .
+			'<p class="cr-admin-shortcodes"><code>[cusrev_qna products="" shop="" show_more="' . CR_Qna::DEFAULT_PER_PAGE . '" users=""]</code></p>' .
 			'<p class="cr-admin-shortcodes"><b>' . __( 'Parameters:', 'customer-reviews-woocommerce' ) . '</b></p>' .
 			'<ul>' .
 			'<li>' . sprintf( __( '%1$s parameter accepts a comma-separated list of product IDs or %2$s. If product IDs are provided, the block will display Q & A linked to the corresponding products. If the parameter is equal to %3$s, the block will display Q & A for all products in the store.', 'customer-reviews-woocommerce' ), '<code>products</code>', '<code>"all"</code>', '<code>"all"</code>' ) . '</li>' .
 			'<li>' . sprintf( __( '%1$s parameter accepts a comma-separated list of non-product pages (e.g., regular WordPress pages or posts) or %2$s. If non-product page IDs are provided, the block will display Q & A linked to the corresponding non-product pages. If the parameter is equal to %3$s, the block will display Q & A for all non-product pages in the store.', 'customer-reviews-woocommerce' ), '<code>shop</code>', '<code>"all"</code>', '<code>"all"</code>' ) . '</li>' .
+			'<li>' . sprintf( __( '%1$s parameter sets how many questions are shown initially and loaded each time someone clicks "Show more" button. It accepts a whole number from 1 to 1000. Leave it empty to use the default of %2$d questions.', 'customer-reviews-woocommerce' ), '<code>show_more</code>', CR_Qna::DEFAULT_PER_PAGE, '<code>cr_qna_per_page</code>' ) . '</li>' .
+			'<li>' . sprintf( __( '%1$s parameter accepts a comma-separated list of WordPress user IDs or %2$s. If user IDs are provided, the block will display only questions asked by the corresponding users. If the parameter is equal to %2$s, the block will display only questions asked by the current user. Answers are not filtered by author.', 'customer-reviews-woocommerce' ), '<code>users</code>', '<code>"current"</code>' ) . '</li>' .
 			'</ul>';
 
 			if ( 'no' === get_option( 'ivole_verified_reviews', 'no' )  ) {

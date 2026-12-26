@@ -8,6 +8,10 @@ if ( ! class_exists( 'CR_Utils' ) ) :
 
 	class CR_Utils {
 
+		public static function clamp_rating( $rating ) {
+			return max( 1, min( 5, intval( $rating ) ) );
+		}
+
 		public static function cr_locate_template( $template_name, $template_path, $default_path ) {
 			$template = locate_template(
 				array(

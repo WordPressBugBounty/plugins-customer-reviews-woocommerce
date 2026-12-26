@@ -79,6 +79,15 @@ class CR_Import_Reviews {
 							_e( 'Add your reviews and replies to reviews to the template and save the file (if using MS Excel, choose CSV UTF-8 format)', 'customer-reviews-woocommerce' );
 							echo '<ul class="cr-admin-import-steps-desc">';
 							echo '<li>';
+							esc_html_e( 'In the date column, use YYYY-MM-DD HH:MM:SS (for example, 2025-12-31 14:30:00) in your site time zone', 'customer-reviews-woocommerce' );
+							echo '</li>';
+							echo '<li>';
+							esc_html_e( 'Use YYYY-MM-DD for midnight, or leave the date cell blank to use the import time', 'customer-reviews-woocommerce' );
+							echo '</li>';
+							echo '<li>';
+							esc_html_e( 'In a spreadsheet, format the date column as text before entering dates to prevent automatic reformatting', 'customer-reviews-woocommerce' );
+							echo '</li>';
+							echo '<li>';
 							_e( 'Make sure to enter valid product IDs that exist on your WooCommerce site', 'customer-reviews-woocommerce' );
 							echo '</li>';
 							echo '<li>';
@@ -162,7 +171,6 @@ class CR_Import_Reviews {
 								<br>
 								<a href="" class="button button-secondary"><?php _e( 'New Upload', 'customer-reviews-woocommerce' ); ?></a>
 						</div>
-				</div>
 			</div>
 		<?php
 	}
@@ -469,6 +477,44 @@ class CR_Import_Reviews {
 		}
 	}
 
+	private function get_site_timezone(): DateTimeZone {
+		if ( function_exists( 'wp_timezone' ) ) {
+			return wp_timezone();
+		}
+
+		$timezone_string = get_option( 'timezone_string' );
+		if ( $timezone_string ) {
+			return new DateTimeZone( $timezone_string );
+		}
+
+		$offset = (int) round( (float) get_option( 'gmt_offset' ) * 60 );
+		return new DateTimeZone( sprintf( '%s%02d:%02d', $offset < 0 ? '-' : '+', intdiv( abs( $offset ), 60 ), abs( $offset ) % 60 ) );
+	}
+
+	private function parse_review_date( string $value, DateTimeZone $site_timezone ): ?DateTimeImmutable {
+		$value = trim( $value, " \t\r\n" );
+		if ( '' === $value ) {
+			return new DateTimeImmutable( 'now', $site_timezone );
+		}
+
+		if ( ! preg_match( '/\A((?!0000)[0-9]{4}-[0-9]{2}-[0-9]{2})(?:[ T]([0-9]{2}:[0-9]{2})(?::([0-9]{2}))?(?: ?(Z|UTC|GMT|[+-](?:[01][0-9]|2[0-3]):?[0-5][0-9]))?)?\z/i', $value, $parts, PREG_UNMATCHED_AS_NULL ) ) {
+			return null;
+		}
+
+		$date_format = 'Y-m-d H:i:s';
+		$local_value = $parts[1] . ' ' . ( $parts[2] ?? '00:00' ) . ':' . ( $parts[3] ?? '00' );
+		$parse_format = '!' . $date_format;
+		$parse_value = $local_value;
+		if ( isset( $parts[4] ) ) {
+			$parse_format .= ' P';
+			$parse_value .= ' ' . $parts[4];
+		}
+		$date = DateTimeImmutable::createFromFormat( $parse_format, $parse_value, $site_timezone );
+
+		// Reject dates that PHP rolls over, including skipped hours when daylight saving starts.
+		return $date && $local_value === $date->format( $date_format ) ? $date : null;
+	}
+
 	private function process_lines( $lines, $last_line ) {
 		global $wpdb;
 		$results = array(
@@ -679,10 +725,8 @@ class CR_Import_Reviews {
 			[]
 		);
 		//
-		$timezone_string = get_option( 'timezone_string' );
-		$timezone_string = empty( $timezone_string ) ? 'gmt': $timezone_string;
-		$site_timezone = new DateTimeZone( $timezone_string );
-		$gmt_timezone  = new DateTimeZone( 'gmt' );
+		$site_timezone = $this->get_site_timezone();
+		$gmt_timezone = new DateTimeZone( 'UTC' );
 		// check for duplicates and create reviews
 		foreach ( $lines as $index => $line ) {
 			$line_number = $last_line - ( $num_lines - $index ) + 1;
@@ -691,23 +735,18 @@ class CR_Import_Reviews {
 				$product_id = $shop_page_id;
 			}
 			//
-			if ( ! empty( $line[$date_index] ) ) {
-				$date_string = str_ireplace( 'UTC', 'GMT', $line[$date_index] );
-				try {
-					if ( strpos( $date_string, 'GMT' ) !== false ) {
-						$date = new DateTime( $date_string );
-					} else {
-						$date = new DateTime( $date_string, $site_timezone );
-					}
-				} catch ( Exception $exception ) {
-					$date = new DateTime( 'now', $site_timezone );
-				}
-			} else {
-				$date = new DateTime( 'now', $site_timezone );
+			$date = $this->parse_review_date( (string) $line[$date_index], $site_timezone );
+			if ( null === $date ) {
+				$results['errors']++;
+				$results['error_list'][] = sprintf(
+					/* translators: %d: CSV line number. */
+					__( 'Line %d >> Error: Invalid review date. Use YYYY-MM-DD HH:MM:SS (for example, 2025-12-31 14:30:00), YYYY-MM-DD for midnight, or leave it blank to use the import time.', 'customer-reviews-woocommerce' ),
+					$line_number
+				);
+				continue;
 			}
-			$line_date = $date->format( 'Y-m-d H:i:s' );
-			$date->setTimezone( $gmt_timezone );
-			$line_date_gmt = $date->format( 'Y-m-d H:i:s' );
+			$line_date = $date->setTimezone( $site_timezone )->format( 'Y-m-d H:i:s' );
+			$line_date_gmt = $date->setTimezone( $gmt_timezone )->format( 'Y-m-d H:i:s' );
 			// duplicate check
 			if ( isset( $existing_reviews[$product_id] ) ) {
 				$duplicate_found = false;
@@ -806,7 +845,7 @@ class CR_Import_Reviews {
 				$meta['cr_rev_title'] = sanitize_text_field( $line[$title_index] );
 			}
 			if ( $line[$score_index] ) {
-				$meta['rating'] = intval( $line[$score_index] );
+				$meta['rating'] = CR_Utils::clamp_rating( $line[$score_index] );
 			}
 			$order_id = intval( $line[$order_id_index] );
 			if ( $order_id ) {

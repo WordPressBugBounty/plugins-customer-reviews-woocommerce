@@ -736,12 +736,14 @@
 		//show more questions and answers
 		jQuery(".cr-qna-block").on( "click", ".cr-show-more-que", function(t) {
 			t.preventDefault();
-			let qna_block = jQuery(this).parents(".cr-qna-block").eq(0);
-			let cr_product_id = jQuery(this).attr("data-product");
-			let cr_page = jQuery(this).attr("data-page");
+			let button = jQuery(this);
+			let qna_block = button.closest(".cr-qna-block");
+			let spinner = qna_block.find("#cr-show-more-q-spinner");
+			let cr_product_id = button.attr("data-product");
+			let cr_page = button.attr("data-page");
 			let cr_attributes = qna_block.data("attributes");
 			let cr_search = qna_block.find(".cr-ajax-qna-search input").val();
-			let cr_permalink = jQuery(this).attr("data-permalink");
+			let cr_permalink = button.attr("data-permalink");
 			let cr_data = {
 				"action": "cr_show_more_qna",
 				"productID": cr_product_id,
@@ -750,22 +752,26 @@
 				"search": cr_search,
 				"cr_attributes": cr_attributes
 			};
-			qna_block.find(".cr-search-no-qna").hide();
-			jQuery(this).hide();
-			qna_block.find("#cr-show-more-q-spinner").show();
+			qna_block.find(".cr-search-no-qna, .cr-qna-load-error").hide();
+			button.hide();
+			spinner.show();
 			jQuery.post(cr_ajax_object.ajax_url, cr_data, function(response) {
-				jQuery(".cr-qna-block #cr-show-more-q-spinner").hide();
 				if(response.page >= 0){
-					jQuery(".cr-qna-block .cr-qna-list-block .cr-qna-list-block-inner").append(response.html);
-					jQuery(".cr-qna-block #cr-show-more-q-id").attr("data-page",response.page);
+					qna_block.find(".cr-qna-list-block-inner").append(response.html);
+					button.attr("data-page", response.page);
 					if(!response.last_page){
-						jQuery(".cr-qna-block #cr-show-more-q-id").show();
+						button.show();
 					}
 				}
 				if(response.html === "" && response.page === 0){
-					jQuery(".cr-qna-block .cr-search-no-qna").show();
+					qna_block.find(".cr-search-no-qna").show();
 				}
-			}, "json");
+			}, "json").fail(function() {
+				qna_block.find(".cr-qna-load-error").show();
+				button.show();
+			}).always(function() {
+				spinner.hide();
+			});
 		} );
 		//search questions and answers
 		jQuery(".cr-qna-block .cr-ajax-qna-search input").on("keyup", cr_keyup_delay(function(e) {
@@ -774,26 +780,27 @@
 			if(code == 37 || code == 38 || code == 39 || code == 40) {
 				return;
 			}
-			jQuery(".cr-qna-block #cr-show-more-q-id").attr("data-page", -1);
-			jQuery(".cr-qna-block .cr-qna-list-block .cr-qna-list-block-inner").empty();
-			jQuery(".cr-qna-block #cr-show-more-q-id").trigger("click");
+			let qna_block = jQuery(this).closest(".cr-qna-block");
+			qna_block.find(".cr-qna-list-block-inner").empty();
+			qna_block.find(".cr-show-more-que").attr("data-page", -1).trigger("click");
 		}, 500));
 		jQuery(".cr-qna-block .cr-ajax-qna-search input").on("keyup", function(e){
 			//show clear icon
+			let clear = jQuery(this).siblings(".cr-clear-input");
 			if(jQuery(this).val() !== "") {
-				jQuery(".cr-qna-block .cr-ajax-qna-search .cr-clear-input").css("display", "inline-block");
+				clear.css("display", "inline-block");
 			} else {
-				if(jQuery(this).val() === "") jQuery(".cr-qna-block .cr-ajax-qna-search .cr-clear-input").hide();
+				clear.hide();
 			}
 		}).on("change", function(){
-			if(jQuery(this).val() === "") jQuery(".cr-qna-block .cr-ajax-qna-search .cr-clear-input").hide();
+			if(jQuery(this).val() === "") jQuery(this).siblings(".cr-clear-input").hide();
 		});
 		jQuery(".cr-qna-block .cr-ajax-qna-search .cr-clear-input").on("click", function () {
+			let qna_block = jQuery(this).closest(".cr-qna-block");
 			jQuery(this).prev("input").val("");
-			jQuery(".cr-qna-block .cr-ajax-qna-search .cr-clear-input").hide();
-			jQuery(".cr-qna-block #cr-show-more-q-id").attr("data-page", -1);
-			jQuery(".cr-qna-block .cr-qna-list-block .cr-qna-list-block-inner").empty();
-			jQuery(".cr-qna-block #cr-show-more-q-id").trigger("click");
+			jQuery(this).hide();
+			qna_block.find(".cr-qna-list-block-inner").empty();
+			qna_block.find(".cr-show-more-que").attr("data-page", -1).trigger("click");
 		});
 		//show QnA tab
 		jQuery("body").on("click", "a.cr-qna-link", function () {

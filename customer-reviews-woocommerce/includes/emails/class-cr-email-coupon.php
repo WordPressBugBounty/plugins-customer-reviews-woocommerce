@@ -484,17 +484,7 @@ class CR_Email_Coupon {
 	public function maybe_send_coupon( $rvw_id, $media_count, $scenario, $customer_email, $customer_user, $customer_name ) {
 		$coupon = CR_Discount_Tiers::get_coupon( $media_count, $scenario );
 		if ( $coupon['is_enabled'] ) {
-			$roles_are_ok = true;
-			if ( 'roles' === $coupon['cr_coupon_enable_for_role'] && $customer_user ) {
-				$roles = $customer_user->roles;
-				$enabled_roles = is_array( $coupon['cr_coupon_enabled_roles'] ) ? $coupon['cr_coupon_enabled_roles'] : array();
-				$intersection = array_intersect( $enabled_roles, $roles );
-				if ( count( $intersection ) < 1 ) {
-					//the customer does not have roles for which discount coupons are enabled
-					$roles_are_ok = false;
-				}
-			}
-			if ( $roles_are_ok ) {
+			if ( CR_Discount_Tiers::customer_has_coupon_role( $coupon, $customer_user ) ) {
 				if ( 'static' === $coupon['cr_coupon_type'] ) {
 					$coupon_id = $coupon['cr_existing_coupon'];
 				} else {

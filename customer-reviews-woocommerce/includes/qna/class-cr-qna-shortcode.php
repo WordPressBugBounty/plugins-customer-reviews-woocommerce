@@ -39,6 +39,8 @@ if ( ! class_exists( 'CR_Qna_Shortcode' ) ) :
 			$attributes = shortcode_atts( array(
 				'products' => [],
 				'shop' => [],
+				'show_more' => CR_Qna::DEFAULT_PER_PAGE,
+				'users' => '',
 			), $attributes, 'cusrev_qna' );
 
 			if( !is_array( $attributes['products'] ) ) {

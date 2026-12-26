@@ -1106,8 +1106,8 @@ if ( ! class_exists( 'CR_Reviews_Grid' ) ) {
 			$tmp_name = '';
 			if ( is_object( $id_or_email ) && isset( $id_or_email->comment_ID ) ) {
 				// It's a comment object
-				if ( isset( $id_or_email->comment_author ) ) {
-					$tmp_name = $id_or_email->comment_author;
+				if ( ! empty( $id_or_email->comment_author ) ) {
+					$tmp_name = get_comment_author( $id_or_email );
 				}
 			}
 			$tmp_name = wp_strip_all_tags( wp_specialchars_decode( $tmp_name, ENT_QUOTES ) );

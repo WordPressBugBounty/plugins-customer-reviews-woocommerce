@@ -274,7 +274,7 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 							$output .= '<a href="' . esc_url( $pics[$i]['url'] . $cr_query ) . '" class="cr-comment-a" rel="nofollow"><img src="' .
 							esc_url( $pics[$i]['url'] . $cr_query ) . '" alt="' .
 							esc_attr(
-								sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $k, $comment->comment_author )
+								sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $k, get_comment_author( $comment ) )
 							) . '" loading="lazy"></a>';
 							$output .= '</div>';
 							$k++;
@@ -293,7 +293,7 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 							esc_url( $attachmentSrc[0] ) . '" width="' . $attachmentSrc[1] . '" height="' . $attachmentSrc[2] .
 							'" alt="' .
 							esc_attr(
-								sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $k, $comment->comment_author )
+								sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $k, get_comment_author( $comment ) )
 							) . '" loading="lazy"></a>';
 							$temp_comment_content .= '</div>';
 							$k++;
@@ -314,7 +314,7 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 						$output .= '<img class="cr-comment-videoicon" src="' . plugin_dir_url( dirname( dirname( __FILE__ ) ) ) . 'img/video.svg" ';
 						$output .= 'alt="' .
 						esc_attr(
-							sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $k, $comment->comment_author )
+							sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $k, get_comment_author( $comment ) )
 						) . '">';
 						$output .= '<button class="cr-comment-video-close" aria-label="' . esc_attr__( 'Close', 'customer-reviews-woocommerce' ) . '">' . self::get_close_button_svg() . '</button>';
 						$output .= '</div></div>';
@@ -336,7 +336,7 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 							$temp_comment_content .= '<img class="cr-comment-videoicon" src="' . plugin_dir_url( dirname( dirname( __FILE__ ) ) ) . 'img/video.svg" ';
 							$temp_comment_content .= 'alt="' .
 							esc_attr(
-								sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $k, $comment->comment_author )
+								sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $k, get_comment_author( $comment ) )
 							) . '">';
 							$temp_comment_content .= '<button class="cr-comment-video-close" aria-label="' . esc_attr__( 'Close', 'customer-reviews-woocommerce' ) . '">' . self::get_close_button_svg() . '</button>';
 							$temp_comment_content .= '</div></div>';
@@ -1250,7 +1250,7 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 						0, // width
 						0, // height
 						0, // a flag for images
-						sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $img_label_counter, $comment->comment_author )
+						sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $img_label_counter, get_comment_author( $comment ) )
 					);
 					$img_label_counter++;
 				}
@@ -1264,7 +1264,7 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 						$attachmentSrc[1], // width
 						$attachmentSrc[2], // height
 						0,                 // a flag for images
-						sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $img_label_counter, $comment->comment_author )
+						sprintf( __( 'Image #%1$d from %2$s', 'customer-reviews-woocommerce' ), $img_label_counter, get_comment_author( $comment ) )
 					);
 					$img_label_counter++;
 				}
@@ -1278,7 +1278,7 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 						0, // width
 						0, // height
 						1, // a flag for videos
-						sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $vid_label_counter, $comment->comment_author )
+						sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $vid_label_counter, get_comment_author( $comment ) )
 					);
 					$vid_label_counter++;
 				}
@@ -1292,7 +1292,7 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 						0, // width
 						0, // height
 						1, // a flag for images
-						sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $vid_label_counter, $comment->comment_author )
+						sprintf( __( 'Video #%1$d from %2$s', 'customer-reviews-woocommerce' ), $vid_label_counter, get_comment_author( $comment ) )
 					);
 					$vid_label_counter++;
 				}
@@ -1402,7 +1402,7 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 				}
 				$output .= '<div class="cr-ajax-reviews-slide-main-comment">';
 				$output .= '<div class="crstar-rating-svg" role="img" aria-label="' . esc_attr( sprintf( __( 'Rated %s out of 5', 'woocommerce' ), $ratingr ) ) . '">' . self::get_star_rating_svg( $ratingr, 0, '' ) . '</div>';
-				$output .= '<p><strong class="woocommerce-review__author">' . esc_html( $pics_prepared[$i][1]->comment_author ) .'</strong></p>';
+				$output .= '<p><strong class="woocommerce-review__author">' . esc_html( get_comment_author( $pics_prepared[$i][1] ) ) .'</strong></p>';
 				$output .= '<time class="woocommerce-review__published-date" datetime="' . esc_attr( mysql2date( 'c', $pics_prepared[$i][1]->comment_date ) ) . '">' . esc_html( mysql2date( wc_date_format(), $pics_prepared[$i][1]->comment_date ) ) . '</time>';
 				// WPML integration for translation of reviews
 				if ( defined( 'ICL_LANGUAGE_CODE' ) && ICL_LANGUAGE_CODE ) {
@@ -1646,6 +1646,9 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 						<option value="ratinglow"<?php if( 'ratinglow' === CR_Ajax_Reviews::get_sort() ) { echo ' selected="selected"'; } ?>>
 							<?php echo __( 'Lowest Rating', 'customer-reviews-woocommerce' ); ?>
 						</option>
+						<option value="media"<?php if( 'media' === CR_Ajax_Reviews::get_sort() ) { echo ' selected="selected"'; } ?>>
+							<?php echo __( 'Most Media', 'customer-reviews-woocommerce' ); ?>
+						</option>
 					</select>
 				</div>
 			</div>
@@ -1689,7 +1692,7 @@ if ( ! class_exists( 'CR_Reviews' ) ) :
 						$this->count_media_meta( $comment_id ), // count of media files uploaded with the review
 						'onsite', // scenario when a review is submitted via an on-site review form
 						$customer_email, // email of the reviewer
-						get_user_by( 'email', $customer_email ), // WordPress user ID
+						get_userdata( (int) ( $commentdata['user_id'] ?? 0 ) ), // WordPress user
 						isset( $commentdata['comment_author'] ) ? $commentdata['comment_author'] : '' // name of the reviewer
 					);
 				}

@@ -155,7 +155,6 @@ class CR_Import_Qna {
 									<br>
 									<a href="" class="button button-secondary"><?php _e( 'New Upload', 'customer-reviews-woocommerce' ); ?></a>
 							</div>
-					</div>
 				</div>
 			<?php
 		}
